@@ -648,7 +648,7 @@ button { font-family: var(--font); cursor: pointer; border: none; background: no
 
 .results-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   position: relative; z-index: 1;
 }
@@ -701,6 +701,14 @@ button { font-family: var(--font); cursor: pointer; border: none; background: no
   max-width: 180px;
   margin: 0 auto;
 }
+
+.result-card--wide {
+  grid-column: span 2;
+  display: flex; align-items: center; justify-content: center; gap: 24px;
+  text-align: left;
+}
+.result-card--wide .result-number { margin-bottom: 0; }
+.result-card--wide .result-text { max-width: 220px; margin: 0; }
 
 /* ========== CTA FINAL ========== */
 .cta-final {
@@ -872,9 +880,13 @@ section { position: relative; contain: layout style; }
   }
 
   .results-grid { grid-template-columns: repeat(2, 1fr); }
-  .results-grid .result-card:last-child { grid-column: span 2; max-width: 50%; margin: 0 auto; }
 
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+@media (max-width: 600px) {
+  .results-grid { grid-template-columns: 1fr; }
+  .result-card--wide { grid-column: auto; flex-direction: column; gap: 14px; text-align: center; }
 }
 
 @media (max-width: 480px) {
