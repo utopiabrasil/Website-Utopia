@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { ids, metadados, referencias, textoDoCorpo } from '../lib/html.mjs';
-import { NOME, numerosSemFonte, problemasDoNome, veredito } from '../lib/regras.mjs';
+import { NOME, numerosSemFonte, problemasDoDesfoque, problemasDoNome, veredito } from '../lib/regras.mjs';
 import { pages, site } from '../../site.config.js';
 
 const raiz = new URL('../../', import.meta.url);
@@ -132,13 +132,10 @@ test('imagem de prévia é um PNG de 1200x630', () => {
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
 });
 
-// O Chrome só entende a propriedade sem prefixo; o minificador não pode apagá-la.
 test('o CSS publicado mantém backdrop-filter sem prefixo', () => {
   const css = readdirSync(new URL('assets/', dist))
     .filter((nome) => nome.endsWith('.css'))
     .map((nome) => readFileSync(new URL(`assets/${nome}`, dist), 'utf8'))
     .join('\n');
-  const semPrefixo = css.match(/(?<![-\w])backdrop-filter:(?!none)[^;}]+/g) ?? [];
-  const comPrefixo = css.match(/-webkit-backdrop-filter:(?!none)[^;}]+/g) ?? [];
-  assert.equal(semPrefixo.length, comPrefixo.length, `${semPrefixo.length} sem prefixo, ${comPrefixo.length} com`);
+  assert.deepEqual(problemasDoDesfoque(css), []);
 });

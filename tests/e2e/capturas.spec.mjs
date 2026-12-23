@@ -1,13 +1,6 @@
 import { existsSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { abrir, LARGURAS, nome, PAGINAS } from './comum.mjs';
-
-// O site atual não respeita movimento reduzido: o teste para tudo que se mexe.
-const PARADO = `
-  canvas { visibility: hidden !important; }
-  *, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }
-  .reveal, .reveal-stagger > * { opacity: 1 !important; transform: none !important; }
-`;
+import { abrir, LARGURAS, nome, PAGINAS, PARADO } from './comum.mjs';
 
 async function esperarContadores(page) {
   for (const contador of await page.locator('[data-count]').all()) {

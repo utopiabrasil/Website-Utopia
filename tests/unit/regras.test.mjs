@@ -1,7 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { decodificar, ids, metadados, referencias, textoDoCorpo } from '../lib/html.mjs';
-import { numerosSemFonte, problemasDoNome, veredito } from '../lib/regras.mjs';
+import { readFileSync } from 'node:fs';
+import {
+  novasDesconhecidas, numerosSemFonte, paginasTestadas, problemasDoDesfoque, problemasDoNome, veredito,
+} from '../lib/regras.mjs';
+import { pages } from '../../site.config.js';
 
 test('acha número fora da lista, com % e x', () => {
   const textos = ['Ganho de 3x e 80% em 24/7', '© 2026'];
@@ -39,4 +43,25 @@ test('lê corpo, metadados, ids e referências, ignorando script e comentário',
   assert.deepEqual([...ids(html)], ['topo']);
   assert.deepEqual(referencias(html), ['https://x/', '/a.png', '/b#c', '/m.js']);
   assert.equal(textoDoCorpo('<p>sem corpo</p>'), '');
+});
+
+test('o navegador testa a união de pages e enderecos-atuais.json', () => {
+  const enderecos = ['/', '/index.html', '/antiga.html', '/#about'];
+  assert.deepEqual(paginasTestadas(['/index.html', '/nova.html'], enderecos), ['/index.html', '/nova.html', '/antiga.html']);
+});
+
+test('item de paginasNovas fora de pages é apontado', () => {
+  assert.deepEqual(novasDesconhecidas(['/index.html', '/erro.html'], ['/index.html']), ['/erro.html']);
+});
+
+test('paginas-novas.json só tem página que existe em pages', () => {
+  const novas = JSON.parse(readFileSync(new URL('../paginas-novas.json', import.meta.url), 'utf8'));
+  assert.deepEqual(novasDesconhecidas(novas, Object.keys(pages)), []);
+});
+
+test('desfoque: CSS sem nenhuma declaração ou sem a forma padrão reprova', () => {
+  const par = '-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)';
+  assert.deepEqual(problemasDoDesfoque(`a{${par}}b{backdrop-filter:none}`), []);
+  assert.equal(problemasDoDesfoque('a{color:red}').length, 1);
+  assert.equal(problemasDoDesfoque('a{-webkit-backdrop-filter:blur(2px)}').length, 1);
 });

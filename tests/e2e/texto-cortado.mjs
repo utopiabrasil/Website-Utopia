@@ -7,16 +7,18 @@ function medir() {
     || estilo.backgroundColor !== 'rgba(0, 0, 0, 0)';
   const soLeitorDeTela = (el) => Boolean(el) && ((el.offsetWidth <= 1 && el.offsetHeight <= 1)
     || soLeitorDeTela(el.parentElement));
-  const cartaoDe = (el) => {
-    if (!el || el === document.body) return null;
-    return ehCartao(getComputedStyle(el)) ? el : cartaoDe(el.parentElement);
+  // Todos os ancestrais que cortam: o mais próximo pode ser um selo que já estourou o cartão.
+  const cartoesDe = (el) => {
+    if (!el || el === document.body) return [];
+    const acima = cartoesDe(el.parentElement);
+    return ehCartao(getComputedStyle(el)) ? [el, ...acima] : acima;
   };
   const excesso = (no) => {
     const faixa = document.createRange();
     faixa.selectNodeContents(no);
     const tela = { left: 0, right: document.documentElement.clientWidth };
-    const cartao = cartaoDe(no.parentElement)?.getBoundingClientRect() ?? tela;
-    return Math.max(0, ...[...faixa.getClientRects()].flatMap((caixa) => [tela, cartao]
+    const limites = [tela, ...cartoesDe(no.parentElement).map((el) => el.getBoundingClientRect())];
+    return Math.max(0, ...[...faixa.getClientRects()].flatMap((caixa) => limites
       .map((limite) => Math.max(caixa.right - limite.right, limite.left - caixa.left))));
   };
   const visivel = (el) => !el.closest('script, style, noscript')
