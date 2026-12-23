@@ -1,0 +1,77 @@
+// Fase 1 da U-006: o que a home publicada precisa ter (plano, seção 7).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { ids, textoDoCorpo } from '../lib/html.mjs';
+import { pages, site } from '../../site.config.js';
+
+const dist = new URL('../../dist/', import.meta.url);
+const home = readFileSync(new URL('index.html', dist), 'utf8');
+const corpo = textoDoCorpo(home).replace(/\s+/g, ' ');
+const ZAP = `https://wa.me/5527988930629?text=${encodeURIComponent('Olá! Quero falar sobre um projeto para o meu negócio.')}`;
+
+test('título, descrição e prévia são os quatro textos do Copy', () => {
+  assert.equal(site.name, 'Utopia');
+  assert.deepEqual(pages['/index.html'], {
+    path: '/',
+    title: 'Utopia Solutions | Criamos soluções para o seu negócio',
+    description: 'Software house com produtos próprios e soluções sob medida: agentes de IA, automação, integração, landing pages, base de conhecimento, SaaS e BI.',
+    ogTitle: 'Utopia: criamos soluções para o seu negócio',
+    ogDescription: 'Uma software house com produtos próprios, Butequim e Colibri, e soluções sob medida para a sua empresa.',
+  });
+  assert.doesNotMatch(home, /noindex|sem3d|parado=/);
+});
+
+test('um h1, um main e todo link de WhatsApp já vem pronto no HTML', () => {
+  assert.equal(home.match(/<h1[\s>]/g)?.length, 1);
+  assert.equal(home.match(/<main[\s>]/g)?.length, 1);
+  const zaps = [...home.matchAll(/href="(https:\/\/wa\.me\/[^"]*)"/g)].map((m) => m[1]);
+  assert.ok(zaps.length >= 4);
+  assert.deepEqual([...new Set(zaps)], [ZAP]);
+});
+
+test('seções, âncoras antigas e nenhum id repetido', () => {
+  const todos = [...home.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(todos.length, new Set(todos).size);
+  for (const id of ['produtos', 'results', 'services', 'clientes', 'como', 'about', 'alvo-abertura', 'alvo-maquina']) {
+    assert.ok(ids(home).has(id), id);
+  }
+});
+
+test('como trabalhamos: sete etapas em ordem', () => {
+  const lista = home.match(/<ol class="trilho">[\s\S]*?<\/ol>/)?.[0] ?? '';
+  assert.deepEqual([...lista.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), [
+    'Levantamento de requisitos', 'Arquitetura', 'Design', 'Programação', 'Testes', 'Implantação', 'Suporte contínuo',
+  ]);
+});
+
+test('clientes, produtos e números proibidos', () => {
+  const lista = home.match(/<ul class="logos">[\s\S]*?<\/ul>/)?.[0] ?? '';
+  const nomes = textoDoCorpo(`<body>${lista}</body>`);
+  for (const nome of ['Cristal Graffiti', 'TANNK', 'VivaJui', 'Instituto Jesus é Bom', 'Butequim da Tia Cida']) {
+    assert.equal(nomes.split(nome).length - 1, 1, nome);
+  }
+  assert.ok(corpo.split('Dados de exemplo').length - 1 >= 2);
+  assert.doesNotMatch(corpo, /3\s?[x×]\b|80\s?%|90\s?%|73\s?%|em desenvolvimento/i);
+});
+
+test('só duas fontes servidas por nós e nada de outro domínio', () => {
+  const fontes = readdirSync(new URL('assets/', dist)).filter((n) => n.endsWith('.woff2'));
+  assert.equal(fontes.length, 2);
+  assert.doesNotMatch(home, /fonts\.(googleapis|gstatic)/);
+  assert.match(home, /<link rel="preload"[^>]*inter-latin[^>]*as="font"/);
+});
+
+test('logos dos clientes somam até 40 KB', () => {
+  const total = readdirSync(new URL('../../assets/home/clientes/', import.meta.url))
+    .reduce((soma, n) => soma + readFileSync(new URL(`../../assets/home/clientes/${n}`, import.meta.url)).length, 0);
+  assert.ok(total <= 40 * 1024, `${total} bytes`);
+});
+
+test('as seis páginas trocaram Resultados por Produtos', () => {
+  for (const chave of Object.keys(pages).filter((c) => c.startsWith('/pages/'))) {
+    const html = readFileSync(new URL(`.${chave}`, dist), 'utf8');
+    assert.doesNotMatch(html, /#results|>Resultados</, chave);
+    assert.equal(html.match(/href="\/#produtos">Produtos</g)?.length, 2, chave);
+  }
+});

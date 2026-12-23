@@ -1,0 +1,116 @@
+/* Base das páginas novas. Regras em docs/design/DESIGN.md (U-004). */
+:root {
+  --preto: #000000;
+  --carvao: #0b0b0b;
+  --grafite: #141414;
+  --linha: #2a2a2a;
+  --controle: #666666;
+  --cinza: #a8a8a8;
+  --branco: #f5f5f5;
+  --neon: #00ff41;
+  /* mundos dos produtos: só dentro da própria seção */
+  --bq-papel: #f6f4ee;
+  --bq-tinta: #0b0b0b;
+  --bq-cinza: #4a4a46;
+  --co-fundo: #030711;
+  --co-linha: #1b2438;
+  --co-texto: #edf1fa;
+  --co-cinza: #a3adc4;
+  --co-teal: #2ee6c8;
+
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px;
+  --e6: 32px; --e7: 48px; --e8: 64px; --e9: 96px; --e10: 128px;
+  --margem: var(--e4);
+  --raio: 10px;
+  --curva: cubic-bezier(.2, .8, .2, 1);
+  --sombra: 0 24px 60px rgb(0 0 0 / .45);
+  --topo: 64px;
+  --titulo: clamp(2rem, 1.2rem + 3.6vw, 4.75rem);
+}
+@media (min-width: 768px) { :root { --margem: var(--e6); } }
+
+@font-face { font-family: Inter; src: url("/assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: Sora; src: url("/assets/fonts/sora-700-latin.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+/* reserva com as medidas da Inter: o texto não muda de lugar quando a fonte chega */
+@font-face { font-family: "Inter reserva"; src: local("Arial"), local("Roboto"); size-adjust: 107%; ascent-override: 90%; descent-override: 22%; line-gap-override: 0%; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-padding-top: var(--topo); -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  background: var(--preto); color: var(--branco);
+  font: 500 1rem/1.55 Inter, "Inter reserva", system-ui, sans-serif;
+  overflow-x: clip;
+}
+img { max-width: 100%; height: auto; display: block; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+h1, h2, h3 { font-weight: 800; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+h2 { font-size: var(--titulo); }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--neon); outline-offset: 3px; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: absolute; left: var(--margem); top: -100px; z-index: 50; background: var(--neon); color: var(--preto); padding: var(--e3) var(--e4); }
+.pular:focus { top: var(--e2); }
+
+/* ---------- botão ---------- */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 var(--e5);
+  background: var(--neon); color: var(--preto);
+  border-radius: 999px; font-weight: 800; text-decoration: none; white-space: nowrap;
+  transition: transform 180ms var(--curva);
+}
+.botao:hover { transform: translateY(-2px); }
+.botao:active { transform: translateY(0); }
+.botao--grande { min-height: 56px; padding: 0 var(--e6); font-size: 1.0625rem; }
+
+/* ---------- topo ---------- */
+.topo {
+  position: fixed; inset: 0 0 auto; z-index: 30; height: var(--topo);
+  display: flex; align-items: center; gap: var(--e5);
+  padding: 0 var(--margem); background: var(--preto);
+}
+.topo__logo { display: flex; align-items: center; min-height: 44px; margin-right: auto; }
+.topo__logo img { width: 128px; }
+.topo__nav { display: none; }
+.topo__nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--cinza); transition: color 160ms; }
+.topo__nav a:hover { color: var(--branco); }
+.topo__cta { display: none; }
+.topo__menu {
+  min-width: 64px; min-height: 44px; padding: 0 var(--e4);
+  background: none; color: var(--branco); border: 1px solid var(--controle); border-radius: 999px; font: inherit;
+}
+.menu { display: none; }
+.menu:popover-open {
+  display: flex; flex-direction: column; gap: var(--e1);
+  position: fixed; inset: var(--topo) var(--margem) auto auto; margin: 0;
+  width: min(320px, calc(100vw - 2 * var(--margem))); padding: var(--e4);
+  background: var(--grafite); color: var(--branco); border: 1px solid var(--linha); border-radius: var(--raio);
+}
+.menu a:not(.botao) { display: flex; align-items: center; min-height: 48px; text-decoration: none; }
+.menu .botao { margin-top: var(--e3); }
+@media (min-width: 1024px) {
+  .topo__nav { display: flex; gap: var(--e6); margin-right: auto; margin-left: var(--e6); }
+  .topo__logo { margin-right: 0; }
+  .topo__cta { display: inline-flex; margin-left: auto; }
+  .topo__menu { display: none; }
+}
+@media (max-width: 1023px) {
+  .topo.com-cta .topo__cta { display: inline-flex; font-size: .875rem; padding: 0 var(--e4); }
+  .topo.com-cta .topo__logo img { width: 92px; }
+}
+
+/* ---------- rodapé ---------- */
+.rodape { padding: var(--e9) var(--margem) var(--e9); border-top: 1px solid var(--linha); display: grid; gap: var(--e7); grid-template-columns: 1fr 1fr; }
+.rodape h2 { font-size: .875rem; letter-spacing: 0; color: var(--cinza); margin-bottom: var(--e2); }
+.rodape a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+.rodape a:hover { color: var(--neon); }
+.rodape__frase, .rodape__logo, .rodape__legal { grid-column: 1 / -1; }
+.rodape__frase { max-width: 34ch; font-size: 1.25rem; font-weight: 300; }
+.rodape__logo { width: 100%; }
+.rodape__legal { color: var(--cinza); font-size: .875rem; }
+@media (min-width: 900px) {
+  .rodape { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .rodape__frase { grid-column: 1; }
+}

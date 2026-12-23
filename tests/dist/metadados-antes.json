@@ -1,60 +1,4 @@
 {
-  "/index.html": {
-    "titulo": "Utopia Solutions — Arquitetura Digital & Inteligência Artificial",
-    "metas": {
-      "viewport": [
-        "width=device-width, initial-scale=1.0"
-      ],
-      "description": [
-        "Transformamos operações tradicionais em sistemas inteligentes, automatizados e escaláveis."
-      ],
-      "og:type": [
-        "website"
-      ],
-      "og:site_name": [
-        "Utopia Solutions"
-      ],
-      "og:locale": [
-        "pt_BR"
-      ],
-      "og:url": [
-        "https://utopiasolutions.com.br/"
-      ],
-      "og:title": [
-        "Utopia Solutions — Arquitetura Digital & Inteligência Artificial"
-      ],
-      "og:description": [
-        "Transformamos operações tradicionais em sistemas inteligentes, automatizados e escaláveis."
-      ],
-      "og:image": [
-        "https://utopiasolutions.com.br/og-utopia.png"
-      ],
-      "og:image:width": [
-        "1200"
-      ],
-      "og:image:height": [
-        "630"
-      ],
-      "og:image:alt": [
-        "Utopia Solutions"
-      ],
-      "twitter:card": [
-        "summary_large_image"
-      ],
-      "twitter:title": [
-        "Utopia Solutions — Arquitetura Digital & Inteligência Artificial"
-      ],
-      "twitter:description": [
-        "Transformamos operações tradicionais em sistemas inteligentes, automatizados e escaláveis."
-      ],
-      "twitter:image": [
-        "https://utopiasolutions.com.br/og-utopia.png"
-      ],
-      "twitter:image:alt": [
-        "Utopia Solutions"
-      ]
-    }
-  },
   "/pages/agentes-ia.html": {
     "titulo": "Agente IA SDR no WhatsApp | Utopia Solutions",
     "metas": {
@@ -68,7 +12,7 @@
         "website"
       ],
       "og:site_name": [
-        "Utopia Solutions"
+        "Utopia"
       ],
       "og:locale": [
         "pt_BR"
@@ -92,7 +36,7 @@
         "630"
       ],
       "og:image:alt": [
-        "Utopia Solutions"
+        "Utopia"
       ],
       "twitter:card": [
         "summary_large_image"
@@ -107,7 +51,7 @@
         "https://utopiasolutions.com.br/og-utopia.png"
       ],
       "twitter:image:alt": [
-        "Utopia Solutions"
+        "Utopia"
       ]
     }
   },
@@ -124,7 +68,7 @@
         "website"
       ],
       "og:site_name": [
-        "Utopia Solutions"
+        "Utopia"
       ],
       "og:locale": [
         "pt_BR"
@@ -148,7 +92,7 @@
         "630"
       ],
       "og:image:alt": [
-        "Utopia Solutions"
+        "Utopia"
       ],
       "twitter:card": [
         "summary_large_image"
@@ -163,7 +107,7 @@
         "https://utopiasolutions.com.br/og-utopia.png"
       ],
       "twitter:image:alt": [
-        "Utopia Solutions"
+        "Utopia"
       ]
     }
   },
@@ -180,7 +124,7 @@
         "website"
       ],
       "og:site_name": [
-        "Utopia Solutions"
+        "Utopia"
       ],
       "og:locale": [
         "pt_BR"
@@ -204,7 +148,7 @@
         "630"
       ],
       "og:image:alt": [
-        "Utopia Solutions"
+        "Utopia"
       ],
       "twitter:card": [
         "summary_large_image"
@@ -219,7 +163,7 @@
         "https://utopiasolutions.com.br/og-utopia.png"
       ],
       "twitter:image:alt": [
-        "Utopia Solutions"
+        "Utopia"
       ]
     }
   },
@@ -236,7 +180,7 @@
         "website"
       ],
       "og:site_name": [
-        "Utopia Solutions"
+        "Utopia"
       ],
       "og:locale": [
         "pt_BR"
@@ -260,7 +204,7 @@
         "630"
       ],
       "og:image:alt": [
-        "Utopia Solutions"
+        "Utopia"
       ],
       "twitter:card": [
         "summary_large_image"
@@ -275,7 +219,7 @@
         "https://utopiasolutions.com.br/og-utopia.png"
       ],
       "twitter:image:alt": [
-        "Utopia Solutions"
+        "Utopia"
       ]
     }
   },
@@ -292,7 +236,7 @@
         "website"
       ],
       "og:site_name": [
-        "Utopia Solutions"
+        "Utopia"
       ],
       "og:locale": [
         "pt_BR"
@@ -316,7 +260,7 @@
         "630"
       ],
       "og:image:alt": [
-        "Utopia Solutions"
+        "Utopia"
       ],
       "twitter:card": [
         "summary_large_image"
@@ -331,7 +275,7 @@
         "https://utopiasolutions.com.br/og-utopia.png"
       ],
       "twitter:image:alt": [
-        "Utopia Solutions"
+        "Utopia"
       ]
     }
   },
@@ -348,7 +292,7 @@
         "website"
       ],
       "og:site_name": [
-        "Utopia Solutions"
+        "Utopia"
       ],
       "og:locale": [
         "pt_BR"
@@ -372,7 +316,7 @@
         "630"
       ],
       "og:image:alt": [
-        "Utopia Solutions"
+        "Utopia"
       ],
       "twitter:card": [
         "summary_large_image"
@@ -387,7 +331,7 @@
         "https://utopiasolutions.com.br/og-utopia.png"
       ],
       "twitter:image:alt": [
-        "Utopia Solutions"
+        "Utopia"
       ]
     }
   }

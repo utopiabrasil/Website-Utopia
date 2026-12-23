@@ -2,15 +2,17 @@
 // Opcionais por página: ogTitle e ogDescription (texto só da prévia do link).
 export const site = {
   url: 'https://utopiasolutions.com.br',
-  name: 'Utopia Solutions',
+  name: 'Utopia',
   ogImage: '/og-utopia.png',
 };
 
 export const pages = {
   '/index.html': {
     path: '/',
-    title: 'Utopia Solutions — Arquitetura Digital & Inteligência Artificial',
-    description: 'Transformamos operações tradicionais em sistemas inteligentes, automatizados e escaláveis.',
+    title: 'Utopia Solutions | Criamos soluções para o seu negócio',
+    description: 'Software house com produtos próprios e soluções sob medida: agentes de IA, automação, integração, landing pages, base de conhecimento, SaaS e BI.',
+    ogTitle: 'Utopia: criamos soluções para o seu negócio',
+    ogDescription: 'Uma software house com produtos próprios, Butequim e Colibri, e soluções sob medida para a sua empresa.',
   },
   '/pages/agentes-ia.html': {
     path: '/pages/agentes-ia.html',

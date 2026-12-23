@@ -1,3 +1,12 @@
 [
-  { "texto": "2026", "origem": "linha legal" }
+  { "texto": "2026", "origem": "linha legal" },
+  { "texto": "300", "origem": "exemplo inventado na home (comanda: 'Chope 300 ml'), marcado na tela como inventado; protótipo 9ed6f1e, S10" },
+  { "texto": "5", "origem": "exemplo inventado na home ('Mesa 5'); protótipo 9ed6f1e, S10" },
+  { "texto": "2", "origem": "exemplo inventado na home ('2 × Chope'); protótipo 9ed6f1e, S10" },
+  { "texto": "13:00", "origem": "exemplo inventado na home (agenda); protótipo 9ed6f1e, S10" },
+  { "texto": "14:00", "origem": "exemplo inventado na home (agenda); protótipo 9ed6f1e, S10" },
+  { "texto": "15:00", "origem": "exemplo inventado na home (agenda); protótipo 9ed6f1e, S10" },
+  { "texto": "12", "origem": "exemplo inventado na home (painel); protótipo 9ed6f1e, S10" },
+  { "texto": "9", "origem": "exemplo inventado na home (painel); protótipo 9ed6f1e, S10" },
+  { "texto": "3", "origem": "exemplo inventado na home (painel); protótipo 9ed6f1e, S10" }
 ]
