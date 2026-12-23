@@ -1,5 +1,9 @@
 node_modules/
-dist/
+/dist/
 .DS_Store
 .env
 .gemini/
+test-results/
+playwright-report/
+# referência local de capturas (npm run capturas:base)
+tests/e2e/base/

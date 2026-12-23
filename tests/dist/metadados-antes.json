@@ -1,0 +1,394 @@
+{
+  "/index.html": {
+    "titulo": "Utopia Solutions — Arquitetura Digital & Inteligência Artificial",
+    "metas": {
+      "viewport": [
+        "width=device-width, initial-scale=1.0"
+      ],
+      "description": [
+        "Transformamos operações tradicionais em sistemas inteligentes, automatizados e escaláveis."
+      ],
+      "og:type": [
+        "website"
+      ],
+      "og:site_name": [
+        "Utopia Solutions"
+      ],
+      "og:locale": [
+        "pt_BR"
+      ],
+      "og:url": [
+        "https://utopiasolutions.com.br/"
+      ],
+      "og:title": [
+        "Utopia Solutions — Arquitetura Digital & Inteligência Artificial"
+      ],
+      "og:description": [
+        "Transformamos operações tradicionais em sistemas inteligentes, automatizados e escaláveis."
+      ],
+      "og:image": [
+        "https://utopiasolutions.com.br/og-utopia.png"
+      ],
+      "og:image:width": [
+        "1200"
+      ],
+      "og:image:height": [
+        "630"
+      ],
+      "og:image:alt": [
+        "Utopia Solutions"
+      ],
+      "twitter:card": [
+        "summary_large_image"
+      ],
+      "twitter:title": [
+        "Utopia Solutions — Arquitetura Digital & Inteligência Artificial"
+      ],
+      "twitter:description": [
+        "Transformamos operações tradicionais em sistemas inteligentes, automatizados e escaláveis."
+      ],
+      "twitter:image": [
+        "https://utopiasolutions.com.br/og-utopia.png"
+      ],
+      "twitter:image:alt": [
+        "Utopia Solutions"
+      ]
+    }
+  },
+  "/pages/agentes-ia.html": {
+    "titulo": "Agente IA SDR no WhatsApp | Utopia Solutions",
+    "metas": {
+      "viewport": [
+        "width=device-width, initial-scale=1.0"
+      ],
+      "description": [
+        "O clone do seu melhor vendedor operando 24/7. Atende, qualifica e agenda no WhatsApp sem furar o funil. Diagnóstico gratuito."
+      ],
+      "og:type": [
+        "website"
+      ],
+      "og:site_name": [
+        "Utopia Solutions"
+      ],
+      "og:locale": [
+        "pt_BR"
+      ],
+      "og:url": [
+        "https://utopiasolutions.com.br/pages/agentes-ia.html"
+      ],
+      "og:title": [
+        "Agente IA SDR no WhatsApp | Utopia Solutions"
+      ],
+      "og:description": [
+        "O clone do seu melhor vendedor operando 24/7. Atende, qualifica e agenda no WhatsApp sem furar o funil. Diagnóstico gratuito."
+      ],
+      "og:image": [
+        "https://utopiasolutions.com.br/og-utopia.png"
+      ],
+      "og:image:width": [
+        "1200"
+      ],
+      "og:image:height": [
+        "630"
+      ],
+      "og:image:alt": [
+        "Utopia Solutions"
+      ],
+      "twitter:card": [
+        "summary_large_image"
+      ],
+      "twitter:title": [
+        "Agente IA SDR no WhatsApp | Utopia Solutions"
+      ],
+      "twitter:description": [
+        "O clone do seu melhor vendedor operando 24/7. Atende, qualifica e agenda no WhatsApp sem furar o funil. Diagnóstico gratuito."
+      ],
+      "twitter:image": [
+        "https://utopiasolutions.com.br/og-utopia.png"
+      ],
+      "twitter:image:alt": [
+        "Utopia Solutions"
+      ]
+    }
+  },
+  "/pages/automacao.html": {
+    "titulo": "Automação de Processos | Utopia Solutions",
+    "metas": {
+      "viewport": [
+        "width=device-width, initial-scale=1.0"
+      ],
+      "description": [
+        "Automação de processos operacionais, cobrança e onboarding. Elimine tarefas repetitivas e escale sua operação."
+      ],
+      "og:type": [
+        "website"
+      ],
+      "og:site_name": [
+        "Utopia Solutions"
+      ],
+      "og:locale": [
+        "pt_BR"
+      ],
+      "og:url": [
+        "https://utopiasolutions.com.br/pages/automacao.html"
+      ],
+      "og:title": [
+        "Automação de Processos | Utopia Solutions"
+      ],
+      "og:description": [
+        "Automação de processos operacionais, cobrança e onboarding. Elimine tarefas repetitivas e escale sua operação."
+      ],
+      "og:image": [
+        "https://utopiasolutions.com.br/og-utopia.png"
+      ],
+      "og:image:width": [
+        "1200"
+      ],
+      "og:image:height": [
+        "630"
+      ],
+      "og:image:alt": [
+        "Utopia Solutions"
+      ],
+      "twitter:card": [
+        "summary_large_image"
+      ],
+      "twitter:title": [
+        "Automação de Processos | Utopia Solutions"
+      ],
+      "twitter:description": [
+        "Automação de processos operacionais, cobrança e onboarding. Elimine tarefas repetitivas e escale sua operação."
+      ],
+      "twitter:image": [
+        "https://utopiasolutions.com.br/og-utopia.png"
+      ],
+      "twitter:image:alt": [
+        "Utopia Solutions"
+      ]
+    }
+  },
+  "/pages/base-conhecimento.html": {
+    "titulo": "Base de Conhecimento IA (RAG) | Utopia Solutions",
+    "metas": {
+      "viewport": [
+        "width=device-width, initial-scale=1.0"
+      ],
+      "description": [
+        "Transforme seus PDFs, treinamentos e manuais em um Chatbot inteligente. Seu time responde perguntas complexas em 1 segundo."
+      ],
+      "og:type": [
+        "website"
+      ],
+      "og:site_name": [
+        "Utopia Solutions"
+      ],
+      "og:locale": [
+        "pt_BR"
+      ],
+      "og:url": [
+        "https://utopiasolutions.com.br/pages/base-conhecimento.html"
+      ],
+      "og:title": [
+        "Base de Conhecimento IA (RAG) | Utopia Solutions"
+      ],
+      "og:description": [
+        "Transforme seus PDFs, treinamentos e manuais em um Chatbot inteligente. Seu time responde perguntas complexas em 1 segundo."
+      ],
+      "og:image": [
+        "https://utopiasolutions.com.br/og-utopia.png"
+      ],
+      "og:image:width": [
+        "1200"
+      ],
+      "og:image:height": [
+        "630"
+      ],
+      "og:image:alt": [
+        "Utopia Solutions"
+      ],
+      "twitter:card": [
+        "summary_large_image"
+      ],
+      "twitter:title": [
+        "Base de Conhecimento IA (RAG) | Utopia Solutions"
+      ],
+      "twitter:description": [
+        "Transforme seus PDFs, treinamentos e manuais em um Chatbot inteligente. Seu time responde perguntas complexas em 1 segundo."
+      ],
+      "twitter:image": [
+        "https://utopiasolutions.com.br/og-utopia.png"
+      ],
+      "twitter:image:alt": [
+        "Utopia Solutions"
+      ]
+    }
+  },
+  "/pages/integracao.html": {
+    "titulo": "Integração de Sistemas | Utopia Solutions",
+    "metas": {
+      "viewport": [
+        "width=device-width, initial-scale=1.0"
+      ],
+      "description": [
+        "Conectamos seu CRM, ERP, marketing e pagamentos em uma única arquitetura fluida e sem perda de dados."
+      ],
+      "og:type": [
+        "website"
+      ],
+      "og:site_name": [
+        "Utopia Solutions"
+      ],
+      "og:locale": [
+        "pt_BR"
+      ],
+      "og:url": [
+        "https://utopiasolutions.com.br/pages/integracao.html"
+      ],
+      "og:title": [
+        "Integração de Sistemas | Utopia Solutions"
+      ],
+      "og:description": [
+        "Conectamos seu CRM, ERP, marketing e pagamentos em uma única arquitetura fluida e sem perda de dados."
+      ],
+      "og:image": [
+        "https://utopiasolutions.com.br/og-utopia.png"
+      ],
+      "og:image:width": [
+        "1200"
+      ],
+      "og:image:height": [
+        "630"
+      ],
+      "og:image:alt": [
+        "Utopia Solutions"
+      ],
+      "twitter:card": [
+        "summary_large_image"
+      ],
+      "twitter:title": [
+        "Integração de Sistemas | Utopia Solutions"
+      ],
+      "twitter:description": [
+        "Conectamos seu CRM, ERP, marketing e pagamentos em uma única arquitetura fluida e sem perda de dados."
+      ],
+      "twitter:image": [
+        "https://utopiasolutions.com.br/og-utopia.png"
+      ],
+      "twitter:image:alt": [
+        "Utopia Solutions"
+      ]
+    }
+  },
+  "/pages/landing-pages.html": {
+    "titulo": "Landing Pages High-End | Utopia Solutions",
+    "metas": {
+      "viewport": [
+        "width=device-width, initial-scale=1.0"
+      ],
+      "description": [
+        "Design focado em conversão, carregamento ultra-rápido e neurodesign. Pare de perder leads com páginas genéricas."
+      ],
+      "og:type": [
+        "website"
+      ],
+      "og:site_name": [
+        "Utopia Solutions"
+      ],
+      "og:locale": [
+        "pt_BR"
+      ],
+      "og:url": [
+        "https://utopiasolutions.com.br/pages/landing-pages.html"
+      ],
+      "og:title": [
+        "Landing Pages High-End | Utopia Solutions"
+      ],
+      "og:description": [
+        "Design focado em conversão, carregamento ultra-rápido e neurodesign. Pare de perder leads com páginas genéricas."
+      ],
+      "og:image": [
+        "https://utopiasolutions.com.br/og-utopia.png"
+      ],
+      "og:image:width": [
+        "1200"
+      ],
+      "og:image:height": [
+        "630"
+      ],
+      "og:image:alt": [
+        "Utopia Solutions"
+      ],
+      "twitter:card": [
+        "summary_large_image"
+      ],
+      "twitter:title": [
+        "Landing Pages High-End | Utopia Solutions"
+      ],
+      "twitter:description": [
+        "Design focado em conversão, carregamento ultra-rápido e neurodesign. Pare de perder leads com páginas genéricas."
+      ],
+      "twitter:image": [
+        "https://utopiasolutions.com.br/og-utopia.png"
+      ],
+      "twitter:image:alt": [
+        "Utopia Solutions"
+      ]
+    }
+  },
+  "/pages/saas.html": {
+    "titulo": "Desenvolvimento SaaS | Utopia Solutions",
+    "metas": {
+      "viewport": [
+        "width=device-width, initial-scale=1.0"
+      ],
+      "description": [
+        "Transforme sua operação interna em um software de alto nível. UX premium, arquitetura escalável e segurança de dados."
+      ],
+      "og:type": [
+        "website"
+      ],
+      "og:site_name": [
+        "Utopia Solutions"
+      ],
+      "og:locale": [
+        "pt_BR"
+      ],
+      "og:url": [
+        "https://utopiasolutions.com.br/pages/saas.html"
+      ],
+      "og:title": [
+        "Desenvolvimento SaaS | Utopia Solutions"
+      ],
+      "og:description": [
+        "Transforme sua operação interna em um software de alto nível. UX premium, arquitetura escalável e segurança de dados."
+      ],
+      "og:image": [
+        "https://utopiasolutions.com.br/og-utopia.png"
+      ],
+      "og:image:width": [
+        "1200"
+      ],
+      "og:image:height": [
+        "630"
+      ],
+      "og:image:alt": [
+        "Utopia Solutions"
+      ],
+      "twitter:card": [
+        "summary_large_image"
+      ],
+      "twitter:title": [
+        "Desenvolvimento SaaS | Utopia Solutions"
+      ],
+      "twitter:description": [
+        "Transforme sua operação interna em um software de alto nível. UX premium, arquitetura escalável e segurança de dados."
+      ],
+      "twitter:image": [
+        "https://utopiasolutions.com.br/og-utopia.png"
+      ],
+      "twitter:image:alt": [
+        "Utopia Solutions"
+      ]
+    }
+  }
+}

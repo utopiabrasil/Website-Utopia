@@ -5,13 +5,13 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'),
-        agentesIa: resolve(__dirname, 'pages/agentes-ia.html'),
-        automacao: resolve(__dirname, 'pages/automacao.html'),
-        integracao: resolve(__dirname, 'pages/integracao.html'),
-        landingPages: resolve(__dirname, 'pages/landing-pages.html'),
-        baseConhecimento: resolve(__dirname, 'pages/base-conhecimento.html'),
-        saas: resolve(__dirname, 'pages/saas.html'),
+        main: resolve(import.meta.dirname, 'index.html'),
+        agentesIa: resolve(import.meta.dirname, 'pages/agentes-ia.html'),
+        automacao: resolve(import.meta.dirname, 'pages/automacao.html'),
+        integracao: resolve(import.meta.dirname, 'pages/integracao.html'),
+        landingPages: resolve(import.meta.dirname, 'pages/landing-pages.html'),
+        baseConhecimento: resolve(import.meta.dirname, 'pages/base-conhecimento.html'),
+        saas: resolve(import.meta.dirname, 'pages/saas.html'),
       }
     }
   }

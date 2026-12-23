@@ -3,17 +3,26 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test"
+    "test": "node --test --experimental-test-coverage --test-coverage-include=build/** --test-coverage-include=tests/lib/** --test-coverage-lines=80 \"tests/unit/*.test.mjs\"",
+    "test:dist": "node --test \"tests/dist/*.test.mjs\"",
+    "test:e2e": "playwright test",
+    "capturas:base": "playwright test capturas --update-snapshots=all",
+    "check": "npm test && npm run build && npm run test:dist && npm run test:e2e"
   },
   "devDependencies": {
-    "vite": "^6.0.0"
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "vite": "8.4.5"
   },
   "dependencies": {
     "@studio-freight/lenis": "^1.0.42",
-    "three": "^0.184.0"
+    "three": "0.184.0"
   }
 }
