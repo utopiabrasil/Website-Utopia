@@ -3,10 +3,13 @@
 ## Não lançado
 
 ### Adicionado
+- 23/12/2026: canonical em cada página, `sitemap.xml`, `robots.txt`, cache dos arquivos com hash na Vercel e testes em navegador. [U-006](docs/handoffs/2026-12-23-u006-fase0.md)
 - 23/12/2026: imagem e textos de prévia do link (Open Graph e Twitter) na home e nas 6 páginas de serviço. [U-001](docs/handoffs/2026-12-23-u001-consertos.md)
 
 ### Alterado
+- 23/12/2026: Vite 8.4.5; título, descrição e prévia saem de `site.config.js`, sem mudar o texto. [U-006](docs/handoffs/2026-12-23-u006-fase0.md)
 - 23/12/2026: ícones de Missão, Visão e Valores passam de SVG (1.475 KB comprimidos) para WebP (16 KB). [U-001](docs/handoffs/2026-12-23-u001-consertos.md)
 
 ### Corrigido
+- 23/12/2026: dependências sem alertas no `npm audit`. [U-006](docs/handoffs/2026-12-23-u006-fase0.md)
 - 23/12/2026: seção Resultados não corta mais texto nem número no celular. [U-001](docs/handoffs/2026-12-23-u001-consertos.md)

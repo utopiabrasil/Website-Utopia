@@ -1,18 +1,14 @@
-import { resolve } from 'path'
-import { defineConfig } from 'vite'
+import { resolve } from 'node:path';
+import { defineConfig } from 'vite';
+import utopiaHtml from './build/utopia-html.js';
+import { pages, site } from './site.config.js';
 
 export default defineConfig({
+  appType: 'mpa',
+  plugins: [utopiaHtml({ site, pages })],
   build: {
     rollupOptions: {
-      input: {
-        main: resolve(import.meta.dirname, 'index.html'),
-        agentesIa: resolve(import.meta.dirname, 'pages/agentes-ia.html'),
-        automacao: resolve(import.meta.dirname, 'pages/automacao.html'),
-        integracao: resolve(import.meta.dirname, 'pages/integracao.html'),
-        landingPages: resolve(import.meta.dirname, 'pages/landing-pages.html'),
-        baseConhecimento: resolve(import.meta.dirname, 'pages/base-conhecimento.html'),
-        saas: resolve(import.meta.dirname, 'pages/saas.html'),
-      }
-    }
-  }
-})
+      input: Object.keys(pages).map((chave) => resolve(import.meta.dirname, `.${chave}`)),
+    },
+  },
+});

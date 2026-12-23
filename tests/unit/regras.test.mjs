@@ -8,6 +8,11 @@ test('acha número fora da lista, com % e x', () => {
   assert.deepEqual(numerosSemFonte(textos, [{ texto: '2026', origem: 'linha legal' }]), ['3x', '80%', '24/7']);
 });
 
+test('acha número com o sinal × e o valor que o contador anima', () => {
+  assert.deepEqual(numerosSemFonte(['3× mais'], []), ['3×']);
+  assert.match(textoDoCorpo('<body><span data-count="73">0%</span></body>'), /73%/);
+});
+
 test('nome completo: uma vez no corpo passa, duas reprova, na descrição reprova', () => {
   assert.deepEqual(problemasDoNome({ corpo: '© Utopia Solutions', descricao: 'Utopia' }), []);
   assert.equal(problemasDoNome({ corpo: 'Utopia Solutions e Utopia\nSolutions', descricao: '' }).length, 1);

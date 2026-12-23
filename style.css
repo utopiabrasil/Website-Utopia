@@ -111,8 +111,8 @@ button { font-family: var(--font); cursor: pointer; border: none; background: no
   padding: 12px 28px; border-radius: 100px;
   /* Apple Glass recipe: dark tinted base + high blur + saturation boost */
   background: rgba(18, 18, 18, 0.55);
-  backdrop-filter: blur(40px) saturate(180%);
   -webkit-backdrop-filter: blur(40px) saturate(180%);
+  backdrop-filter: blur(40px) saturate(180%);
   /* Subtle luminous border — Apple signature */
   border: 1px solid rgba(255, 255, 255, 0.08);
   /* Soft shadow for depth */
@@ -144,8 +144,8 @@ button { font-family: var(--font); cursor: pointer; border: none; background: no
   position: absolute; top: calc(100% + 20px); left: 50%;
   transform: translateX(-50%) translateY(8px); min-width: 260px;
   background: rgba(18, 18, 18, 0.65);
-  backdrop-filter: blur(40px) saturate(180%);
   -webkit-backdrop-filter: blur(40px) saturate(180%);
+  backdrop-filter: blur(40px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-lg); padding: 8px;
   opacity: 0; visibility: hidden; pointer-events: none;
@@ -358,7 +358,7 @@ button { font-family: var(--font); cursor: pointer; border: none; background: no
 .hero-metrics {
   display: flex; align-items: stretch; gap: 0;
   background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
   border-radius: var(--radius-lg); overflow: hidden;
 }
 .metric {
@@ -448,8 +448,8 @@ button { font-family: var(--font); cursor: pointer; border: none; background: no
   gap: 20px;
   padding: 28px 32px;
   background: rgba(255,255,255,0.04);
-  backdrop-filter: blur(40px);
   -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: 20px;
   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -736,8 +736,8 @@ button { font-family: var(--font); cursor: pointer; border: none; background: no
   display: flex; flex-direction: column; align-items: center; gap: 28px;
   padding: 64px 56px;
   background: rgba(255,255,255,0.04);
-  backdrop-filter: blur(40px);
   -webkit-backdrop-filter: blur(40px);
+  backdrop-filter: blur(40px);
   border: 1px solid rgba(255,255,255,0.08);
   border-radius: 28px;
   box-shadow:
@@ -854,7 +854,7 @@ section { position: relative; contain: layout style; }
   .navbar-links.open {
     display: flex; flex-direction: column; position: relative;
     top: auto; left: auto; right: auto; bottom: auto;
-    background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
+    background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none;
     height: calc(100% - 60px); justify-content: center; align-items: center; gap: 32px; z-index: 999;
   }
   .navbar-links.open a { font-size: 1.2rem; color: var(--text-primary); }
@@ -951,8 +951,8 @@ section { position: relative; contain: layout style; }
   width: 100%;
   padding: 16px;
   background: var(--bg-card);
-  backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   text-align: center;

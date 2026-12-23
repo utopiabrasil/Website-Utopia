@@ -25,8 +25,10 @@ export function metadados(html) {
 export function textoDoCorpo(html) {
   const corpo = limpar(html.match(/<body\b[\s\S]*<\/body>/i)?.[0] ?? '');
   const atributos = [...corpo.matchAll(/\s(?:alt|aria-label)="([^"]*)"/g)].map((m) => m[1]);
+  // O contador escreve 0 no HTML e anima até data-count: o valor final também é lido.
+  const contados = [...corpo.matchAll(/\sdata-count="(\d+)"[^>]*>\s*\d*([^<\d]*)</g)].map((m) => `${m[1]}${m[2].trim()}`);
   const visivel = corpo.replace(/<[^>]+>/g, ' ');
-  return decodificar([visivel, ...atributos].join(' \n ')).replace(/[ \t]+/g, ' ');
+  return decodificar([visivel, ...atributos, ...contados].join(' \n ')).replace(/[ \t]+/g, ' ');
 }
 
 export const ids = (html) => new Set([...limpar(html).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));

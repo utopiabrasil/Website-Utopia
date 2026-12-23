@@ -1,4 +1,4 @@
-const NUMERO = /\d+(?:[.,:/]\d+)*(?:\s?%|x(?![a-zà-ú]))?/giu;
+const NUMERO = /\d+(?:[.,:/]\d+)*(?:\s?%|[x×](?![a-zà-ú]))?/giu;
 export const NOME = 'Utopia Solutions';
 
 export function numerosSemFonte(textos, permitidos) {
