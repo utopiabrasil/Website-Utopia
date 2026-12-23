@@ -90,3 +90,108 @@ test('tirar um cliente não quebra a seção', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
+
+// Achado A-1 do review: o fundo fixo da abertura não pode ser pintado sobre as seções seguintes.
+for (const [width, height] of TELAS) {
+  test(`fundo do palco não cobre os títulos seguintes em ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.addStyleTag({ content: '.palco__fundo, .palco__fundo * { pointer-events: auto !important; } html { scroll-behavior: auto !important; }' });
+    for (const id of ['quem-titulo', 'produtos-titulo']) {
+      for (const bloco of ['start', 'center', 'end']) {
+        const cobertos = await page.locator(`#${id}`).evaluate((titulo, block) => {
+          titulo.scrollIntoView({ block });
+          const fundo = document.querySelector('.palco__fundo');
+          const r = titulo.getBoundingClientRect();
+          let total = 0;
+          for (let x = r.left + 2; x < r.right; x += 4) {
+            for (let y = r.top + 2; y < r.bottom; y += 4) {
+              if (fundo.contains(document.elementFromPoint(x, y))) total += 1;
+            }
+          }
+          return total;
+        }, bloco);
+        expect(cobertos, `${id} (${bloco})`).toBe(0);
+      }
+    }
+  });
+}
+
+test('o fundo do palco continua preso no alto durante a abertura', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo({ top: 600, behavior: 'instant' }));
+  await expect.poll(() => page.locator('.palco__fundo').evaluate((n) => Math.round(n.getBoundingClientRect().top))).toBe(0);
+});
+
+// B-1: com movimento reduzido, passar o mouse não desliza nada.
+test('movimento reduzido: botão e lista de serviços não deslizam', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  for (const [alvo, mede] of [['#cta-abertura', '#cta-abertura'], ['.lista a >> nth=0', '.lista h3 >> nth=0']]) {
+    await page.locator(alvo).hover();
+    await expect(page.locator(mede)).toHaveCSS('transform', 'none');
+  }
+});
+
+// B-2: sem Popover (Safari 16.4, Firefox 114) o menu abre, fecha e leva à seção.
+test('menu em navegador sem Popover', async ({ page }) => {
+  await page.addInitScript(() => { delete HTMLElement.prototype.popover; });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const botao = page.getByRole('button', { name: 'Menu' });
+  await expect(botao).toHaveAttribute('aria-expanded', 'false');
+  await botao.click();
+  await expect(botao).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#menu')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#menu')).toBeHidden();
+  await expect(botao).toBeFocused();
+  await botao.click();
+  await page.locator('#menu a').first().click();
+  await expect(page.locator('#menu')).toBeHidden();
+});
+
+// B-3: em 320 px (zoom) os exemplos cabem na tela.
+test('em 320 px os cartões de exemplo não vazam para o lado', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const vazando = await page.locator('.exemplos, .exemplos *').evaluateAll((nos) => nos
+    .filter((n) => n.getBoundingClientRect().right > 320.5)
+    .map((n) => `${n.tagName} ${n.className} ${Math.round(n.getBoundingClientRect().right)}`));
+  expect(vazando).toEqual([]);
+});
+
+// B-4: sair do menu com Tab fecha o menu.
+test('menu fecha quando o foco sai dele', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Menu' }).press('Enter');
+  await expect(page.locator('#menu')).toBeVisible();
+  await page.locator('#menu a').last().focus();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#menu')).toBeHidden();
+});
+
+// Trocas do Copy (docs/copy/2026-12-23-u006-textos-do-prototipo.md).
+test('textos dos exemplos dizem que são inventados', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.msg small')).toHaveText(['Exemplo', 'Exemplo', 'Exemplo']);
+  await expect(page.locator('.maquina__nota')).toHaveText('Exemplos inventados do que dá para construir.');
+  await expect(page.locator('.exemplos')).toContainText('Tem horário terça para limpeza?');
+  await expect(page.locator('.painel dt').filter({ hasText: 'Para você' })).toHaveCount(1);
+});
+
+test('em 320 px o topo mostra o logo e o menu inteiros com o botão de WhatsApp', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.locator('#produtos').evaluate((n) => n.scrollIntoView({ behavior: 'instant' }));
+  await expect(page.locator('.topo')).toHaveClass(/com-cta/);
+  const medidas = await page.evaluate(() => ({
+    logo: document.querySelector('.topo__logo img').getBoundingClientRect().width,
+    fim: document.querySelector('.topo__menu').getBoundingClientRect().right,
+  }));
+  expect(medidas.logo).toBeGreaterThanOrEqual(60);
+  expect(medidas.fim).toBeLessThanOrEqual(312);
+});

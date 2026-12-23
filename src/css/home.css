@@ -1,5 +1,6 @@
 /* ---------- palco: abertura + máquina ---------- */
-.palco { position: relative; isolation: isolate; }
+/* clip, não hidden: corta o fundo no fim do palco sem desligar o sticky */
+.palco { position: relative; isolation: isolate; overflow: clip; }
 .palco__fundo { position: sticky; top: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: hidden; z-index: -1; pointer-events: none; }
 #cena { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms var(--curva); }
 /* contrato da cena 3D (fase 2): ela cria o canvas #cena em .palco__fundo e põe .tem3d na raiz no primeiro quadro */
@@ -57,7 +58,7 @@ h1 { font-size: clamp(2.375rem, 11.4vw, 3.5rem); line-height: 1.02; letter-spaci
 .troca > span { display: block; }
 .troca > span:not(.on) { display: none; }
 .alvo--maquina { width: min(220px, 56vw); aspect-ratio: 1; }
-.exemplos { display: grid; gap: var(--e5); width: 100%; max-width: 1180px; }
+.exemplos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e5); width: 100%; max-width: 1180px; }
 .exemplo { display: grid; gap: var(--e3); align-content: start; }
 .msg { justify-self: start; background: var(--grafite); border: 1px solid var(--linha); border-radius: var(--raio); border-bottom-left-radius: 2px; padding: var(--e3) var(--e4); }
 .msg small { display: block; color: var(--cinza); font-size: .875rem; }
@@ -69,7 +70,7 @@ h1 { font-size: clamp(2.375rem, 11.4vw, 3.5rem); line-height: 1.02; letter-spaci
 .agenda li { display: flex; gap: var(--e4); padding: var(--e2) 0; border-top: 1px solid #d9d9d9; }
 .agenda li span:first-child { font-variant-numeric: tabular-nums; font-weight: 800; min-width: 3.5em; }
 .agenda .novo { background: var(--neon); margin: 0 calc(-1 * var(--e3)); padding-inline: var(--e3); border-radius: var(--e1); border-top-color: var(--neon); }
-.painel { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--e2); }
+.painel { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: var(--e2); }
 .painel div { padding: var(--e2) var(--e3); border: 1px solid #d9d9d9; border-radius: var(--e2); }
 .painel dt { font-size: .875rem; color: #4d4d4d; }
 .painel dd { font-size: 1.75rem; font-weight: 800; }
@@ -148,7 +149,8 @@ figcaption { font-size: .875rem; margin-top: var(--e4); }
 .lista p { color: var(--cinza); font-weight: 300; max-width: 40ch; }
 .lista span { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; color: var(--neon); }
 .lista span::after { content: "\2192"; margin-left: var(--e2); }
-.lista a:hover h3, .lista a:focus-visible h3 { color: var(--neon); transform: translateX(var(--e3)); }
+.lista a:hover h3, .lista a:focus-visible h3 { color: var(--neon); }
+@media (prefers-reduced-motion: no-preference) { .lista a:hover h3, .lista a:focus-visible h3 { transform: translateX(var(--e3)); } }
 @media (min-width: 900px) {
   .lista a { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) minmax(0, 3fr); align-items: center; gap: var(--e6); padding: var(--e6) 0; }
   .lista span { justify-self: end; font-size: .9375rem; }
