@@ -7,5 +7,5 @@ import { ligarMovimento, soltarPalcos } from './home/movimento.js';
 window.utopia = { servico: 0, pausado: false, aVista: false, fimAVista: false, cena: null };
 
 const montada = montarEmPartes();
-prepararCena(window.utopia, { montada, aoParar: soltarPalcos });
+prepararCena(window.utopia, { carregarCena: () => import('./cena/cena.js'), montada, aoParar: soltarPalcos });
 ligarMovimento(window.utopia, { montada, vaiTentar3d: window.utopia.cena?.situacao !== 'parada' });

@@ -77,11 +77,19 @@ test('logos dos clientes somam até 40 KB', () => {
 });
 
 test('3D: código à parte, até 180 KB, sem pedido adiantado no HTML nem objeto de teste exposto', () => {
-  const pedacos = readdirSync(new URL('assets/', dist)).filter((n) => /^(cena|three).*\.js$/.test(n));
-  assert.ok(pedacos.some((n) => n.startsWith('cena')), 'a cena tem arquivo próprio');
+  // A cena e tudo o que ela importa: o three fica num pedaço dividido com as páginas de serviço, com outro nome.
+  const cena = readdirSync(new URL('assets/', dist)).find((n) => /^cena-.*\.js$/.test(n));
+  assert.ok(cena, 'a cena tem arquivo próprio');
+  const pedacos = [cena];
+  for (const nome of pedacos) {
+    for (const [, outro] of readFileSync(new URL(`assets/${nome}`, dist), 'utf8').matchAll(/(?:from|import)\s*"\.\/([^"]+\.js)"/g)) {
+      if (!pedacos.includes(outro)) pedacos.push(outro);
+    }
+  }
+  assert.ok(pedacos.some((n) => n.startsWith('motor')), 'o motor entra na conta');
   const conteudos = pedacos.map((n) => readFileSync(new URL(`assets/${n}`, dist)));
   const total = conteudos.reduce((soma, c) => soma + gzipSync(c).length, 0);
   assert.ok(total <= 180 * 1024, `${total} bytes`);
-  assert.doesNotMatch(home, /assets\/(cena|three)/);
+  assert.doesNotMatch(home, /assets\/(cena|motor|three)/);
   conteudos.forEach((c) => assert.doesNotMatch(c.toString(), /__cobra/));
 });

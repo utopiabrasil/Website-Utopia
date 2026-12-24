@@ -11,7 +11,7 @@ for (const pagina of SERVICOS) {
     await page.goto(pagina);
     await expect(page.locator('#cta-abertura')).toBeInViewport({ ratio: 1 });
     await expect(page.locator('.topo__cta')).toBeHidden();
-    await page.locator('.fazemos').scrollIntoViewIfNeeded();
+    await page.locator('main > section').nth(2).scrollIntoViewIfNeeded();
     await expect(page.locator('.topo__cta')).toBeVisible();
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await expect(page.locator('.topo__cta')).toBeHidden();
@@ -47,6 +47,35 @@ test('entrada das páginas não desloca o conteúdo', async ({ page }) => {
     }));
     expect(total, pagina).toBeLessThan(0.1);
   }
+});
+
+// A página modelo tem 3D; as outras cinco ainda não.
+const MODELO = '/pages/agentes-ia.html';
+
+for (const [width, height] of [[390, 844], [1440, 900]]) {
+  test(`modelo em ${width}: o 3D entra, pausa, e a cobra fecha no logo`, async ({ page }) => {
+    const erros = [];
+    page.on('pageerror', (e) => erros.push(e.message));
+    await page.setViewportSize({ width, height });
+    await page.goto(MODELO);
+    await expect(page.locator('html')).toHaveClass(/tem3d/, { timeout: 20_000 });
+    await expect(page.locator('#pausa')).toBeVisible();
+    await page.locator('#pausa').click();
+    await expect(page.locator('#pausa')).toHaveText('Continuar animação');
+    await page.evaluate(() => document.querySelector('.chamada').scrollIntoView({ behavior: 'instant' }));
+    await expect(page.locator('#pausa-fim')).toBeInViewport();
+    await expect(page.locator('.chamada .botao')).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => window.utopia.cena.situacao)).toBe('ativa');
+    expect(erros).toEqual([]);
+  });
+}
+
+test('modelo com movimento reduzido: desenhos parados, sem 3D e sem botão de pausa', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(MODELO);
+  await expect(page.locator('.parado').first()).toBeVisible();
+  await expect(page.locator('.pausa')).toHaveCount(0);
+  await expect(page.locator('#cena')).toHaveCount(0);
 });
 
 test('página não encontrada leva ao início', async ({ page }) => {

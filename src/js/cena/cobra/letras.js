@@ -44,8 +44,9 @@ export function criarVez(porQuadro) {
   });
 }
 
-export function criarSombraDasLetras() {
-  const elementos = [...document.querySelectorAll(TEXTOS)];
+/** `textos`: seletor dos grupos de texto da página; sem ele, os da home. */
+export function criarSombraDasLetras(textos = TEXTOS) {
+  const elementos = [...document.querySelectorAll(textos)];
   const acesos = new Set();
   const vez = criarVez(LEITURAS_POR_QUADRO);
   let lugares = [];
@@ -57,7 +58,8 @@ export function criarSombraDasLetras() {
   };
   return {
     medir() {
-      const curva = document.querySelector('.quem').getBoundingClientRect().top + scrollY - alturaDaCurva();
+      const meiaLua = document.querySelector('.quem');
+      const curva = meiaLua ? meiaLua.getBoundingClientRect().top + scrollY - alturaDaCurva() : Infinity;
       const estreita = matchMedia('(max-width: 899px)').matches;
       lugares = elementos.filter((el) => !(estreita && el.matches(SOB_O_PALCO))).map((el) => {
         const r = el.getBoundingClientRect();
