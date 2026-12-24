@@ -32,10 +32,10 @@ function criarRota() {
   return {
     atual: () => rota,
     medir() {
-      const nova = assinaturaDaPagina();
-      if (nova === assinatura) return;
-      assinatura = nova;
+      if (assinaturaDaPagina() === assinatura) return;
       rota = montarRota(lerPagina());
+      // Depois de ler: a leitura acerta a caixa do logo do fim, e isso pode mudar a altura da página.
+      assinatura = assinaturaDaPagina();
     },
   };
 }

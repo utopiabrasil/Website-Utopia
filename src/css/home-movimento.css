@@ -205,5 +205,5 @@
   transform-origin: bottom; transform: scaleY(calc(1 - var(--p, 1)));
 }
 
-/* o logo da chamada precisa do mesmo tamanho da abertura */
-.com-obra .chamada__simbolo { width: min(560px, 80vw); }
+/* o logo da chamada precisa do mesmo tamanho da abertura: --teto vem de cobra/pagina.js */
+.com-obra .chamada__simbolo { width: min(560px, 80vw, var(--teto, 560px)); }

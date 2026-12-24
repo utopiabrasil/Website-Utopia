@@ -114,9 +114,12 @@ function chamada({ itens, na, desloca, H, R, fora }, { fecha, pagina }) {
   return rolo;
 }
 
-/** A cobra tem o tamanho do logo da página: `abre` é o SVG da marca, com 2,9592 raios de largura. */
+/** Largura de cada caixa do logo, em raios da meia-lua. */
+export const LARGURA = { abre: 2.9592, fecha: 3.1 };
+
+/** A cobra tem o tamanho do logo da página: `abre` é a marca da abertura e `fecha`, o logo da chamada. */
 const raioDoLogo = ({ abre, fecha, obra }) => Math.min(
-  abre.w / 2.9592, fecha.w / 3.1, ...(obra ? [obra.w / 3.3, obra.h / 2.3] : []),
+  abre.w / LARGURA.abre, fecha.w / LARGURA.fecha, ...(obra ? [obra.w / 3.3, obra.h / 2.3] : []),
 );
 
 /** `p` são as caixas lidas por pagina.js. Devolve tudo o que o quadro precisa para saber onde a cobra está. */

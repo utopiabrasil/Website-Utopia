@@ -41,6 +41,7 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
 - O tempo e a forma da entrada e do fecho estão em `cobra/transicao.js`, em contas puras. `modelo.js` avança esse estado; `cobra/fusao.js` leva cada ponto do corpo ao bloco do logo (`cobra/bloco.js`).
 - Enquanto nenhum sulco abriu, quem aparece é a peça inteira (`cobra/peca.js`).
 - `.marca`, em `home.css`, é a régua: a foto e o 3D medem a mesma caixa.
+- O 3D tem um raio só, o do logo da abertura. `cobra/pagina.js` passa esse tamanho para a caixa do logo do fim em `--teto`.
 - As quatro fotos `assets/home/logo3d*.webp` são deste material, luz e ângulo. Mudou algum deles, peça fotos novas ao Designer.
 
 ## Preparar sem travar

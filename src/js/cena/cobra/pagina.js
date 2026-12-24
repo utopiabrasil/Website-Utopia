@@ -1,4 +1,6 @@
 // Lê a página para o roteiro da cobra. Só roda na montagem e quando o tamanho muda, nunca no quadro.
+import { LARGURA } from './roteiro.js';
+
 const um = (seletor) => document.querySelector(seletor);
 
 const caixa = (el, topoDe = -window.scrollY) => {
@@ -25,7 +27,15 @@ function lerObra() {
   return { x: solta.cx, y: topo + solta.h / 2, w: solta.w, h: solta.h, de, ate };
 }
 
+/** O 3D tem um raio só, o do logo da abertura: a caixa do logo do fim acompanha (o CSS dá o teto). */
+function igualarFecho() {
+  const teto = `${((um('.marca').getBoundingClientRect().width / LARGURA.abre) * LARGURA.fecha).toFixed(1)}px`;
+  const fecho = um('.chamada__simbolo');
+  if (fecho.style.getPropertyValue('--teto') !== teto) fecho.style.setProperty('--teto', teto);
+}
+
 export function lerPagina() {
+  igualarFecho();
   const W = document.documentElement.clientWidth;
   const preso = um('.maquina__preso');
   const noPreso = (el) => caixa(el, preso.getBoundingClientRect().top);
