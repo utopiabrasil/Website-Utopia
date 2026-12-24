@@ -72,13 +72,27 @@ details p { padding-bottom: var(--e5); max-width: 56ch; color: var(--cinza); fon
 @media (min-width: 900px) { .perguntas { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 
 /* ---------- chamada: a cobra volta a ser o logo ---------- */
-.chamada { position: relative; overflow-x: clip; min-height: 100svh; padding: var(--e8) var(--margem) var(--e9); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--e5); background: var(--neon); color: var(--preto); }
+/* tela inteira: a barra de vidro flutua por cima, sem empurrar o botão do fim para fora. */
+.chamada { scroll-margin-top: calc(-1 * (var(--topo) + var(--e2))); position: relative; overflow-x: clip; min-height: 100svh; padding: var(--e8) var(--margem) var(--e9); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--e5); background: var(--neon); color: var(--preto); }
 .chamada__simbolo { width: min(440px, 74vw); height: auto; fill: var(--preto); }
 .chamada h2 { font-size: clamp(2.75rem, 1.2rem + 5.4vw, 6rem); max-width: 14ch; }
 .chamada p { font-size: 1.25rem; }
 .chamada .botao { background: var(--preto); color: var(--neon); }
 .chamada :focus-visible { outline-color: var(--preto); }
 @media (max-height: 940px) and (min-width: 900px) { .chamada { padding-block: var(--e7); gap: var(--e4); } .chamada h2 { font-size: 4rem; } }
+
+/* ---------- sombra das letras quando a cobra passa atrás (U-015, como na home) ---------- */
+/* Da cor do fundo da seção: só se vê por cima da cobra. Quem liga a classe é cena/cobra/letras.js. */
+.problema, .chamada { --atras: var(--neon); }
+.pessoa { --atras: var(--branco); }
+.pergunta { --atras: var(--carvao); }
+.tem3d :is(.selo, h1, .abertura__apoio, .passo h2, .passo__texto > p, .perguntas h2, summary, .chamada > :is(h2, p)) { transition: filter 260ms ease-out, color 260ms ease-out; }
+.tem3d .cobra-atras {
+  --sombra-letra: var(--atras, var(--preto));
+  filter: drop-shadow(0 0 2px var(--sombra-letra)) drop-shadow(0 0 3px var(--sombra-letra)) drop-shadow(0 0 4px var(--sombra-letra)) drop-shadow(0 0 6px var(--sombra-letra));
+}
+/* texto cinza no escuro sobe um tom enquanto ela passa, para manter 4,5:1 */
+.tem3d :is(.abertura, .ensina, .pergunta, .marca-hora) :is(.selo, .abertura__apoio, .passo__texto > p).cobra-atras { color: #dcdcdc; }
 
 /* ---------- pausa: igual à da home ---------- */
 .pausa { position: absolute; right: 0; bottom: 0; z-index: 3; min-height: 44px; min-width: 96px; padding: 0 var(--e4); background: var(--preto); color: var(--branco); border: 1px solid var(--controle); border-radius: 999px; font: inherit; font-size: .875rem; }

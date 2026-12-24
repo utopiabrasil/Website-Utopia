@@ -34,6 +34,26 @@
 .tem3d :is(.cena-bq__tela, .cena-bq__texto, .historia__nota, .co__telas) { position: relative; z-index: 2; }
 
 
+/* ---------- sombra das letras quando a cobra passa atrás (U-015) ---------- */
+/* Da cor do fundo da seção: só se vê por cima da cobra. Segue o desenho das letras; quem liga é cena/cobra/letras.js.
+   Num grupo só (filter), a sombra de uma linha não cai sobre a outra. */
+.quem, .clientes, .chamada { --atras: var(--neon); }
+.bq { --atras: var(--bq-papel); }
+.co { --atras: var(--co-fundo); }
+.tem3d :is(.selo, h1, .abertura__apoio, .maquina__titulo, .maquina__nota, .quem__frase, .quem__texto, .projetos__cabeca > *,
+  .mundo__texto, .cena-bq__texto, .historia__nota, .co__nota, .co__telas figcaption, .servicos__cabeca, .lista a,
+  .clientes h2, .logos__nome, .como__cabeca, .trilho li, .chamada > :is(h2, p)) { transition: filter 260ms ease-out; }
+.tem3d .cobra-atras {
+  --sombra-letra: var(--atras, var(--preto));
+  filter: drop-shadow(0 0 2px var(--sombra-letra)) drop-shadow(0 0 3px var(--sombra-letra)) drop-shadow(0 0 4px var(--sombra-letra)) drop-shadow(0 0 6px var(--sombra-letra));
+}
+/* texto cinza sobe um tom enquanto ela passa, para manter 4,5:1 */
+.tem3d :is(.selo, .abertura__apoio, .maquina__nota, .historia__nota, .projetos__cabeca p, .servicos__cabeca p, .lista p, .trilho p,
+  .mundo__texto > p, .co__telas figcaption) { transition: filter 260ms ease-out, color 260ms ease-out; }
+.tem3d :is(.cobra-atras, .cobra-atras p):is(.selo, .abertura__apoio, .maquina__nota, .projetos__cabeca p, .servicos__cabeca p, .lista p, .trilho p) { color: #dcdcdc; }
+.tem3d .bq :is(.historia__nota.cobra-atras, .cobra-atras > p:last-child) { color: var(--bq-tinta); }
+.tem3d .co :is(figcaption.cobra-atras, .cobra-atras > p:last-child) { color: var(--co-texto); }
+
 /* ---------- textos que trocam ---------- */
 .anima .giro > span { transition: opacity 240ms var(--curva), transform 240ms var(--curva); }
 .giro > span.saiu { transform: translateY(-.45em); }

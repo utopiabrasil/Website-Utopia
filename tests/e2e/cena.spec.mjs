@@ -48,7 +48,6 @@ for (const tela of [CELULAR, COMPUTADOR]) {
 const FRACOS = [
   ['movimento reduzido', 'movimento-reduzido', {}],
   ['economia de dados', 'economia-de-dados', { economia: true }],
-  ['rede 3g', 'rede-lenta', { rede: '3g' }],
   ['2 GB de memória', 'pouca-memoria', { memoria: 2 }],
   ['sem WebGL 2', 'sem-webgl2', { semWebGL2: true }],
 ];
@@ -64,6 +63,27 @@ for (const [nome, motivo, aparelho] of FRACOS) {
     await conferirImagemParada(page, { semMovimento: motivo === 'movimento-reduzido' });
     expect(pedidos).toEqual([]);
     expect(erros).toEqual([]);
+  });
+}
+
+test('rede lenta de verdade: imagem parada e nenhum 3D baixado', async ({ page }) => {
+  const pedidos = ouvirPedidos3d(page);
+  await prepararMedida(page, { rede: '2g' });
+  const rede = await page.context().newCDPSession(page);
+  await rede.send('Network.enable');
+  await rede.send('Network.emulateNetworkConditions', { offline: false, latency: 1000, downloadThroughput: -1, uploadThroughput: -1 });
+  await page.goto('/');
+  await esperarParada(page, 'rede-lenta');
+  await conferirImagemParada(page);
+  expect(pedidos).toEqual([]);
+});
+
+// Com o computador ocupado o navegador chuta rede ruim até em localhost, e a cobra sumia (U-013).
+for (const rede of ['slow-2g', '3g']) {
+  test(`o navegador diz ${rede}, mas a página responde logo: o 3D entra`, async ({ page }) => {
+    await prepararMedida(page, { rede });
+    await page.goto('/');
+    await esperarCena(page);
   });
 }
 
@@ -258,7 +278,8 @@ test('no celular, respirando, desenha até 30 vezes por segundo', async ({ page 
   expect(porSegundo).toBeLessThanOrEqual(33);
 });
 
-test('quadro lento: primeiro menos pixels, depois imagem parada, sem erro', async ({ page }) => {
+test('quadro lento: menos pixels, depois imagem parada, e o 3D volta quando o computador alivia', async ({ page }) => {
+  test.setTimeout(60000);
   const erros = ouvirErros(page);
   await prepararMedida(page);
   await page.setViewportSize(COMPUTADOR);
@@ -272,7 +293,38 @@ test('quadro lento: primeiro menos pixels, depois imagem parada, sem erro', asyn
   await page.evaluate(() => { window.travarQuadroMs = 60; });
   await expect.poll(async () => { const p = await pixels(); return p > 0 && p <= 800_000; }, { timeout: 12000 }).toBe(true);
   expect(await situacao(page)).toEqual({ situacao: 'ativa', motivo: undefined });
-  await esperarParada(page, 'quadro-lento');
+  const descansando = { situacao: 'descansando', motivo: 'quadro-lento' };
+  await expect.poll(() => situacao(page), { timeout: 15000 }).toEqual(descansando);
+  await conferirImagemParada(page, { descansando: true });
+  // Ainda ocupado na primeira olhada (4 s): segue a imagem parada, sem desenhar.
+  expect((await contarQuadros(page, 6000)).desenhados).toBe(0);
+  expect(await situacao(page)).toEqual(descansando);
+  await page.evaluate(() => { window.travarQuadroMs = 0; });
+  await esperarCena(page);
+  await expect(page.locator('html')).toHaveClass(/tem3d/);
+  expect((await contarQuadros(page, 500)).desenhados).toBeGreaterThan(3);
+  expect(erros).toEqual([]);
+});
+
+test('aparelho que só fica lento com o 3D: volta duas vezes e para de vez', async ({ page }) => {
+  test.setTimeout(90000);
+  const erros = ouvirErros(page);
+  await prepararMedida(page);
+  await page.goto('/');
+  await esperarCena(page);
+  await page.evaluate(() => {
+    const raiz = document.documentElement;
+    window.entradas = 0;
+    const olhar = () => {
+      const tem = raiz.classList.contains('tem3d');
+      if (tem && !window.travarQuadroMs) window.entradas += 1;
+      window.travarQuadroMs = tem ? 60 : 0;
+    };
+    olhar();
+    new MutationObserver(olhar).observe(raiz, { attributes: true, attributeFilter: ['class'] });
+  });
+  await esperarParada(page, 'quadro-lento', 75000);
+  expect(await page.evaluate(() => window.entradas), 'a entrada e duas voltas').toBe(3);
   await conferirImagemParada(page);
   expect(erros).toEqual([]);
 });

@@ -1,5 +1,5 @@
 // Decide se a página ganha o 3D, baixa a cena depois do conteúdo e volta à imagem parada em qualquer falha.
-import { motivoParaFicarParada } from './regras.js';
+import { melhorResposta, motivoParaFicarParada } from './regras.js';
 import { entrar, sair } from './entrada.js';
 
 const ESPERA_MAXIMA_MS = 10000;
@@ -9,6 +9,7 @@ const lerAparelho = () => ({
   reduzido: menosMovimento.matches,
   economia: navigator.connection?.saveData ?? false,
   rede: navigator.connection?.effectiveType,
+  respostaMs: melhorResposta([...performance.getEntriesByType('navigation'), ...performance.getEntriesByType('resource')]),
   memoria: navigator.deviceMemory,
 });
 
@@ -55,10 +56,17 @@ async function abrir(estado, carregarCena, aoParar) {
   vigiar();
   sinal.addEventListener('abort', () => clearTimeout(relogio), { once: true });
   menosMovimento.addEventListener('change', (e) => e.matches && parar('movimento-reduzido'), { signal: sinal });
-  const aoPrimeiroQuadro = () => {
-    clearTimeout(relogio);
+  const mostrar = () => {
     entrar();
     estado.cena = { situacao: 'ativa' };
+  };
+  const aoDescansar = () => {
+    sair();
+    estado.cena = { situacao: 'descansando', motivo: 'quadro-lento' };
+  };
+  const aoPrimeiroQuadro = () => {
+    clearTimeout(relogio);
+    mostrar();
     performance.mark('utopia:cena-pronta');
   };
 
@@ -66,7 +74,7 @@ async function abrir(estado, carregarCena, aoParar) {
   performance.mark('utopia:cena-pedida');
   try {
     const { iniciar } = await carregarCena();
-    if (!sinal.aborted) await iniciar({ tela, contexto, estado, sinal, parar, aoPrimeiroQuadro });
+    if (!sinal.aborted) await iniciar({ tela, contexto, estado, sinal, parar, aoPrimeiroQuadro, aoDescansar, aoVoltar: mostrar });
   } catch (erro) {
     parar('erro', erro);
   }

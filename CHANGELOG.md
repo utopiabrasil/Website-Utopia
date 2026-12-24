@@ -20,6 +20,8 @@
 - 23/12/2026: ícones de Missão, Visão e Valores passam de SVG (1.475 KB comprimidos) para WebP (16 KB). [U-001](docs/handoffs/2026-12-23-u001-consertos.md)
 
 ### Corrigido
+- 24/12/2026: a sombra atrás do texto segue as letras e só aparece onde a cobra passa; o corpo dela não escurece mais em caixa. [U-015](docs/handoffs/2026-12-24-u015-sombra-das-letras.md)
+- 24/12/2026: a cobra não some mais por rede suposta lenta, e volta depois de um aperto do computador. [U-015](docs/handoffs/2026-12-24-u015-sombra-das-letras.md)
 - 24/12/2026: a cena 3D não pede mais quadro com a aba escondida. [U-006](docs/handoffs/2026-12-24-u007-paginas.md)
 - 24/12/2026: em telas de 600 a 1024 px, o logo do fim da home tem o mesmo tamanho em 3D e na foto. [U-011](docs/handoffs/2026-12-24-u011-entrada-no-site.md)
 - 23/12/2026: rodapé da home cabe em telas com menos de 360 px, sem rolagem lateral. [U-010](docs/handoffs/2026-12-23-u010-rodape-320.md)

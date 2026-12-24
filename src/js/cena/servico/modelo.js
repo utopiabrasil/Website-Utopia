@@ -5,6 +5,7 @@ import { cabecaEm } from '../cobra/caminho.js';
 import { criarCobra } from '../cobra/corpo.js';
 import { criarLampadas, criarReflexo } from '../cobra/estudio.js';
 import { criarFundo } from '../cobra/fundo.js';
+import { criarSombraDasLetras } from '../cobra/letras.js';
 import { criarLogoVivo } from '../cobra/logo-vivo.js';
 import { criarMovimento } from '../cobra/movimento.js';
 import { trocar } from '../cobra/pecas.js';
@@ -24,6 +25,8 @@ const CABE = { l: 3.8, a: 4.6 };
 const FUNDURA = 0.45;
 /** Segundos de cada volta do celular da abertura: as mensagens chegam, ficam e saem. */
 const VOLTA_DO_FONE_S = 7;
+/** Onde a sombra das letras pode ligar. A conversa de exemplo fica de fora: os balões já têm fundo. */
+const TEXTOS = '.selo, .abertura h1, .abertura__apoio, .passo h2, .passo__texto > p, .perguntas h2, .perguntas summary, .chamada > h2, .chamada > p';
 
 const caixaNaPagina = (el) => {
   const r = el.getBoundingClientRect();
@@ -77,16 +80,18 @@ function criarAtor(ator, medidas) {
     });
     const l = lugarDoAtor(caixas, rolagem, altura);
     const { grupo } = ator;
-    grupo.visible = l.cy + l.h / 2 > 0 && l.cy - l.h / 2 < altura;
+    grupo.visible = l.escala > 0.01 && l.cy + l.h / 2 > 0 && l.cy - l.h / 2 < altura;
     if (!grupo.visible) return false;
     const segundos = tempo / 1000;
     const desenhar = (i) => CENAS[i](i ? l.avancos[i] : voltaDoFone(segundos), segundos);
-    ator.aplicar(trocar(desenhar(l.de), desenhar(l.para), l.k, QUANTAS));
+    const obra = desenhar(l.obra);
+    ator.aplicar(trocar(obra, obra, 0, QUANTAS));
     const { x, y } = ponto(l.cx, l.cy);
-    const s = Math.min((l.w * u) / CABE.l, (l.h * u) / CABE.a);
+    const s = Math.min((l.w * u) / CABE.l, (l.h * u) / CABE.a) * l.escala;
     // Atrás: onde os dois se cruzam, a cobra passa na frente.
     grupo.position.set(x, y, -tw * u - s * 0.5);
-    grupo.rotation.set(0.1, -0.3 + 0.12 * Math.sin(segundos * 0.6), 0);
+    // Encolhendo e crescendo ele gira: lê como um objeto virando o outro.
+    grupo.rotation.set(0.1, -0.3 + 0.12 * Math.sin(segundos * 0.6) + (1 - l.escala) * 1.8, 0);
     grupo.scale.set(s, s, s * FUNDURA);
     return true;
   };
@@ -100,6 +105,7 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
   const luz = criarLuz();
   const cobra = criarCobra(luz.uniformes, ehCelular(innerWidth));
   await respirar();
+  const letras = criarSombraDasLetras(TEXTOS);
   const ator = criarPecas(QUANTAS);
   const fundo = criarFundo();
   // Os programas da placa são preparados com todas as peças já com forma.
@@ -115,6 +121,7 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
     if (sinal.aborted) return;
     caminho.medir();
     luz.medir();
+    letras.medir();
   };
   medir();
   const perseguir = criarPerseguicao(pedirQuadro);
@@ -137,6 +144,9 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
       };
       const { forma, fechando, reabrindo } = transicao.avancar({ ...quadro, rota, macio });
       const naTela = mover(rota, pose, forma, claroAVista);
+      letras.atualizar(naTela && cobra.corpo.visible ? cobra.corpo.geometry.attributes.position.array : null, {
+        rolagem, largura, altura, u, tw: rota.tw, ler: quadro.caixaPresa,
+      });
       if (reabrindo || (fechando && naTela)) pedirQuadro();
       const partes = [
         naTela,
@@ -153,6 +163,7 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
       });
     },
     soltar() {
+      letras.soltar();
       percorrer(cena, ({ geometry, material }) => {
         geometry.dispose();
         material.map?.dispose();

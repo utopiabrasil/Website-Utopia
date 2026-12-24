@@ -1,9 +1,8 @@
-// Materiais da cobra: verniz verde no escuro e preto no claro. Apaga atrás de texto e some debaixo do bloco por onde mergulha.
+// Materiais da cobra: verniz verde no escuro e preto no claro. Some debaixo do bloco por onde mergulha.
 import { Color, MeshPhysicalMaterial, Vector2, Vector3, Vector4 } from 'three';
 import { CENTRO, CHANFRO } from './bloco.js';
 
 export const MAX_CLAROS = 4;
-export const MAX_TEXTOS = 12;
 
 const caixas = (n) => ({ value: Array.from({ length: n }, () => new Vector4()) });
 
@@ -11,7 +10,6 @@ const caixas = (n) => ({ value: Array.from({ length: n }, () => new Vector4()) }
 export const criarUniformes = () => ({
   uTela: { value: new Vector2(1, 1) },
   uClaro: caixas(MAX_CLAROS),
-  uTexto: caixas(MAX_TEXTOS),
   uTras: { value: new Vector4() },
   /** Escamas: quanto aparecem, o comprimento do corpo em grossuras e a grossura em unidades da cena. */
   uPele: { value: 1 },
@@ -25,16 +23,11 @@ export const criarUniformes = () => ({
 });
 
 const COMUM = `
-uniform vec2 uTela; uniform vec4 uClaro[${MAX_CLAROS}]; uniform vec4 uTexto[${MAX_TEXTOS}]; uniform vec4 uTras;
+uniform vec2 uTela; uniform vec4 uClaro[${MAX_CLAROS}]; uniform vec4 uTras;
 uniform vec3 uChao; uniform float uPele; uniform float uCorpo; uniform float uRelevo;
 uniform vec2 uLuz;
 varying float vTras; varying float vTom; varying float vJunto; varying vec4 vPele; varying vec2 vLugar;
 float dentro(vec4 r, vec2 p) { vec2 a = step(r.xy, p) * step(p, r.zw); return a.x * a.y; }
-float perto(vec4 r, vec2 p) {
-  if (r.z <= r.x) return 0.0;
-  vec2 d = max(max(r.xy - p, p - r.zw), 0.0);
-  return 1.0 - smoothstep(4.0, 34.0, length(d));
-}
 vec2 pixelDaTela() { return vec2(gl_FragCoord.x, uTela.y - gl_FragCoord.y) * uTela.x; }
 float noClaro(vec2 px) {
   float claro = 0.0;
@@ -97,11 +90,8 @@ const COR = `#include <color_fragment>
   vec2 px = pixelDaTela();
   if (escondida(px)) discard;
   float claro = noClaro(px);
-  float texto = 0.0;
-  for (int i = 0; i < ${MAX_TEXTOS}; i++) texto = max(texto, perto(uTexto[i], px));
   diffuseColor.rgb = mix(uEscuro, uNoClaro, claro) * vTom;
-  ${ESCAMAS}
-  diffuseColor.a *= 1.0 - mix(0.86, 0.93, claro) * texto;`;
+  ${ESCAMAS}`;
 
 // A borda arredondada da base do logo, ponto a ponto na tela: nos anéis ela saía em dentes (U-011, 74ab0f7).
 // O sinal de vJunto diz a meia-lua; 1 - |vJunto| é a distância até a base. Só na face: no avesso acendia pontos brancos.
@@ -135,7 +125,7 @@ export function pintar(material, uniformes, [escuro, claro]) {
 #ifdef USE_CLEARCOAT
   clearcoatNormal = normalize(mix(clearcoatNormal, normal, 0.35 * pele));
 #endif`)
-      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance *= (1.0 - claro) * (1.0 - texto) * mix(1.0, vTom * (1.0 - 0.55 * fenda) * (1.0 - 0.5 * mancha + 0.9 * barriga), pele);\n${LUZ}`)}`;
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance *= (1.0 - claro) * mix(1.0, vTom * (1.0 - 0.55 * fenda) * (1.0 - 0.5 * mancha + 0.9 * barriga), pele);\n${LUZ}`)}`;
   };
   material.customProgramCacheKey = () => 'cobra';
   return material;

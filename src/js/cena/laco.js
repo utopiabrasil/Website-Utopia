@@ -1,4 +1,5 @@
 // Quando desenhar e com que qualidade. As decisões puras estão em regras.js.
+import { criarDescanso } from './descanso.js';
 import { criarMedidor, ehCelular, proximoNivel, ritmo } from './regras.js';
 
 const MEIO_RITMO_MS = 30;
@@ -48,8 +49,11 @@ export function criarDesenho({ palco, modelo, medidas, estado }) {
   };
 }
 
-export function criarLaco({ desenho, estado, parar }) {
-  const medidor = criarMedidor();
+/** `aoDescansar`: ficou lento, entra a imagem parada. `aoVoltar`: aliviou, e o quadro novo já está na tela. */
+export function criarLaco({ desenho, estado, parar, aoDescansar, aoVoltar }) {
+  const descanso = criarDescanso();
+  let medidor = criarMedidor();
+  let descansando = false;
   let id = 0;
   let encerrado = false;
   let sujo = true;
@@ -70,11 +74,27 @@ export function criarLaco({ desenho, estado, parar }) {
       desdeRolagem: agora - ultimaRolagem, emCena: estado.aVista || estado.fimAVista, celular: desenho.celular(),
     });
   };
+  const descansar = () => {
+    descansando = true;
+    quadroAnterior = 0;
+    desenhouAntes = false;
+    aoDescansar();
+    descanso.comecar({
+      aoDesistir: () => parar('quadro-lento'),
+      aoVoltar() {
+        descansando = false;
+        medidor = criarMedidor();
+        sujo = true;
+        acordar();
+        requestAnimationFrame(() => { if (!encerrado) aoVoltar(); });
+      },
+    });
+  };
   const quadro = (agora) => {
     const agir = decidir(agora);
     // Só conta o intervalo logo depois de um desenho: é nele que o custo aparece, mesmo a 30 por segundo.
     const lento = desenhouAntes && medidor.registrar(agora - quadroAnterior);
-    if (lento && !desenho.baixarQualidade()) return parar('quadro-lento');
+    if (lento && !desenho.baixarQualidade()) return descansar();
     if (agir === 'nenhum') {
       quadroAnterior = 0;
       desenhouAntes = false;
@@ -100,12 +120,12 @@ export function criarLaco({ desenho, estado, parar }) {
   };
   // Aba escondida não pede quadro: ao voltar, visibilitychange acorda o laço.
   function acordar() {
-    if (!id && !encerrado && !document.hidden) id = requestAnimationFrame(protegido);
+    if (!id && !encerrado && !descansando && !document.hidden) id = requestAnimationFrame(protegido);
   }
   return {
     acordar,
     redesenhar: () => { sujo = true; acordar(); },
     ajustar: desenho.ajustar,
-    encerrar: () => { encerrado = true; cancelAnimationFrame(id); },
+    encerrar: () => { encerrado = true; cancelAnimationFrame(id); descanso.encerrar(); },
   };
 }

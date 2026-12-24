@@ -17,7 +17,7 @@ const irAoFecho = async (page) => {
 };
 
 for (const tela of TELAS) {
-  test(`a foto do logo só sai com o 3D já na tela, e os balões vêm depois da cobra, em ${tela.width}`, async ({ page }) => {
+  test(`a foto só sai com o 3D já na tela, e os balões não esperam por ela, em ${tela.width}`, async ({ page }) => {
     const erros = ouvirErros(page);
     await page.addInitScript(() => {
       window.ordem = [];
@@ -34,8 +34,11 @@ for (const tela of TELAS) {
     await expect(page.locator('.balao--entra')).toHaveCSS('opacity', '1', { timeout: 10000 });
     await expect(foto).toHaveCSS('opacity', '0');
     const ordem = await page.evaluate(() => window.ordem);
-    expect(ordem.map((o) => o.nome)).toEqual(['tem3d', 'entrou', 'cobra-pronta']);
-    expect(ordem[2].em - ordem[0].em, 'os balões esperam a cobra se formar').toBeGreaterThan(1000);
+    const em = Object.fromEntries(ordem.map((o) => [o.nome, o.em]));
+    expect(Object.keys(em).sort()).toEqual(['cobra-pronta', 'entrou', 'tem3d']);
+    expect(em.entrou, 'a foto saiu antes de o 3D estar na tela').toBeGreaterThan(em.tem3d);
+    // Desde a U-012 a cobra já nasce formada: nada na abertura segura os balões.
+    expect(em['cobra-pronta'], 'os balões esperaram a cobra').toBeLessThanOrEqual(em.entrou);
     expect(erros).toEqual([]);
   });
 
