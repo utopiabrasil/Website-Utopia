@@ -24,6 +24,7 @@
 - 23/12/2026: ícones de Missão, Visão e Valores passam de SVG (1.475 KB comprimidos) para WebP (16 KB). [U-001](docs/handoffs/2026-12-23-u001-consertos.md)
 
 ### Corrigido
+- 24/12/2026: o teste de contraste da home para a troca de textos antes de ler, e não falha mais por acaso. [U-017](docs/handoffs/2026-12-24-u017-teste-axe.md)
 - 24/12/2026: a cobra não some mais no começo do bloco do Butequim; atravessa a borda do papel inteira. [U-016](docs/handoffs/2026-12-24-u016-barra-vidro.md)
 - 24/12/2026: a sombra atrás do texto segue as letras e só aparece onde a cobra passa; o corpo dela não escurece mais em caixa. [U-015](docs/handoffs/2026-12-24-u015-sombra-das-letras.md)
 - 24/12/2026: a cobra não some mais por rede suposta lenta, e volta depois de um aperto do computador. [U-015](docs/handoffs/2026-12-24-u015-sombra-das-letras.md)
