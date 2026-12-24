@@ -18,6 +18,7 @@
 - 23/12/2026: ícones de Missão, Visão e Valores passam de SVG (1.475 KB comprimidos) para WebP (16 KB). [U-001](docs/handoffs/2026-12-23-u001-consertos.md)
 
 ### Corrigido
+- 24/12/2026: em telas de 600 a 1024 px, o logo do fim da home tem o mesmo tamanho em 3D e na foto. [U-011](docs/handoffs/2026-12-24-u011-entrada-no-site.md)
 - 23/12/2026: rodapé da home cabe em telas com menos de 360 px, sem rolagem lateral. [U-010](docs/handoffs/2026-12-23-u010-rodape-320.md)
 - 23/12/2026: correções da revisão da home: fundo da abertura não cobre mais os títulos, menu sem Popover e ao sair com Tab, movimento reduzido, 320 px e textos dos exemplos. [U-006](docs/handoffs/2026-12-23-u006-fase1.md)
 - 23/12/2026: dependências sem alertas no `npm audit`. [U-006](docs/handoffs/2026-12-23-u006-fase0.md)

@@ -74,6 +74,20 @@ for (const tela of TELAS) {
   });
 }
 
+test('a caixa do logo do fim tem o tamanho do logo 3D, também nas larguras do meio', async ({ page }) => {
+  const raios = () => page.evaluate(() => {
+    const largura = (nome) => document.querySelector(nome).getBoundingClientRect().width;
+    return Math.abs(largura('.chamada__simbolo') / 3.1 / (largura('.marca') / 2.9592) - 1);
+  });
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto('/');
+  await esperarCena(page);
+  for (const [width, height] of [[768, 1024], [600, 900], [899, 900], [900, 800], [1024, 768], [390, 844], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await expect.poll(raios, { message: `${width}x${height}` }).toBeLessThan(0.02);
+  }
+});
+
 test('pausar no meio da entrada mostra os balões e para de desenhar', async ({ page }) => {
   await prepararMedida(page);
   await page.goto('/');

@@ -39,6 +39,9 @@ Processador 4x mais lento, sem cache, 3 visitas cada; tempo até a foto aparecer
 
 Coube nas duas: a foto não foi reduzida (17 KB em 390, 29 KB em 1440). A rede mais dura virou teste em `cena-custo.spec.mjs`. O teste usa o servidor local, que não comprime os arquivos: 1,81 a 2,24 s em 390. Com outro build rodando no mesmo computador, duas das três visitas em 390 passaram do limite (2,68 s numa delas); por isso o teste espera o computador folgar e aceita até 3 visitas, como os outros testes de tempo. É simulação no computador: não inclui o tempo de abrir a conexão segura com o servidor.
 
+## Logo do fim nas larguras do meio
+Conferência do Designer (`e0c7009`): o encaixe está fiel ao protótipo, com um ajuste. Entre 600 e 1024 px o logo 3D do fim ficava 9% a 24% menor que a caixa. Agora a caixa acompanha o logo da abertura (`--teto`, de `cobra/pagina.js`). Teste novo em `entrada.spec.mjs`, em 390, 600, 768, 899, 900, 1024 e 1440: diferença abaixo de 2%. Antes do conserto, 768 dava 12,7%.
+
 ## Mudou nos testes
 - **Decidido (S24):** a foto fica. A U-008 pede texto como maior elemento da abertura (LCP). A foto aprovada é maior que o texto em 390 e 1440. O teste agora aceita a foto, com pré-carga, e cobra o prazo de 2,5 s (sem lentidão: até 220 ms).
 - Referências da home refeitas nas 4 larguras. Conferido antes: só os dois logos e os balões mudaram.
