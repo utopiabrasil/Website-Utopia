@@ -1,9 +1,9 @@
-// As 12 peças dos serviços na placa de vídeo. A forma é um uniforme: mudar de tamanho não reenvia vértice nenhum.
+// As peças de retângulo arredondado na placa de vídeo (serviços e objetos da abertura). A forma é um uniforme: mudar de tamanho não reenvia vértice nenhum.
 import { BufferAttribute, BufferGeometry, Color, Group, Mesh, MeshPhysicalMaterial, Vector4 } from 'three';
 import { limita } from '../regras.js';
 import { arranjo, PECAS } from './pecas.js';
 
-const CORES = [0x00ff41, 0xd6dad6, 0x242824, 0x6c736c].map((c) => new Color(c));
+const CORES = [0x00ff41, 0xd6dad6, 0x242824, 0x6c736c, 0x0b7a2c].map((c) => new Color(c));
 const PONTOS_POR_CANTO = 9;
 const CONTORNO = PONTOS_POR_CANTO * 4;
 // Da frente para trás: quanto recua a borda, quanto recua a face, de que lado (z) e quanto a normal olha para o lado.
@@ -68,10 +68,11 @@ function criarMaterial() {
   return { material, forma };
 }
 
-export function criarServicos() {
+/** `quantas` peças que aceitam um arranjo (o formato de `trocar`, em pecas.js). */
+export function criarPecas(quantas = PECAS) {
   const geometria = criarForma();
   const grupo = new Group();
-  const pecas = Array.from({ length: PECAS }, () => {
+  const pecas = Array.from({ length: quantas }, () => {
     const { material, forma } = criarMaterial();
     const malha = new Mesh(geometria, material);
     malha.frustumCulled = false;
@@ -80,18 +81,28 @@ export function criarServicos() {
   });
   return {
     grupo,
-    /** `t` vai de 0, antes do primeiro serviço, a 6. */
-    arrumar(t) {
-      arranjo(t).forEach((p, n) => {
+    aplicar(lista) {
+      lista.forEach((p, n) => {
         const { malha, material, forma } = pecas[n];
         malha.visible = p.l > 0.02 && p.a > 0.02;
         if (!malha.visible) return;
         malha.position.set(p.x, p.y, p.z);
-        malha.rotation.y = p.giro;
+        malha.rotation.set(p.rx, p.giro, p.rz);
         forma.set(p.l, p.a, p.r, p.d);
         const cor = material.color.copy(CORES[p.corDe]).lerp(CORES[p.corPara], p.k);
         material.emissive.setHex(0x00551a).multiplyScalar(limita((cor.g - cor.r - 0.3) * MEIO));
       });
+    },
+  };
+}
+
+export function criarServicos() {
+  const { grupo, aplicar } = criarPecas();
+  return {
+    grupo,
+    /** `t` vai de 0, antes do primeiro serviço, a 6. */
+    arrumar(t) {
+      aplicar(arranjo(t));
     },
   };
 }

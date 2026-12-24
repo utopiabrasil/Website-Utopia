@@ -1,5 +1,5 @@
 // A última palavra do título gira, com a palavra gigante do fundo e os dois balões acompanhando.
-const TROCA_MS = 2600;
+const TROCA_MS = 4000;
 const SUMIR_MS = 250;
 const CENAS = [
   { palavra: 'negócio', entra: 'Quanto custa?', sai: 'Respondido e anotado' },
@@ -42,6 +42,9 @@ export function girarPalavras(estado, sinal) {
   const proxima = () => {
     const anterior = atual;
     atual = (atual + 1) % CENAS.length;
+    // O objeto 3D da abertura troca junto (cena/cobra/objetos-cena.js).
+    estado.palavra = atual;
+    dispatchEvent(new CustomEvent('utopia:palavra', { detail: atual }));
     palavras.forEach((el, i) => {
       el.classList.toggle('on', i === atual);
       el.classList.toggle('saiu', i === anterior);
@@ -57,6 +60,7 @@ export function girarPalavras(estado, sinal) {
   sinal.addEventListener('abort', () => {
     clearInterval(relogio);
     clearTimeout(sumindo);
+    estado.palavra = 0;
     macios.forEach((el) => el.classList.remove('troca-agora'));
     originais.forEach(([el, nos]) => el.replaceChildren(...nos));
   }, { once: true });
