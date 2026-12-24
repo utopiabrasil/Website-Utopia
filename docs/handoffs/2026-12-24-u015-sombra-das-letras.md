@@ -10,10 +10,10 @@ Branch `front/u013-cobra-suave`. Sem push, sem merge e sem publicar. Espera o S�
 
 ## Verificação
 - Unitários 101 de 101; site montado 63 de 63.
-- Navegador (projeto `site`): 162 testes. Na bateria sobre `ae4eba8` passaram 160; os dois da abertura passaram depois de atualizados.
+- Navegador (projeto `site`): 160 testes. Na bateria sobre `ae4eba8` passaram 158; os dois da abertura passaram depois de atualizados.
 - `sombra-letras.spec.mjs` reprova na versão antiga em 1440: só 3% da cobra com cor cheia na faixa do título, para um mínimo de 60%.
 - Recarregar no meio da página, mudar a janela (1024, 1920, 844x390, 360) e subir a página inteira, em 1440 e 390: todo texto à vista com a cobra atrás estava com a sombra.
-- Contraste nos pontos colados às letras, com a cobra atrás: nenhum texto abaixo do mínimo (4,5 no comum, 3 no grande) em 95% dos pontos. O 1% pior chegou a 5,17.
+- Contraste nos pontos colados às letras, com a cobra atrás: nenhum texto abaixo do mínimo (4,5 no comum, 3 no grande) em 95% dos pontos. O 1% pior chegou a 5,17. Com o código final foi medido o trecho do Colibri, o mais apertado; o resto da página, com a mesma sombra, antes do último ajuste de distância.
 
 | Rolando a home inteira | Antes | Depois |
 |---|---|---|
