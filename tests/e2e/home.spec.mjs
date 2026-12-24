@@ -195,3 +195,23 @@ test('em 320 px o topo mostra o logo e o menu inteiros com o botão de WhatsApp'
   expect(medidas.logo).toBeGreaterThanOrEqual(60);
   expect(medidas.fim).toBeLessThanOrEqual(312);
 });
+
+// U-010: a página inteira cabe na tela, não só os exemplos. 350 e 359 cercam o ponto em que o rodapé vira duas colunas.
+for (const width of [320, 350, 359, 360, 375, 768, 1440]) {
+  test(`a home não rola para o lado em ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    const medida = await page.evaluate(() => {
+      window.scrollTo({ left: 200, behavior: 'instant' });
+      return {
+        largura: document.documentElement.scrollWidth,
+        rolou: window.scrollX,
+        vazando: [...document.querySelectorAll('.rodape, .rodape *')]
+          .filter((n) => n.getBoundingClientRect().right > innerWidth + 0.5 || n.scrollWidth > n.clientWidth + 1)
+          .map((n) => `${n.tagName} ${n.textContent.trim().slice(0, 30)}`),
+      };
+    });
+    expect(medida).toEqual({ largura: width, rolou: 0, vazando: [] });
+  });
+}
