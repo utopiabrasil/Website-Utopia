@@ -66,7 +66,6 @@ export function criarCranio() {
   const face = criarFace(pontos.length);
   pontos.forEach(({ tom }, o) => porFace(face, o, tom, 0));
   geometria.setAttribute('aFace', new BufferAttribute(face, 2, true));
-  geometria.setAttribute('aTras', lista(pontos.map(() => 0), 1));
   geometria.setAttribute('aPele', lista(pontos.flatMap(({ pele }) => pele), 4));
   return geometria;
 }

@@ -14,15 +14,6 @@ export function criarPose({ cabeca, lingua, olhos }) {
   const [frente, fora, lado, eixoZ] = [new Vector3(), new Vector3(), new Vector3(), new Vector3(0, 0, 1)];
   const base = new Matrix4();
   const [ponta, nuca] = [{}, {}];
-  let tras = 0;
-  const marcarTras = (valor) => {
-    if (valor === tras) return;
-    tras = valor;
-    cabeca.children.forEach(({ geometry }) => {
-      geometry.attributes.aTras.array.fill(valor);
-      geometry.attributes.aTras.needsUpdate = true;
-    });
-  };
   // A primeira língua é a da entrada; depois, uma a cada tanto.
   const mostrarLingua = (tempo, pausado, olhar) => {
     const k = ((tempo - LINGUA + LINGUA_A_CADA_S) % LINGUA_A_CADA_S) / LINGUA_DURA_S;
@@ -56,6 +47,5 @@ export function criarPose({ cabeca, lingua, olhos }) {
     cabeca.scale.setScalar(tw * u * (0.72 + 0.28 * pronta));
     abrirOlhos(olhar, tempo);
     mostrarLingua(tempo, pausado, olhar);
-    marcarTras(ponta.tras);
   };
 }

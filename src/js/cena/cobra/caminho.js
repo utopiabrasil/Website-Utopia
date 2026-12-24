@@ -58,7 +58,7 @@ function ligar(chaves, inicio, { sai, entra, raio }) {
     linha.forEach((ponto, a) => {
       pontos.push({
         ...ponto,
-        lado: 0, cy: 0, rolo: 0, fino: 0, br: 0, ba: 0, bs: 0, tras: p2.tras ?? 0, onda: mistura(p1.onda ?? 0, p2.onda ?? 0, (a + 1) / linha.length),
+        lado: 0, cy: 0, rolo: 0, fino: 0, br: 0, ba: 0, bs: 0, onda: mistura(p1.onda ?? 0, p2.onda ?? 0, (a + 1) / linha.length),
       });
     });
     if (p2.S !== undefined) marcas.push({ S: p2.S, i: inicio + pontos.length - 1 });
@@ -132,10 +132,10 @@ function somar(pontos) {
   return s;
 }
 
-/** Itens: pontos {S, x, y, z, onda, tras} e rolos {rolo: true, S0, S1, cx, cy}. O primeiro é sempre um rolo. */
+/** Itens: pontos {S, x, y, z, onda} e rolos {rolo: true, S0, S1, cx, cy}. O primeiro é sempre um rolo. */
 export function montarCaminho(itens, R, tw) {
   const voltas = rolo();
-  const emPixel = (it) => voltas.map((p) => ({ ...p, x: it.cx + p.x * R, y: it.cy - p.y * R, z: p.z * R, cy: it.cy, rolo: 1, tras: 0 }));
+  const emPixel = (it) => voltas.map((p) => ({ ...p, x: it.cx + p.x * R, y: it.cy - p.y * R, z: p.z * R, cy: it.cy, rolo: 1 }));
   const pontos = [];
   const marcas = [];
   let fimDoPrimeiro = 0;
@@ -166,7 +166,7 @@ export function montarCaminho(itens, R, tw) {
 }
 
 const NO_LOGO = ['br', 'ba', 'bs'];
-export const CAMPOS = ['x', 'y', 'z', 'fino', 'lado', 'cy', 'rolo', 'tras', ...NO_LOGO, 'lx', 'ly', 'nx', 'ny', 'nz'];
+export const CAMPOS = ['x', 'y', 'z', 'fino', 'lado', 'cy', 'rolo', ...NO_LOGO, 'lx', 'ly', 'nx', 'ny', 'nz'];
 
 /** O caminho em passos iguais: no quadro, achar um ponto é uma divisão, sem busca nem raiz quadrada. */
 function amostrar(pontos, s, tw) {
@@ -182,7 +182,7 @@ function amostrar(pontos, s, tw) {
     const k = limita((v - s[a]) / Math.max(1e-6, s[a + 1] - s[a]));
     ['x', 'y', 'z', 'fino'].forEach((campo) => { t[campo][i] = mistura(p[campo], q[campo], k); });
     const dono = k < 0.5 ? p : q;
-    ['lado', 'cy', 'rolo', 'tras'].forEach((campo) => { t[campo][i] = dono[campo]; });
+    ['lado', 'cy', 'rolo'].forEach((campo) => { t[campo][i] = dono[campo]; });
     // O lugar no logo 3D só se mistura dentro da mesma meia-lua.
     const junto = p.rolo && q.rolo && p.lado === q.lado;
     NO_LOGO.forEach((campo) => { t[campo][i] = junto ? mistura(p[campo], q[campo], k) : dono[campo]; });
@@ -222,7 +222,6 @@ export function pontoEm(t, s, saida) {
   saida.lado = t.lado[perto];
   saida.cy = t.cy[perto];
   saida.rolo = t.rolo[perto];
-  saida.tras = t.tras[perto];
   saida.i = perto;
   return saida;
 }

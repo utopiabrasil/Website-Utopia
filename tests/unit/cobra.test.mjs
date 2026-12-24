@@ -17,7 +17,7 @@ const TELAS = Object.values(PAGINAS).map(({ W, H }) => [W, H]);
 const CAMPOS_NUMERICOS = ['x', 'y', 'z', 'fino', 'lx', 'ly', 'nx', 'ny', 'nz'];
 const novoDestino = (aneis) => ({
   posicao: new Float32Array(aneis * LADOS * 3), normal: new Float32Array(aneis * LADOS * 3),
-  atras: new Float32Array(aneis * LADOS), face: criarFace(aneis * LADOS),
+  face: criarFace(aneis * LADOS),
 });
 const quadroDe = (rota, S, W, H, extra = {}) => ({
   cabeca: cabecaEm(rota.ritmo, S), desloca: rota.desloca(S), tempo: 1, largura: W, altura: H, u: 0.01, nuca: rota.tw * 1.17, ...extra,

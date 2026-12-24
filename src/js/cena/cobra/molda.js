@@ -20,8 +20,8 @@ export function meiaLargura({ d, nuca, comprimento, tw, tempo, fino, noRolo }) {
   return (tw / 2) * rabo * pescoco * respiro * passagem;
 }
 
-function escreverAnel(destino, i, { x, y, z, meia, u, tras }, trilha, t) {
-  const { posicao, normal, atras } = destino;
+function escreverAnel(destino, i, { x, y, z, meia, u }, trilha, t) {
+  const { posicao, normal } = destino;
   const [lx, ly] = [trilha.lx[t], trilha.ly[t]];
   const [nx, ny, nz] = [trilha.nx[t], trilha.ny[t], trilha.nz[t]];
   const fundo = meia * ACHATA;
@@ -36,10 +36,6 @@ function escreverAnel(destino, i, { x, y, z, meia, u, tras }, trilha, t) {
     normal[p] = lx * CX[j] + nx * CY[j];
     normal[p + 1] = ly * CX[j] + ny * CY[j];
     normal[p + 2] = nz * CY[j];
-    if (atras[o] !== tras) {
-      atras[o] = tras;
-      destino.trasMudou = true;
-    }
   }
 }
 
@@ -70,7 +66,6 @@ export function moldarCorpo(destino, aneis, rota, quadro, forma = SO_COBRA) {
     anel.meia = s < 0 ? 0 : meiaLargura({ d, nuca, comprimento, tw, tempo, fino: ponto.fino, noRolo: ponto.rolo });
     // O último anel quase fecha: sem a cabeça por cima, o pescoço não fica aberto.
     if (i === aneis - 1) anel.meia *= 0.05;
-    anel.tras = ponto.tras;
     escreverAnel(destino, i, anel, trilha, t);
     if (pose) {
       const m = ponto.lado ? forma.abertura(i / (aneis - 1)) : 1;

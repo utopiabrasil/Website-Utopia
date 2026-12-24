@@ -13,19 +13,16 @@ const OPACIDADE_DA_SOMBRA = 0.16;
 
 /** Os vetores da malha do corpo e o envio deles. */
 function criarMalha(corpo) {
-  const { position, normal, aTras, aFace } = corpo.geometry.attributes;
-  const destino = {
-    posicao: position.array, normal: normal.array, atras: aTras.array, face: aFace.array, trasMudou: false,
-  };
+  const { position, normal, aFace } = corpo.geometry.attributes;
+  const destino = { posicao: position.array, normal: normal.array, face: aFace.array };
   let comLogo = false;
   return {
     destino,
     enviar(forma) {
       // Só cobra: cor cheia e nenhuma borda, escritas uma vez.
       if (comLogo && !forma.lugar) limparFace(destino.face);
-      const mudou = [position, normal, ...(destino.trasMudou ? [aTras] : []), ...(comLogo || forma.lugar ? [aFace] : [])];
+      const mudou = [position, normal, ...(comLogo || forma.lugar ? [aFace] : [])];
       mudou.forEach((atributo) => { atributo.needsUpdate = true; });
-      destino.trasMudou = false;
       comLogo = forma.lugar !== null;
     },
   };

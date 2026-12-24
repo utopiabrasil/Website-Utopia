@@ -82,7 +82,6 @@ export function pecaInteira(passos = 5) {
   const face = criarFace(pontos.length);
   pontos.forEach(({ tom }, o) => porFace(face, o, tom, 0));
   geometria.setAttribute('aFace', new BufferAttribute(face, 2, true));
-  geometria.setAttribute('aTras', lista(pontos.map(() => 0), 1));
   // O primeiro zero diz que não é pele de cobra; o um, que é a peça: com isso ela desliza e acende (pele.js).
   geometria.setAttribute('aPele', lista(pontos.flatMap(({ luz, metade }) => [0, 1, luz, metade]), 4));
   return geometria;

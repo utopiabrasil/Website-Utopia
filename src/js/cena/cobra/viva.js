@@ -56,7 +56,7 @@ export function criarViva(rotaInicial, p, semente = 1) {
       t.x[o] = x - Math.sin(g) * d;
       t.y[o] = y + Math.cos(g) * d;
       t.z[o] = recuo(lugar, t.x[o], t.y[o]);
-      ['fino', 'lado', 'rolo', 'tras'].forEach((campo) => { t[campo][o] = 0; });
+      ['fino', 'lado', 'rolo'].forEach((campo) => { t[campo][o] = 0; });
     });
     corrido += fim;
     cortar(de + pontos.length);

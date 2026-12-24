@@ -23,7 +23,7 @@ const perto = (a, b, folga = 1e-6) => assert.ok(Math.abs(a - b) <= folga, `${a} 
 
 const novoDestino = () => ({
   posicao: new Float32Array(ANEIS * LADOS * 3), normal: new Float32Array(ANEIS * LADOS * 3),
-  atras: new Float32Array(ANEIS * LADOS), face: criarFace(ANEIS * LADOS),
+  face: criarFace(ANEIS * LADOS),
 });
 
 /** Molda o corpo na abertura (ou no fim da página) com a forma dada. */
@@ -173,13 +173,14 @@ test('no fim da página o corpo fecha no lugar da chamada', () => {
 
 test('a peça inteira tem as medidas do logo e as faces para fora', () => {
   const g = pecaInteira();
-  const { position, normal, aFace, aTras } = g.attributes;
+  const { position, normal, aFace } = g.attributes;
+  assert.deepEqual(Object.keys(g.attributes).sort(), ['aFace', 'aPele', 'normal', 'position']);
   g.computeBoundingBox();
   perto(g.boundingBox.max.x, CENTRO + 1 + RETO, 1e-3);
   perto(g.boundingBox.max.y, 1, 1e-3);
   perto(g.boundingBox.max.z, FUNDO, 1e-6);
   assert.ok(g.index.count / 3 < 8000);
-  assert.ok(aFace.count === position.count && aFace.normalized && aTras.array.every((v) => v === 0));
+  assert.ok(aFace.count === position.count && aFace.normalized);
   for (let i = 0; i < position.count; i += 1) assert.ok(normal.getZ(i) * position.getZ(i) >= -1e-6, `normal para dentro em ${i}`);
 });
 

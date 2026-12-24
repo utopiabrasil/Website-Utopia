@@ -27,7 +27,7 @@ const todos = (aneis) => Array.from({ length: aneis }, (_, i) => i);
 function criarTubo(aneis) {
   const geometria = new BufferGeometry();
   const vertices = aneis * LADOS;
-  [['position', 3], ['normal', 3], ['aTras', 1]].forEach(([nome, itens]) => {
+  [['position', 3], ['normal', 3]].forEach(([nome, itens]) => {
     geometria.setAttribute(nome, new BufferAttribute(new Float32Array(vertices * itens), itens).setUsage(DynamicDrawUsage));
   });
   geometria.setAttribute('aFace', new BufferAttribute(criarFace(vertices), 2, true).setUsage(DynamicDrawUsage));
@@ -71,10 +71,9 @@ function criarEcos(tubo, aneis) {
   return { ecos, solto };
 }
 
-/** Peça solta (cabeça, olho, língua), com os mesmos atributos do corpo: nunca passa por trás e tem cor cheia. */
+/** Peça solta (cabeça, olho, língua), com a face do corpo: tem cor cheia. */
 function solta(geometria) {
   const n = geometria.attributes.position.count;
-  geometria.setAttribute('aTras', new BufferAttribute(new Float32Array(n), 1));
   geometria.setAttribute('aFace', new BufferAttribute(criarFace(n), 2, true));
   return geometria;
 }
