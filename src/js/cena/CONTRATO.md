@@ -17,6 +17,12 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
 - `qualidade(1)`: tire o que pesa (verniz). O motor já baixa os pixels. Depois disso, só a imagem parada.
 - `soltar()`: libere geometrias, materiais e texturas.
 
+## Quando o laço desenha
+
+O laço segue desenhando com a página parada só enquanto há algo em movimento à vista (`emCena`): o símbolo da abertura (`estado.aVista`) ou o logo da chamada final (`estado.fimAVista`). `home/pausa.js` observa os dois. Fora deles, página parada é zero quadros.
+
+Há dois botões de pausa, `#pausa` na abertura e `#pausa-fim` na chamada final, com o mesmo estado. Na pausa `tempo` não anda, e quem está no fim vê o logo pronto.
+
 ## O que vem em `quadro`
 
 | Campo | O que é |
