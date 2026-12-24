@@ -24,6 +24,7 @@ const OBJETOS = {
   automacao: () => import('./objetos-automacao.js'),
   'base-conhecimento': () => import('./objetos-base-conhecimento.js'),
   integracao: () => import('./objetos-integracao.js'),
+  'landing-pages': () => import('./objetos-landing-pages.js'),
 };
 /** O objeto cabe nesta largura e altura, em unidades do desenho. */
 const CABE = { l: 3.8, a: 4.6 };

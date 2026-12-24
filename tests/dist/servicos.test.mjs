@@ -18,6 +18,7 @@ const NO_PADRAO = {
   '/pages/automacao.html': ['problema passo--neon', 'cobranca passo--inverso', 'boas-vindas passo--centro', 'relatorio', 'falha passo--claro passo--inverso'],
   '/pages/base-conhecimento.html': ['problema passo--neon', 'documentos passo--inverso', 'pergunta passo--centro', 'acesso', 'nao-achou passo--claro passo--inverso'],
   '/pages/integracao.html': ['problema passo--neon', 'ligamos passo--inverso', 'formato passo--centro', 'falha', 'limite passo--claro passo--inverso'],
+  '/pages/landing-pages.html': ['problema passo--neon', 'escrita passo--inverso', 'celular passo--centro', 'cliques', 'garantia passo--claro passo--inverso'],
 };
 
 // Promessas das páginas antigas que o Copy bloqueou (d6e6c08, "Claims bloqueados").
