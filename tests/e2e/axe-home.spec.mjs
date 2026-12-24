@@ -8,16 +8,19 @@ const semContraste = async (page) => {
   return violations.flatMap(({ nodes }) => nodes.map(({ target }) => String(target)));
 };
 
-/** Troca quase sem descanso: sem a pausa, o axe pega um texto no meio do caminho em quase toda leitura. */
+/** Troca quase sem descanso, seja qual for o intervalo do site: sem a pausa, o axe pega um texto no meio do caminho. Conta as trocas. */
 const apressarTroca = (page) => page.addInitScript(() => {
   const original = window.setInterval;
-  window.setInterval = (fazer, ms, ...resto) => original(fazer, ms === 4000 ? 520 : ms, ...resto);
+  window.setInterval = (fazer, ms, ...resto) => original(fazer, Math.min(ms, 520), ...resto);
+  window.trocas = 0;
+  addEventListener('utopia:palavra', () => { window.trocas += 1; });
 });
 
 test('o axe não lê texto da home no meio da troca', async ({ page }) => {
   await apressarTroca(page);
   await abrir(page, '/', 1440);
-  await expect(page.locator('#giro-negocio .saiu'), 'a troca não começou').toHaveCount(1);
+  await expect.poll(() => page.evaluate(() => window.trocas), { message: 'a troca não ficou apressada: este teste não provaria nada', timeout: 4000 })
+    .toBeGreaterThanOrEqual(3);
   await pararTrocas(page);
   await esperarEntrada(page);
   for (let vez = 0; vez < 4; vez += 1) expect(await semContraste(page)).toEqual([]);
