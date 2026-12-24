@@ -9,7 +9,7 @@ import { pages, site } from '../../site.config.js';
 const dist = new URL('../../dist/', import.meta.url);
 const home = readFileSync(new URL('index.html', dist), 'utf8');
 const corpo = textoDoCorpo(home).replace(/\s+/g, ' ');
-const ZAP = `https://wa.me/5527992630725?text=${encodeURIComponent('Olá! Quero falar sobre um projeto para o meu negócio.')}`;
+const ZAP = `https://wa.me/5527988930629?text=${encodeURIComponent('Olá! Quero falar sobre um projeto para o meu negócio.')}`;
 
 test('título, descrição e prévia são os quatro textos do Copy', () => {
   assert.equal(site.name, 'Utopia');
