@@ -33,6 +33,28 @@ for (const [width, height] of TELAS.slice(0, 2)) {
   });
 }
 
+// O objeto 3D passa uns 12 px da caixa da marca em cima e embaixo (U-012).
+for (const [width, height] of [[320, 640], [360, 640], [390, 844], [430, 932]]) {
+  test(`balões não cobrem o objeto nem o botão de pausa em ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await expect(page.locator('.pausa')).toBeVisible();
+    const caixas = await page.evaluate(() => {
+      document.querySelector('#entra').textContent = 'Mais 2 chopes, mesa 5';
+      document.querySelector('#sai').textContent = 'Status enviado ao cliente';
+      const caixa = (seletor) => {
+        const e = document.querySelector(seletor);
+        e.style.transition = e.style.translate = e.style.transform = 'none';
+        return e.getBoundingClientRect().toJSON();
+      };
+      return { entra: caixa('.balao--entra'), sai: caixa('.balao--sai'), pausa: caixa('.pausa'), marca: document.querySelector('.marca').getBoundingClientRect().toJSON() };
+    });
+    expect(caixas.sai.top, 'resposta abaixo do objeto').toBeGreaterThanOrEqual(caixas.marca.bottom + 12);
+    expect(caixas.entra.bottom, 'pergunta acima do objeto').toBeLessThanOrEqual(caixas.marca.top - 8);
+    expect(caixas.entra.right, 'pergunta à esquerda do botão').toBeLessThanOrEqual(caixas.pausa.left);
+  });
+}
+
 test('nada vem de outro domínio e só duas fontes são baixadas', async ({ page, baseURL }) => {
   const pedidos = [];
   page.on('request', (r) => pedidos.push({ url: r.url(), tipo: r.resourceType() }));
