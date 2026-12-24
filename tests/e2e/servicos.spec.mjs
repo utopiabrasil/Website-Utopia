@@ -49,11 +49,9 @@ test('entrada das páginas não desloca o conteúdo', async ({ page }) => {
   }
 });
 
-// Páginas no padrão da reforma, com 3D.
-const COM_CENA = ['/pages/agentes-ia.html', '/pages/automacao.html', '/pages/base-conhecimento.html', '/pages/integracao.html', '/pages/landing-pages.html'];
-const MODELO = COM_CENA[0];
+const MODELO = '/pages/agentes-ia.html';
 
-for (const pagina of COM_CENA) for (const [width, height] of [[390, 844], [1440, 900]]) {
+for (const pagina of SERVICOS) for (const [width, height] of [[390, 844], [1440, 900]]) {
   test(`cena de ${nome(pagina)} em ${width}: o 3D entra, pausa, e a cobra fecha no logo`, async ({ page }) => {
     const erros = [];
     page.on('pageerror', (e) => erros.push(e.message));

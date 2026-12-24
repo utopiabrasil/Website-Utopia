@@ -347,13 +347,11 @@ test('girar o celular ajusta a tela; a barra do navegador abrindo não mexe nela
   await expect.poll(() => page.locator('#cena').evaluate((c) => Math.abs(c.width / c.height - 844 / 390) < 0.02)).toBe(true);
 });
 
-test('as páginas de serviço sem cena não pedem nada do 3D', async ({ page }) => {
+test('a página não encontrada não pede nada do 3D', async ({ page }) => {
   const pedidos = [];
   page.on('request', (r) => /\/(cena|motor|palco)[^/]*\.js|\.gltf|\.glb|\.bin/.test(r.url()) && pedidos.push(r.url()));
-  for (const p of ['saas']) {
-    await page.goto(`/pages/${p}.html`, { waitUntil: 'load' });
-    await page.waitForTimeout(300);
-  }
+  await page.goto('/404.html', { waitUntil: 'load' });
+  await page.waitForTimeout(300);
   expect(pedidos).toEqual([]);
 });
 

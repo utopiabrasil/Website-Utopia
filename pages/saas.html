@@ -8,64 +8,93 @@
   <link rel="icon" type="image/svg+xml" href="/assets/Logos/Logo_Utopia.svg" />
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/src/css/base.css" />
-  <link rel="stylesheet" href="/src/css/servicos.css" />
+  <link rel="stylesheet" href="/src/css/servico-cena.css" />
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <!-- @include header -->
 
-<main id="conteudo">
+<main id="conteudo" data-obra="saas">
 <section class="abertura" aria-labelledby="titulo">
   <div class="abertura__texto">
     <p class="selo">SaaS e BI</p>
     <h1 id="titulo">Um sistema do jeito que o seu trabalho anda.</h1>
-    <p class="abertura__apoio">Criamos sistemas que rodam no navegador (SaaS) e painéis com os números do negócio (BI).</p>
+    <p class="abertura__apoio">Sistemas no navegador (SaaS) e painéis com os números (BI).</p>
     <a class="botao botao--grande" id="cta-abertura" href="@zap">Falar no WhatsApp</a>
   </div>
-  <figure class="exemplo">
-    <figcaption>Exemplo com dados inventados</figcaption>
-    <ol class="fluxo">
-      <li class="saida"><p class="saida__nome">Painel de hoje</p><p class="saida__forte">Pedidos: 18</p><p class="barra" aria-hidden="true"><i style="flex:15"></i><i style="flex:3"></i></p></li>
-      <li class="elo" aria-hidden="true"></li>
-      <li class="par"><p class="saida"><span class="saida__nome">Entregues:</span> <span class="saida__forte">15</span></p><p class="saida"><span class="saida__nome">Atrasados:</span> <span class="saida__forte"><span class="marcado">3</span></span></p></li>
-    </ol>
-  </figure>
+  <div class="abertura__palco">
+    <div class="palco palco--abertura" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-1.77" y="-1.41" width="3.55" height="2.85" rx="0.22" fill="#242824"/><rect x="-1.57" y="-1.17" width="0.98" height="0.7" rx="0.09" fill="#d6dad6"/><rect x="-0.49" y="-1.17" width="0.98" height="0.7" rx="0.09" fill="#d6dad6"/><rect x="0.59" y="-1.17" width="0.98" height="0.7" rx="0.09" fill="#00ff41"/><rect x="-1.47" y="0.32" width="0.34" height="0.8" rx="0.09" fill="#6c736c"/><rect x="-0.99" y="0.02" width="0.34" height="1.1" rx="0.09" fill="#6c736c"/><rect x="-0.51" y="-0.28" width="0.34" height="1.4" rx="0.09" fill="#00ff41"/><rect x="0.27" y="0" width="1.3" height="0.28" rx="0.09" fill="#d6dad6"/><rect x="0.27" y="0.46" width="1.3" height="0.28" rx="0.09" fill="#6c736c"/><rect x="0.27" y="0.92" width="1.3" height="0.28" rx="0.09" fill="#6c736c"/><rect x="-1.35" y="-0.89" width="0.55" height="0.13" rx="0.07" fill="#242824"/><rect x="-0.28" y="-0.89" width="0.55" height="0.13" rx="0.07" fill="#242824"/><rect x="0.81" y="-0.89" width="0.55" height="0.13" rx="0.07" fill="#242824"/></svg></div>
+    <div class="ninho" aria-hidden="true"></div>
+  </div>
 </section>
 
-<section class="problema" aria-labelledby="problema-titulo">
-  <h2 id="problema-titulo">A planilha ou o sistema alugado não dá conta.</h2>
-  <p>Cada um tem uma versão do arquivo. O programa não faz o que você precisa. Para saber um número, alguém monta na mão.</p>
+<section class="passo problema passo--neon" data-passa aria-labelledby="problema-titulo">
+  <div class="passo__texto">
+    <h2 id="problema-titulo">A planilha já não dá conta.</h2>
+    <p>Cada um tem uma versão do arquivo.</p>
+  </div>
+  <div class="palco" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-2.01" y="-1.23" width="1.22" height="1.75" rx="0.12" fill="#d6dad6" transform="rotate(-9.17 -1.4 -0.35)"/><rect x="-1.96" y="-1.03" width="0.94" height="0.26" rx="0.06" fill="#242824" transform="rotate(-9.17 -1.49 -0.9)"/><rect x="-1.89" y="-0.51" width="0.94" height="0.13" rx="0.07" fill="#6c736c" transform="rotate(-9.17 -1.42 -0.45)"/><rect x="-1.78" y="0.14" width="0.94" height="0.13" rx="0.07" fill="#6c736c" transform="rotate(-9.17 -1.31 0.2)"/><rect x="-1.81" y="-0.2" width="0.42" height="0.24" rx="0.06" fill="#0b7a2c" transform="rotate(-9.17 -1.6 -0.08)"/><rect x="-0.61" y="-1.43" width="1.22" height="1.75" rx="0.12" fill="#d6dad6"/><rect x="-0.47" y="-1.24" width="0.94" height="0.26" rx="0.06" fill="#242824"/><rect x="-0.47" y="-0.72" width="0.94" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-0.47" y="-0.05" width="0.94" height="0.13" rx="0.07" fill="#6c736c"/><rect x="0.01" y="-0.44" width="0.42" height="0.24" rx="0.06" fill="#0b7a2c"/><rect x="-1.73" y="1.02" width="0.66" height="0.66" rx="0.33" fill="#242824"/><rect x="-0.33" y="1.02" width="0.66" height="0.66" rx="0.33" fill="#242824"/><rect x="0.79" y="-1.23" width="1.22" height="1.75" rx="0.12" fill="#d6dad6" transform="rotate(9.17 1.4 -0.35)"/><rect x="1.07" y="1.02" width="0.66" height="0.66" rx="0.33" fill="#242824"/><rect x="1.02" y="-1.03" width="0.94" height="0.26" rx="0.06" fill="#242824" transform="rotate(9.17 1.49 -0.9)"/><rect x="0.95" y="-0.51" width="0.94" height="0.13" rx="0.07" fill="#6c736c" transform="rotate(9.17 1.42 -0.45)"/><rect x="0.84" y="0.14" width="0.94" height="0.13" rx="0.07" fill="#6c736c" transform="rotate(9.17 1.31 0.2)"/><rect x="1.22" y="-0.78" width="0.42" height="0.24" rx="0.06" fill="#0b7a2c" transform="rotate(9.17 1.43 -0.66)"/></svg></div>
 </section>
 
-<section class="fazemos" aria-labelledby="fazemos-titulo">
-  <h2 id="fazemos-titulo">O que fazemos</h2>
-  <ul>
-    <li><h3>Sistema sob medida.</h3><p>As telas seguem as etapas do seu trabalho.</p></li>
-    <li><h3>Painéis.</h3><p>Vendas, pendências e o que mais você acompanha, em um lugar.</p></li>
-    <li><h3>Desenho antes do código.</h3><p>Você vê as telas antes de programarmos.</p></li>
-  </ul>
+<section class="passo etapas passo--inverso" data-passa aria-labelledby="etapas-titulo">
+  <div class="passo__texto">
+    <h2 id="etapas-titulo">As telas seguem as etapas do seu trabalho.</h2>
+    <p>Um sistema sob medida.</p>
+  </div>
+  <div class="palco" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-1.91" y="-1.65" width="1.18" height="3.5" rx="0.2" fill="#242824"/><rect x="-0.59" y="-1.65" width="1.18" height="3.5" rx="0.2" fill="#242824"/><rect x="0.73" y="-1.65" width="1.18" height="3.5" rx="0.2" fill="#242824"/><rect x="-1.75" y="-1.36" width="0.62" height="0.13" rx="0.07" fill="#d6dad6"/><rect x="-0.43" y="-1.36" width="0.62" height="0.13" rx="0.07" fill="#d6dad6"/><rect x="0.89" y="-1.36" width="0.62" height="0.13" rx="0.07" fill="#00ff41"/><rect x="-1.79" y="-0.16" width="0.94" height="0.62" rx="0.12" fill="#6c736c"/><rect x="-1.79" y="0.61" width="0.94" height="0.62" rx="0.12" fill="#6c736c"/><rect x="-0.47" y="0.61" width="0.94" height="0.62" rx="0.12" fill="#6c736c"/><rect x="0.85" y="0.61" width="0.94" height="0.62" rx="0.12" fill="#6c736c"/><rect x="0.8" y="-0.97" width="1.04" height="0.7" rx="0.14" fill="#00ff41"/><rect x="0.94" y="-0.69" width="0.6" height="0.13" rx="0.07" fill="#242824"/></svg></div>
+</section>
+
+<section class="passo numeros passo--centro" data-passa aria-labelledby="numeros-titulo">
+  <div class="passo__texto">
+    <h2 id="numeros-titulo">Os números ficam em um lugar.</h2>
+    <p>Vendas, pendências e o que mais você acompanha.</p>
+    <figure class="exemplo">
+      <figcaption>Exemplo com dados inventados</figcaption>
+      <div class="painel">
+        <p class="painel__nome">Painel de hoje</p>
+        <dl><div><dt>Pedidos</dt><dd>18</dd></div><div><dt>Entregues</dt><dd>15</dd></div><div><dt>Atrasados</dt><dd>3</dd></div></dl>
+        <div class="barra" aria-hidden="true"><i></i><i></i></div>
+      </div>
+    </figure>
+  </div>
+  <div class="palco" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-1.77" y="-0.15" width="3.55" height="2" rx="0.22" fill="#242824"/><rect x="-1.5" y="0.14" width="1.3" height="0.13" rx="0.07" fill="#d6dad6"/><rect x="-1.5" y="0.61" width="2.5" height="0.42" rx="0.14" fill="#00ff41"/><rect x="1.06" y="0.61" width="0.5" height="0.42" rx="0.14" fill="#d6dad6"/><rect x="-1.48" y="1.29" width="0.85" height="0.32" rx="0.09" fill="#6c736c"/><rect x="-0.42" y="1.29" width="0.85" height="0.32" rx="0.09" fill="#6c736c"/><rect x="0.63" y="1.29" width="0.85" height="0.32" rx="0.09" fill="#6c736c"/><rect x="-1.66" y="-1.86" width="0.62" height="0.62" rx="0.31" fill="#d6dad6"/><rect x="-0.31" y="-1.86" width="0.62" height="0.62" rx="0.31" fill="#00ff41"/><rect x="1.04" y="-1.86" width="0.62" height="0.62" rx="0.31" fill="#d6dad6"/><rect x="-0.1" y="-0.92" width="0.21" height="0.21" rx="0.1" fill="#00ff41"/><rect x="0.71" y="-0.64" width="0.21" height="0.21" rx="0.1" fill="#00ff41"/></svg></div>
+</section>
+
+<section class="passo desenho" data-passa aria-labelledby="desenho-titulo">
+  <div class="passo__texto">
+    <h2 id="desenho-titulo">Você vê as telas antes do código.</h2>
+    <p>Primeiro o desenho, depois a programação.</p>
+  </div>
+  <div class="palco" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-1.8" y="-1.57" width="3.6" height="3.15" rx="0.24" fill="#242824"/><rect x="-1.55" y="-1.25" width="1.6" height="0.26" rx="0.12" fill="#d6dad6"/><rect x="1" y="-1.25" width="0.5" height="0.26" rx="0.12" fill="#00ff41"/><rect x="-1.55" y="-0.74" width="1.46" height="0.98" rx="0.14" fill="#d6dad6"/><rect x="0.09" y="-0.74" width="1.46" height="0.98" rx="0.14" fill="#d6dad6"/><rect x="-1.55" y="0.55" width="2" height="0.14" rx="0.07" fill="#d6dad6"/><rect x="-1.55" y="0.88" width="1.46" height="0.14" rx="0.07" fill="#d6dad6"/><rect x="0.09" y="0.85" width="1.46" height="0.46" rx="0.23" fill="#00ff41"/><rect x="1.91" y="-1.77" width="0.09" height="3.55" rx="0.04" fill="#00ff41"/></svg></div>
+</section>
+
+<section class="passo posse passo--claro passo--inverso" data-passa aria-labelledby="posse-titulo">
+  <div class="passo__texto">
+    <h2 id="posse-titulo">A posse do código fica definida no contrato.</h2>
+    <p>Antes de começar.</p>
+  </div>
+  <div class="palco" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-1.72" y="-1.77" width="2.55" height="3.55" rx="0.18" fill="#242824"/><rect x="-1.2" y="-1.35" width="0.36" height="0.11" rx="0.06" fill="#00ff41" transform="rotate(-40.11 -1.02 -1.3)"/><rect x="-1.2" y="-1.14" width="0.36" height="0.11" rx="0.06" fill="#00ff41" transform="rotate(40.11 -1.02 -1.08)"/><rect x="-0.73" y="-1.24" width="0.56" height="0.11" rx="0.06" fill="#00ff41" transform="rotate(-65.89 -0.45 -1.19)"/><rect x="-0.06" y="-1.35" width="0.36" height="0.11" rx="0.06" fill="#00ff41" transform="rotate(40.11 0.12 -1.3)"/><rect x="-0.06" y="-1.14" width="0.36" height="0.11" rx="0.06" fill="#00ff41" transform="rotate(-40.11 0.12 -1.08)"/><rect x="-1.38" y="-0.56" width="1.85" height="0.13" rx="0.07" fill="#d6dad6"/><rect x="-1.38" y="-0.21" width="1.45" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-1.38" y="0.15" width="1.75" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-1.38" y="1.26" width="1.85" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-1.28" y="0.96" width="0.52" height="0.11" rx="0.06" fill="#d6dad6" transform="rotate(-51.57 -1.02 1.02)"/><rect x="-0.92" y="1.01" width="0.52" height="0.11" rx="0.06" fill="#d6dad6" transform="rotate(45.84 -0.66 1.06)"/><rect x="-0.5" y="0.96" width="0.52" height="0.11" rx="0.06" fill="#d6dad6" transform="rotate(-25.78 -0.24 1.02)"/><rect x="1.06" y="-0.39" width="0.95" height="0.95" rx="0.47" fill="#00ff41" transform="rotate(31.51 1.54 0.08)"/><rect x="0.94" y="0.27" width="0.26" height="1.15" rx="0.1" fill="#00ff41" transform="rotate(31.51 1.07 0.85)"/><rect x="0.96" y="1.12" width="0.36" height="0.18" rx="0.06" fill="#00ff41" transform="rotate(31.51 1.14 1.21)"/><rect x="1.36" y="-0.1" width="0.36" height="0.36" rx="0.18" fill="#242824" transform="rotate(31.51 1.54 0.08)"/></svg></div>
 </section>
 
 <section class="perguntas" aria-labelledby="perguntas-titulo">
-  <h2 id="perguntas-titulo">Perguntas</h2>
+  <h2 id="perguntas-titulo">Antes de começar</h2>
   <div>
     <details><summary>Só tenho a ideia. Vocês ajudam?</summary><p>Sim. Começamos entendendo o que o sistema precisa fazer e desenhando as telas.</p></details>
-    <details><summary>De quem é o código?</summary><p>Isso é definido no contrato, antes de começar.</p></details>
     <details><summary>Quanto custa?</summary><p>Depende do que o sistema precisa fazer. Conte o seu caso no WhatsApp.</p></details>
   </div>
 </section>
 
 <section class="chamada" aria-labelledby="chamada-titulo">
-  <svg class="marca" viewBox="-1.55 -1.035 3.1 2.07" aria-hidden="true" focusable="false"><path d="M-1.4796 0A1 1 0 0 1 .5204 0V.004H-1.4796Z"/><path d="M-.5204-.004H1.4796V0A1 1 0 0 1-.5204 0Z"/></svg>
+  <svg class="chamada__simbolo" viewBox="-1.55 -1.035 3.1 2.07" aria-hidden="true" focusable="false"><path d="M-1.4796 0A1 1 0 0 1 .5204 0V.004H-1.4796Z"/><path d="M-.5204-.004H1.4796V0A1 1 0 0 1-.5204 0Z"/></svg>
   <h2 id="chamada-titulo">O que a planilha já não resolve?</h2>
-  <p>Conte como o trabalho anda hoje. Dizemos o que um sistema resolveria primeiro.</p>
+  <p>Conte como o trabalho anda hoje.</p>
   <a class="botao botao--grande" href="@zap">Falar no WhatsApp</a>
 </section>
 </main>
 
 <!-- @include footer -->
 
-<script type="module" src="/src/js/site.js"></script>
+<script type="module" src="/src/js/servico.js"></script>
 </body>
 </html>
