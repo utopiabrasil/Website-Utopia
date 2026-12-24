@@ -1,10 +1,12 @@
 // Endereço, título e descrição de cada página. O build, o sitemap e o @head saem daqui.
-// Opcionais por página: ogTitle e ogDescription (texto só da prévia do link);
+// `mensagem` é o texto que já vai escrito no WhatsApp (href="@zap" no HTML).
+// Opcionais: ogTitle e ogDescription (texto só da prévia do link); foraDaBusca (noindex, sem canonical nem sitemap);
 // scriptAntesDePintar (o script muda a altura da página: a primeira pintura espera por ele).
 export const site = {
   url: 'https://utopiasolutions.com.br',
   name: 'Utopia',
   ogImage: '/og-utopia.png',
+  whatsapp: '5527992630725',
 };
 
 export const pages = {
@@ -15,35 +17,50 @@ export const pages = {
     description: 'Software house com produtos próprios e soluções sob medida: agentes de IA, automação, integração, landing pages, base de conhecimento, SaaS e BI.',
     ogTitle: 'Utopia: criamos soluções para o seu negócio',
     ogDescription: 'Uma software house com produtos próprios, Butequim e Colibri, e soluções sob medida para a sua empresa.',
+    mensagem: 'Olá! Quero falar sobre um projeto para o meu negócio.',
   },
   '/pages/agentes-ia.html': {
     path: '/pages/agentes-ia.html',
-    title: 'Agente IA SDR no WhatsApp | Utopia Solutions',
-    description: 'O clone do seu melhor vendedor operando 24/7. Atende, qualifica e agenda no WhatsApp sem furar o funil. Diagnóstico gratuito.',
+    title: 'Agentes de IA no WhatsApp | Utopia Solutions',
+    description: 'Um atendente automático responde o cliente no WhatsApp, faz as primeiras perguntas, marca horário e passa para a equipe quando precisa.',
+    mensagem: 'Olá! Quero saber sobre um agente de IA para o meu WhatsApp.',
   },
   '/pages/automacao.html': {
     path: '/pages/automacao.html',
-    title: 'Automação de Processos | Utopia Solutions',
-    description: 'Automação de processos operacionais, cobrança e onboarding. Elimine tarefas repetitivas e escale sua operação.',
+    title: 'Automação de processos | Utopia Solutions',
+    description: 'Cobrança, boas-vindas e relatórios disparam sozinhos, pela regra que você definir. Conte a sua tarefa repetida no WhatsApp.',
+    mensagem: 'Olá! Quero automatizar uma tarefa do meu negócio.',
   },
   '/pages/base-conhecimento.html': {
     path: '/pages/base-conhecimento.html',
-    title: 'Base de Conhecimento IA (RAG) | Utopia Solutions',
-    description: 'Transforme seus PDFs, treinamentos e manuais em um Chatbot inteligente. Seu time responde perguntas complexas em 1 segundo.',
+    title: 'Base de conhecimento com IA | Utopia Solutions',
+    description: 'Sua equipe pergunta, a IA responde com base nos seus documentos e mostra a fonte. Conte no WhatsApp onde eles estão.',
+    mensagem: 'Olá! Quero uma base de conhecimento para a minha equipe.',
   },
   '/pages/integracao.html': {
     path: '/pages/integracao.html',
-    title: 'Integração de Sistemas | Utopia Solutions',
-    description: 'Conectamos seu CRM, ERP, marketing e pagamentos em uma única arquitetura fluida e sem perda de dados.',
+    title: 'Integração de sistemas | Utopia Solutions',
+    description: 'Venda, pagamento e cadastro passam de um sistema para outro sem ninguém copiar. Diga quais programas usa e conferimos se podem conversar.',
+    mensagem: 'Olá! Quero integrar os sistemas que uso.',
   },
   '/pages/landing-pages.html': {
     path: '/pages/landing-pages.html',
-    title: 'Landing Pages High-End | Utopia Solutions',
-    description: 'Design focado em conversão, carregamento ultra-rápido e neurodesign. Pare de perder leads com páginas genéricas.',
+    title: 'Landing pages para anúncios | Utopia Solutions',
+    description: 'Uma página para quem clicou no seu anúncio entender a oferta e chamar você. Texto, desenho para celular e medição de cliques.',
+    mensagem: 'Olá! Quero uma landing page para o meu anúncio.',
   },
   '/pages/saas.html': {
     path: '/pages/saas.html',
-    title: 'Desenvolvimento SaaS | Utopia Solutions',
-    description: 'Transforme sua operação interna em um software de alto nível. UX premium, arquitetura escalável e segurança de dados.',
+    title: 'Sistemas sob medida, SaaS e BI | Utopia Solutions',
+    description: 'Sistemas que rodam no navegador e painéis que mostram os números do negócio, criados sob medida. Fale com a Utopia no WhatsApp.',
+    mensagem: 'Olá! Quero um sistema sob medida para o meu negócio.',
+  },
+  // A Vercel entrega este arquivo, com código 404, para todo endereço que não existe.
+  '/404.html': {
+    path: '/404.html',
+    title: 'Página não encontrada | Utopia Solutions',
+    description: 'Volte ao início ou diga o que procurava.',
+    mensagem: 'Olá! Procurei uma página no site e não achei.',
+    foraDaBusca: true,
   },
 };

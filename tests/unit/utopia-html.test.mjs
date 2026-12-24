@@ -6,10 +6,11 @@ import { join, resolve } from 'node:path';
 import utopiaHtml, { pintarDepoisDoScript } from '../../build/utopia-html.js';
 import { pages as paginasDoSite, site as siteReal } from '../../site.config.js';
 
-const site = { url: 'https://exemplo.test', name: 'Marca', ogImage: '/og.png' };
+const site = { url: 'https://exemplo.test', name: 'Marca', ogImage: '/og.png', whatsapp: '5500000000000' };
 const pages = {
-  '/index.html': { path: '/', title: 'Início', description: 'Descrição' },
+  '/index.html': { path: '/', title: 'Início', description: 'Descrição', mensagem: 'Olá! Tudo & bem?' },
   '/p.html': { path: '/p.html', title: 'A & <B>', description: 'Diz "oi"', ogTitle: 'Prévia', ogDescription: 'Outra' },
+  '/404.html': { path: '/404.html', title: 'Não existe', description: 'Volte', mensagem: 'Oi', foraDaBusca: true },
 };
 
 function montar(t, parciais = {}) {
@@ -54,6 +55,34 @@ test('inclui cabeçalho e rodapé de partials/', (t) => {
   assert.equal(html, '<header>$& topo</header><main></main><footer></footer>');
 });
 
+test('@zap vira a conversa com a mensagem da página, também dentro do parcial', (t) => {
+  const { transformar } = montar(t, { 'header.html': '<a href="@zap">Menu</a>' });
+  const link = 'href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Tudo%20%26%20bem%3F"';
+  assert.equal(transformar('<!-- @include header --><a href="@zap">Falar</a>'), `<a ${link}>Menu</a><a ${link}>Falar</a>`);
+  assert.throws(() => transformar('<a href="@zap">Falar</a>', '/p.html'), /mensagem.*p\.html/);
+});
+
+test('página fora da busca: noindex, sem canonical, sem prévia e fora do sitemap', (t) => {
+  const { plugin, transformar } = montar(t);
+  const html = transformar('<!-- @head -->', '/404.html');
+  assert.match(html, /<title>Não existe<\/title>/);
+  assert.match(html, /name="robots" content="noindex"/);
+  assert.doesNotMatch(html, /canonical|og:|twitter:/);
+  const emitidos = [];
+  plugin.generateBundle.call({ emitFile: (arquivo) => emitidos.push(arquivo) });
+  assert.doesNotMatch(emitidos[0].source, /404/);
+});
+
+test('comentário do HTML não vai para o site publicado', (t) => {
+  const saida = montar(t).transformar('<p>a</p>\n  <!-- recado\n interno -->\n<p>b</p>');
+  assert.equal(saida, '<p>a</p>\n<p>b</p>');
+});
+
+test('fim de linha publicado é sempre o mesmo, venha a cópia com CRLF ou LF', (t) => {
+  const { transformar } = montar(t);
+  assert.equal(transformar('<p>a</p>\r\n<p>b</p>\r\n'), transformar('<p>a</p>\n<p>b</p>\n'));
+});
+
 test('falha com página fora de pages, parcial ausente ou marcador desconhecido', (t) => {
   const { transformar } = montar(t);
   assert.throws(() => transformar('<p></p>', '/fora.html'), /fora\.html.*pages/);
@@ -61,7 +90,7 @@ test('falha com página fora de pages, parcial ausente ou marcador desconhecido'
   assert.throws(() => transformar('<!-- @haed -->'), /marcador/);
 });
 
-test('gera sitemap.xml com todas as páginas', (t) => {
+test('gera sitemap.xml com todas as páginas da busca', (t) => {
   const emitidos = [];
   montar(t).plugin.generateBundle.call({ emitFile: (arquivo) => emitidos.push(arquivo) });
   assert.equal(emitidos[0].fileName, 'sitemap.xml');

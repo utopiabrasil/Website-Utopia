@@ -1,0 +1,139 @@
+/* Páginas de serviço e página não encontrada (U-007). Botão, topo, rodapé e cores vêm de base.css. */
+:root {
+  --tinta-suave: #4d4d4d; /* apoio sobre branco, o mesmo da home */
+  --tubo: 8px; /* espessura do elo: o corpo da cobra, em linha */
+}
+
+/* ---------- abertura: o que é, e o serviço funcionando ao lado ---------- */
+.abertura { padding: calc(var(--topo) + var(--e6)) var(--margem) var(--e9); max-width: 1440px; margin: 0 auto; display: grid; gap: var(--e8); align-items: center; }
+.selo { display: flex; align-items: center; gap: var(--e2); color: var(--cinza); margin-bottom: var(--e3); font-size: .875rem; }
+.selo::before { content: ""; width: 14px; height: 7px; background: var(--neon); border-radius: 14px 14px 0 0; }
+h1 { font-size: clamp(2.375rem, 1.1rem + 5.4vw, 5rem); line-height: 1.02; letter-spacing: -.045em; }
+.abertura__apoio { max-width: 34ch; margin: var(--e4) 0 var(--e5); color: var(--cinza); font-weight: 300; font-size: 1.0625rem; }
+.abertura__texto .botao { width: 100%; max-width: 360px; }
+@media (min-width: 900px) {
+  .abertura { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 100svh; padding-bottom: var(--e7); }
+  .abertura__texto .botao { width: auto; }
+  .abertura__apoio { font-size: 1.25rem; }
+  .exemplo { max-width: 520px; justify-self: end; }
+}
+@media (min-width: 1200px) {
+  .exemplo .msg { font-size: 1.25rem; }
+  .exemplo .saida__forte { font-size: 2.25rem; }
+  .exemplo .saida__linha { font-size: 1.5rem; }
+  .exemplo .par .saida__forte { font-size: 2.25rem; }
+}
+
+/* ---------- o exemplo: entra de um lado, desce pelo corpo, sai do outro ---------- */
+.exemplo { width: 100%; max-width: 440px; justify-self: center; }
+.exemplo figcaption { color: var(--cinza); font-size: .875rem; margin-bottom: var(--e4); }
+.fluxo { display: flex; flex-direction: column; }
+.msg { align-self: flex-start; max-width: 86%; background: var(--grafite); border: 1px solid var(--linha); border-radius: var(--raio); border-bottom-left-radius: 2px; padding: var(--e3) var(--e4); font-size: 1.0625rem; }
+.msg small { display: block; color: var(--cinza); font-size: .875rem; }
+.msg + .msg { margin-top: var(--e3); }
+.msg--nosso { align-self: flex-end; border-color: var(--controle); border-radius: var(--raio); border-bottom-right-radius: 2px; }
+.saida { align-self: flex-end; width: 86%; background: var(--branco); color: var(--preto); border-radius: var(--raio); padding: var(--e4) var(--e5); box-shadow: var(--sombra); }
+.saida__nome { font-size: .875rem; color: var(--tinta-suave); margin-bottom: var(--e1); }
+.saida__forte { font-size: 1.75rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+.saida__linha { font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
+.marcado { background: var(--neon); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 var(--e2); border-radius: var(--e1); }
+
+/* o elo é um S de meias-voltas, a forma do logo: sai do cartão de cima e entra no de baixo */
+.elo { position: relative; height: var(--e8); margin: 0 18%; }
+.elo::before, .elo::after { content: ""; box-sizing: border-box; position: absolute; border: 0 solid var(--neon); }
+.elo::before { left: 0; top: 0; width: 50%; height: calc(50% + var(--tubo) / 2); border-left-width: var(--tubo); border-bottom-width: var(--tubo); border-bottom-left-radius: var(--e5); }
+.elo::after { right: 0; bottom: 0; width: 50%; height: calc(50% + var(--tubo) / 2); border-right-width: var(--tubo); border-top-width: var(--tubo); border-top-right-radius: var(--e5); }
+/* o seguinte volta pelo outro lado */
+.elo ~ .elo { transform: scaleX(-1); }
+.elo ~ .elo + .saida { align-self: flex-start; }
+
+/* landing: a mesma frase no anúncio e na página */
+.igual { text-decoration: underline; text-decoration-color: var(--neon); text-decoration-thickness: 4px; text-underline-offset: 6px; text-decoration-skip-ink: none; }
+.fone { width: 72%; border: var(--e2) solid var(--controle); border-radius: var(--e6); padding: var(--e5); }
+.fone__botao { margin-top: var(--e5); min-height: 48px; display: grid; place-items: center; background: var(--preto); color: var(--neon); border-radius: 999px; font-weight: 800; }
+/* base de conhecimento: a folha de onde saiu a resposta, com a linha acesa */
+.fonte { display: flex; align-items: center; gap: var(--e4); margin-top: var(--e4); padding-top: var(--e4); border-top: 1px solid var(--linha); font-size: 1rem; font-weight: 800; }
+.fonte__folha { flex: none; width: var(--e7); height: var(--e8); border: 2px solid var(--preto); border-radius: var(--e1); padding: var(--e2); display: flex; flex-direction: column; justify-content: space-between; }
+.fonte__folha i { display: block; height: 5px; background: var(--controle); border-radius: var(--e1); }
+.fonte__folha i:nth-child(3) { background: var(--neon); height: var(--e2); margin: 0 calc(-1 * var(--e1)); }
+/* painel: a barra divide os 18 em 15 e 3 */
+.barra { display: flex; gap: var(--e1); height: var(--e3); margin-top: var(--e3); }
+.barra i { background: var(--preto); border-radius: var(--e1); }
+.barra i:last-child { background: var(--neon); }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e3); }
+.par .saida { width: auto; padding: var(--e4); box-shadow: none; }
+.par .saida__nome, .par .saida__forte { display: block; }
+
+/* uma passada, em menos de 3 s; sem movimento ou sem CSS novo, tudo já está lá */
+@media (prefers-reduced-motion: no-preference) {
+  .abertura__texto > * { animation: sobe 700ms cubic-bezier(.16, 1, .3, 1) backwards; }
+  .abertura__texto > :nth-child(2) { animation-delay: 60ms; }
+  .abertura__texto > :nth-child(3) { animation-delay: 140ms; }
+  .abertura__texto > :nth-child(4) { animation-delay: 220ms; }
+  .fluxo > * { animation: entra 420ms cubic-bezier(.16, 1, .3, 1) backwards; animation-delay: 400ms; }
+  .fluxo > .elo { animation-name: desce; }
+  .fluxo > :nth-child(2) { animation-delay: 750ms; }
+  .fluxo > :nth-child(3) { animation-delay: 1100ms; }
+  .fluxo > :nth-child(4) { animation-delay: 1450ms; }
+  .fluxo > :nth-child(5) { animation-delay: 1800ms; }
+}
+@keyframes entra { from { opacity: 0; translate: 0 12px; } }
+@keyframes desce { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+/* ---------- problema: campo neon, que chega como meia-lua ---------- */
+.problema { position: relative; background: var(--neon); color: var(--preto); padding: var(--e9) max(var(--margem), (100% - 1216px) / 2); }
+.problema h2 { font-size: clamp(2.75rem, 1rem + 7vw, 7rem); letter-spacing: -.05em; line-height: .98; max-width: 14ch; }
+.problema p { margin-top: var(--e6); max-width: 36ch; font-size: clamp(1.125rem, .9rem + 1vw, 1.75rem); }
+@media (min-width: 900px) { .problema p { margin-left: auto; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .problema, .chamada { margin-top: min(120px, 18vw); }
+    .problema::before, .chamada::before {
+      content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: min(120px, 18vw);
+      background: var(--neon); border-radius: 50% 50% 0 0 / 100% 100% 0 0; transform-origin: bottom; pointer-events: none;
+      animation: assenta linear both; animation-timeline: view(); animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes assenta { to { transform: scaleY(0); } }
+
+/* ---------- o que fazemos ---------- */
+.fazemos, .perguntas { padding: var(--e10) var(--margem); max-width: 1280px; margin: 0 auto; }
+.fazemos h2, .perguntas h2 { margin-bottom: var(--e7); }
+.fazemos li { position: relative; padding: var(--e6) 0 var(--e6) var(--e7); border-top: 1px solid var(--linha); display: grid; gap: var(--e3); }
+.fazemos li:last-child { border-bottom: 1px solid var(--linha); }
+.fazemos li::before { content: ""; position: absolute; left: 0; top: calc(var(--e6) + .55rem); width: 28px; height: 14px; background: var(--neon); border-radius: 28px 28px 0 0; }
+.fazemos li:nth-child(even)::before { border-radius: 0 0 28px 28px; }
+.fazemos h3 { font-size: clamp(1.75rem, 1rem + 2.6vw, 3.5rem); }
+.fazemos p { color: var(--cinza); font-weight: 300; font-size: 1.125rem; max-width: 36ch; }
+@media (min-width: 900px) { .fazemos li { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--e7); align-items: center; } }
+
+/* ---------- perguntas ---------- */
+.perguntas { padding-top: var(--e5); }
+details { border-top: 1px solid var(--linha); }
+details:last-child { border-bottom: 1px solid var(--linha); }
+summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: var(--e4); min-height: 72px; padding: var(--e4) 0; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; flex: none; width: 24px; height: 12px; background: var(--neon); border-radius: 0 0 24px 24px; transition: rotate 250ms var(--curva); }
+details[open] summary::after { rotate: 180deg; }
+summary:hover { color: var(--neon); }
+details p { padding-bottom: var(--e5); max-width: 56ch; color: var(--cinza); font-size: 1.0625rem; }
+@media (min-width: 900px) { .perguntas { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--e7); align-items: start; } }
+@media (prefers-reduced-motion: reduce) { summary::after { transition: none; } }
+
+/* ---------- chamada final: o logo volta, como na home ---------- */
+.chamada { position: relative; padding: var(--e8) var(--margem) var(--e9); display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--e5); background: var(--neon); color: var(--preto); }
+.chamada .marca { width: min(360px, 74vw); fill: var(--preto); }
+.chamada h2 { font-size: clamp(2.75rem, 1.2rem + 6vw, 6.5rem); max-width: 14ch; }
+.chamada p { font-size: 1.125rem; max-width: 42ch; }
+.chamada .botao { background: var(--preto); color: var(--neon); }
+.chamada .botao::after { background: var(--grafite); }
+.chamada :focus-visible { outline-color: var(--preto); }
+
+/* ---------- página não encontrada ---------- */
+.perdida { min-height: 100svh; padding: calc(var(--topo) + var(--e7)) var(--margem) var(--e9); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--e5); }
+.perdida .marca { width: min(300px, 62vw); fill: var(--neon); }
+.perdida p { color: var(--cinza); font-size: 1.125rem; }
+.perdida__acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e3); }
+.botao--linha { background: none; color: var(--branco); border: 1px solid var(--controle); }
+.botao--linha::after { background: var(--grafite); }

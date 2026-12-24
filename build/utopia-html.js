@@ -5,7 +5,21 @@ const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const escapar = (texto) => String(texto).replace(/[&<>"]/g, (c) => ESCAPES[c]);
 const meta = (tipo, chave, valor) => `<meta ${tipo}="${chave}" content="${escapar(valor)}" />`;
 
+/** Conversa do WhatsApp com a mensagem da página já escrita. Nas páginas e nos parciais: href="@zap". */
+function conversa(site, pagina, caminho) {
+  if (!pagina.mensagem) throw new Error(`utopia-html: falta "mensagem" de ${caminho} (site.config.js)`);
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(pagina.mensagem)}`;
+}
+
 function cabeca(site, pagina) {
+  // Fora da busca não tem endereço próprio: sem canonical e sem prévia de link.
+  if (pagina.foraDaBusca) {
+    return [
+      `<title>${escapar(pagina.title)}</title>`,
+      meta('name', 'description', pagina.description),
+      meta('name', 'robots', 'noindex'),
+    ].join('\n  ');
+  }
   const url = `${site.url}${pagina.path}`;
   const imagem = `${site.url}${site.ogImage}`;
   const titulo = pagina.ogTitle ?? pagina.title;
@@ -40,13 +54,17 @@ function montar({ site, pages, root }, html, caminho) {
   // Substituição por função: "$" no conteúdo não é interpretado.
   const pronto = html
     .replace('<!-- @head -->', () => cabeca(site, pagina))
-    .replace(/<!-- @include (header|footer) -->/g, (_, nome) => incluir(root, nome));
+    .replace(/<!-- @include (header|footer) -->/g, (_, nome) => incluir(root, nome))
+    .replaceAll('href="@zap"', () => `href="${escapar(conversa(site, pagina, caminho))}"`);
   if (pronto.includes('<!-- @')) throw new Error(`utopia-html: marcador não resolvido em ${caminho}`);
-  return pronto;
+  // Comentário é recado para quem edita: não vai para quem visita.
+  // Fim de linha único: o peso publicado não depende de como o git baixou os arquivos.
+  return pronto.replace(/\r\n/g, '\n').replace(/[ \t]*<!--[\s\S]*?-->\n?/g, '');
 }
 
 function sitemap(site, pages) {
   const enderecos = Object.values(pages)
+    .filter((pagina) => !pagina.foraDaBusca)
     .map((pagina) => `  <url><loc>${escapar(`${site.url}${pagina.path}`)}</loc></url>`);
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',

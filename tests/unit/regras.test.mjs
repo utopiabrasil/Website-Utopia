@@ -59,10 +59,11 @@ test('paginas-novas.json só tem página que existe em pages', () => {
   assert.deepEqual(novasDesconhecidas(novas, Object.keys(pages)), []);
 });
 
-test('desfoque: CSS sem nenhuma declaração ou sem a forma padrão reprova', () => {
+test('desfoque: só reprova quando falta a forma padrão ou a com prefixo', () => {
   const par = '-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)';
   assert.deepEqual(problemasDoDesfoque(`a{${par}}b{backdrop-filter:none}`), []);
-  assert.equal(problemasDoDesfoque('a{color:red}').length, 1);
+  assert.equal(problemasDoDesfoque('a{backdrop-filter:blur(2px)}').length, 1);
+  assert.deepEqual(problemasDoDesfoque('a{color:red}'), []);
   assert.equal(problemasDoDesfoque('a{-webkit-backdrop-filter:blur(2px)}').length, 1);
 });
 

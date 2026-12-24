@@ -22,7 +22,6 @@
     "vite": "8.4.5"
   },
   "dependencies": {
-    "@studio-freight/lenis": "^1.0.42",
     "three": "0.184.0"
   }
 }

@@ -16,6 +16,11 @@ export async function abrir(page, pagina, largura) {
   await page.evaluate(() => document.fonts.ready);
 }
 
+/** Espera acabar a entrada da página: texto no meio do aparecimento tem contraste menor. Efeito de rolagem ou sem fim não conta. */
+export const esperarEntrada = (page) => page.evaluate(() => Promise.allSettled(document.getAnimations()
+  .filter((a) => a.timeline === document.timeline && Number.isFinite(a.effect?.getComputedTiming().endTime))
+  .map((a) => a.finished)));
+
 // O site atual não respeita movimento reduzido: o teste para tudo que se mexe.
 export const PARADO = `
   canvas { visibility: hidden !important; }

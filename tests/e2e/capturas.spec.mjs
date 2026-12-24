@@ -10,6 +10,12 @@ async function esperarContadores(page) {
   }
 }
 
+/** Imagem adiada só carrega ao rolar: aqui todas entram antes da captura. */
+const carregarImagens = (page) => page.evaluate(() => Promise.all([...document.images].map((img) => {
+  img.loading = 'eager';
+  return img.decode().catch(() => null);
+})));
+
 for (const pagina of PAGINAS) {
   for (const largura of LARGURAS) {
     test(`captura de ${nome(pagina)} em ${largura}`, async ({ page }, info) => {
@@ -22,6 +28,7 @@ for (const pagina of PAGINAS) {
       await abrir(page, pagina, largura);
       await page.addStyleTag({ content: PARADO });
       await esperarContadores(page);
+      await carregarImagens(page);
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(500);
       await expect(page).toHaveScreenshot(arquivo, { fullPage: true, maxDiffPixelRatio: 0.001 });

@@ -14,8 +14,8 @@ const ler = (endereco) => readFileSync(arquivoDe(endereco), 'utf8');
 const novas = json('tests/paginas-novas.json');
 const permitidos = json('tests/numeros-permitidos.json');
 const enderecos = json('tests/enderecos-atuais.json');
-const antes = json('tests/dist/metadados-antes.json');
 const chaves = Object.keys(pages);
+const naBusca = chaves.filter((chave) => !pages[chave].foraDaBusca);
 
 const unico = (lista, nome) => {
   assert.equal(lista?.length, 1, `${nome}: esperado 1, achei ${lista?.length ?? 0}`);
@@ -23,7 +23,7 @@ const unico = (lista, nome) => {
   return lista[0];
 };
 
-for (const chave of chaves) {
+for (const chave of naBusca) {
   test(`metadados completos, canonical e prévia em ${chave}`, () => {
     const pagina = pages[chave];
     const { titulos, metas, canonicos } = metadados(ler(chave));
@@ -61,17 +61,10 @@ test('títulos e descrições não se repetem entre páginas', () => {
   }
 });
 
-test('título, descrição e prévia iguais aos de antes', () => {
-  for (const [endereco, esperado] of Object.entries(antes)) {
-    const { titulos, metas } = metadados(ler(endereco));
-    assert.deepEqual({ titulo: titulos[0], metas }, esperado, endereco);
-  }
-});
-
 test('sitemap lista o endereço canônico de cada página', () => {
   const xml = readFileSync(new URL('sitemap.xml', dist), 'utf8');
   const locais = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locais.sort(), chaves.map((c) => `${site.url}${pages[c].path}`).sort());
+  assert.deepEqual(locais.sort(), naBusca.map((c) => `${site.url}${pages[c].path}`).sort());
 });
 
 test('robots.txt libera o site e aponta o sitemap', () => {

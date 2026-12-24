@@ -1,1 +1,10 @@
-["/index.html"]
+[
+  "/index.html",
+  "/pages/agentes-ia.html",
+  "/pages/automacao.html",
+  "/pages/base-conhecimento.html",
+  "/pages/integracao.html",
+  "/pages/landing-pages.html",
+  "/pages/saas.html",
+  "/404.html"
+]

@@ -1,193 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- @head -->
+  <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/svg+xml" href="/assets/Logos/Logo_Utopia.svg" />
-  <link rel="stylesheet" href="/style.css" />
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/src/css/base.css" />
+  <link rel="stylesheet" href="/src/css/servicos.css" />
 </head>
-<body class="lenis-smooth">
-  <div class="grid-bg"></div>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <nav class="navbar" id="navbar">
-    <div class="container">
-      <a href="/" class="navbar-logo"><img src="/assets/Logos/Logo_Utopia.svg" alt="Utopia Solutions" /></a>
-      <div class="navbar-links" id="navLinks">
-        <a href="/">Home</a>
-        <a href="/#services">Serviços</a>
-        <a href="/#produtos">Produtos</a>
-        <a href="https://wa.me/5527992630725?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20Landing%20Pages." target="_blank" class="btn-cta">Fale Conosco <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
-    </div>
-  </nav>
+<!-- @include header -->
 
-  <section class="hero service-hero" id="hero">
-    <div class="container">
-      <div class="hero-content">
-        <div class="hero-badge">✨ Landing Pages High-End</div>
-        <h1>
-          <span class="line">Design focado em conversão.</span>
-          <span class="line"><span class="neon-text">Sem templates genéricos.</span></span>
-        </h1>
-        <p class="hero-subtitle">Sua página não é um panfleto digital. Ela é a principal vendedora da sua empresa. Criamos Landing Pages de alta performance com arquitetura persuasiva e velocidade extrema.</p>
-        <div class="hero-ctas">
-          <a href="https://wa.me/5527992630725?text=Olá!%20Quero%20agendar%20um%20diagnóstico%20para%20Landing%20Pages." target="_blank" class="btn-cta">Solicitar orçamento <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-          <a href="#features" class="btn-secondary">Ver a solução</a>
-        </div>
-      </div>
-    </div>
-  </section>
+<main id="conteudo">
+<section class="abertura" aria-labelledby="titulo">
+  <div class="abertura__texto">
+    <p class="selo">Landing pages</p>
+    <h1 id="titulo">Quem clica no anúncio entende e chama.</h1>
+    <p class="abertura__apoio">Uma página feita para uma oferta: o que é, para quem é e como falar com você.</p>
+    <a class="botao botao--grande" id="cta-abertura" href="@zap">Falar no WhatsApp</a>
+  </div>
+  <figure class="exemplo">
+    <figcaption>Exemplo com dados inventados</figcaption>
+    <ol class="fluxo">
+      <li class="msg"><small>Anúncio</small><span class="igual">Aula experimental de pilates.</span></li>
+      <li class="elo" aria-hidden="true"></li>
+      <li class="saida fone"><p class="saida__nome">Página</p><p class="saida__forte"><span class="igual">Aula experimental de pilates.</span></p><p>Terça e quinta, 7:00.</p><p class="fone__botao">Marcar minha aula</p></li>
+    </ol>
+  </figure>
+</section>
 
-  <!-- O PROBLEMA -->
-  <section class="about about-fullscreen" id="overview" style="padding: 120px 0;">
-    <div class="container split-grid">
-      <div class="reveal reveal-stagger split-box" style="position: relative; font-size: 1.15rem; color: var(--text-secondary); line-height: 1.8; text-align: left; background: linear-gradient(180deg, rgba(22, 22, 22, 0.8), var(--bg-pure)); padding: 48px; border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); box-shadow: 0 20px 40px rgba(0,0,0,0.4); backdrop-filter: blur(10px);">
-        <div style="position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,255,65,0.3), transparent);"></div>
-        <p style="margin-bottom: 24px; font-size: 1.3rem; color: var(--text-primary); font-weight: 500;">Sua campanha de tráfego pago tem cliques excelentes, mas a taxa de conversão não passa de 1%. O design da sua página é igual ao do concorrente e ela demora 4 segundos para carregar no 4G.</p>
-        <p style="margin-bottom: 0;">A conta não fecha: <strong style="color: var(--text-primary);">O lead perde a paciência antes de ver sua oferta.</strong> Você queima orçamento de anúncios mandando pessoas para uma página que atua como um repelente de clientes.</p>
-      </div>
-      <div class="about-header reveal order-first-mobile" style="text-align: left; margin: 0;">
-        <h2 class="section-title split-title" style="font-size: 3.2rem; line-height: 1.1; margin-bottom: 0;">Você paga caro no clique,<br/>mas perde o lead na página<br/><span class="highlight">de destino.</span></h2>
-      </div>
-    </div>
-  </section>
+<section class="problema" aria-labelledby="problema-titulo">
+  <h2 id="problema-titulo">O clique é pago e a pessoa sai.</h2>
+  <p>O anúncio promete uma coisa e a página mostra outra. O texto é confuso. O botão some no celular.</p>
+</section>
 
-  <!-- MÉTRICAS DE PERFORMANCE — VISUAL DE KPI's -->
-  <section class="services" id="metrics" style="padding: 100px 0;">
-    <div class="container">
-      <div class="services-header reveal">
-        <h2 class="section-title">O padrão<br/><span class="highlight">Utopia.</span></h2>
-        <p class="section-subtitle">Cada página que entregamos atinge esses KPIs de performance.</p>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px;" class="reveal reveal-stagger">
-        <div style="text-align: center; padding: 40px 20px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);" class="bento-item">
-          <div style="font-size: 2.8rem; font-weight: 900; color: var(--neon); margin-bottom: 8px; letter-spacing: -2px;">&lt;1s</div>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 500;">Tempo de carregamento</p>
-        </div>
-        <div style="text-align: center; padding: 40px 20px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);" class="bento-item">
-          <div style="font-size: 2.8rem; font-weight: 900; color: var(--neon); margin-bottom: 8px; letter-spacing: -2px;">100</div>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 500;">Google PageSpeed Score</p>
-        </div>
-        <div style="text-align: center; padding: 40px 20px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);" class="bento-item">
-          <div style="font-size: 2.8rem; font-weight: 900; color: var(--neon); margin-bottom: 8px; letter-spacing: -2px;">0</div>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 500;">Plugins WordPress</p>
-        </div>
-        <div style="text-align: center; padding: 40px 20px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);" class="bento-item">
-          <div style="font-size: 2.8rem; font-weight: 900; color: var(--neon); margin-bottom: 8px; letter-spacing: -2px;">A+</div>
-          <p style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 500;">Segurança SSL / CDN</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="fazemos" aria-labelledby="fazemos-titulo">
+  <h2 id="fazemos-titulo">O que fazemos</h2>
+  <ul>
+    <li><h3>Texto.</h3><p>Entendemos a oferta e escrevemos a página.</p></li>
+    <li><h3>Desenho.</h3><p>Feito primeiro para o celular.</p></li>
+    <li><h3>Medição.</h3><p>Marcamos os cliques para você ver o que acontece depois do anúncio.</p></li>
+  </ul>
+</section>
 
-  <!-- VANTAGENS -->
-  <section class="agent-advantages reveal" style="padding: 80px 0;">
-    <div class="container" style="display: flex; justify-content: center;">
-      <div style="padding: 40px; background: rgba(16, 217, 130, 0.05); border: 1px solid rgba(16, 217, 130, 0.3); border-radius: var(--radius-lg); box-shadow: 0 0 40px rgba(16, 217, 130, 0.1); max-width: 900px; width: 100%;">
-        <h2 class="section-title" style="margin-bottom: 32px; font-size: 1.8rem; text-align: center;">As Landing Pages da Utopia<br/><span class="highlight">NÃO:</span></h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
-          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; color: var(--text-primary); font-size: 1.1rem; font-weight: 500;">
-            <li style="display: flex; align-items: center;"><span style="color: var(--neon); margin-right: 12px; font-size: 1.2rem;">✓</span>Usam templates manjados de Elementor, Wix ou similares</li>
-            <li style="display: flex; align-items: center;"><span style="color: var(--neon); margin-right: 12px; font-size: 1.2rem;">✓</span>Demoram para carregar (O lead sai antes da página abrir)</li>
-            <li style="display: flex; align-items: center;"><span style="color: var(--neon); margin-right: 12px; font-size: 1.2rem;">✓</span>São apenas "bonitinhas" mas sem lógica de conversão</li>
-          </ul>
-          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; color: var(--text-primary); font-size: 1.1rem; font-weight: 500;">
-            <li style="display: flex; align-items: center;"><span style="color: var(--neon); margin-right: 12px; font-size: 1.2rem;">✓</span>Quebram o layout no celular do seu cliente</li>
-            <li style="display: flex; align-items: center;"><span style="color: var(--neon); margin-right: 12px; font-size: 1.2rem;">✓</span>Dependem de 50 plugins de WordPress</li>
-            <li style="display: flex; align-items: center;"><span style="color: var(--neon); margin-right: 12px; font-size: 1.2rem;">✓</span>Deixam você "preso" a um programador para trocar um texto</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="perguntas" aria-labelledby="perguntas-titulo">
+  <h2 id="perguntas-titulo">Perguntas</h2>
+  <div>
+    <details><summary>Vocês escrevem os textos?</summary><p>Sim. Partimos do que você vende e do que o cliente costuma perguntar.</p></details>
+    <details><summary>A página traz mais vendas?</summary><p>Ninguém garante isso. O resultado depende da oferta, do anúncio e do público. A medição mostra o que ajustar.</p></details>
+    <details><summary>Quanto tempo leva?</summary><p>Depende do tamanho da página. Combinamos o prazo antes de começar.</p></details>
+  </div>
+</section>
 
-  <!-- ENTREGÁVEIS — STACKED SHOWCASE CARDS -->
-  <section class="services" id="features">
-    <div class="container">
-      <div class="services-header reveal">
-        <h2 class="section-title">O que entregamos de verdade:</h2>
-        <p class="section-subtitle">Cada detalhe é pensado para reter atenção e gerar clique.</p>
-      </div>
+<section class="chamada" aria-labelledby="chamada-titulo">
+  <svg class="marca" viewBox="-1.55 -1.035 3.1 2.07" aria-hidden="true" focusable="false"><path d="M-1.4796 0A1 1 0 0 1 .5204 0V.004H-1.4796Z"/><path d="M-.5204-.004H1.4796V0A1 1 0 0 1-.5204 0Z"/></svg>
+  <h2 id="chamada-titulo">Para onde o seu anúncio leva hoje?</h2>
+  <p>Mande o anúncio ou a página atual. Dizemos o que mudar.</p>
+  <a class="botao botao--grande" href="@zap">Falar no WhatsApp</a>
+</section>
+</main>
 
-      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 960px; margin: 48px auto 0;" class="reveal reveal-stagger">
-        <!-- Card 1 — Destaque -->
-        <div style="display: grid; grid-template-columns: auto 1fr; gap: 32px; padding: 44px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); align-items: center;">
-          <div style="font-size: 3.5rem; line-height: 1; color: var(--neon); font-weight: 900; opacity: 0.2;">01</div>
-          <div>
-            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 8px;">✍️ Copywriting & Neurodesign</h3>
-            <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 14px;">Unimos estética premium com textos altamente persuasivos. Posicionamos seus botões em zonas de calor corretas e usamos gatilhos de ancoragem visual para induzir a ação.</p>
-            <div style="display: flex; gap: 8px;"><span class="bento-tag">Foco em CRO</span><span class="bento-tag">Neurodesign</span><span class="bento-tag">Apple-like</span></div>
-          </div>
-        </div>
-        <!-- Card 2 -->
-        <div style="display: grid; grid-template-columns: auto 1fr; gap: 32px; padding: 44px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); align-items: center;">
-          <div style="font-size: 3.5rem; line-height: 1; color: var(--neon); font-weight: 900; opacity: 0.2;">02</div>
-          <div>
-            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 8px;">⚡ Velocidade Extrema (Nota 100)</h3>
-            <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 14px;">Não usamos WordPress. Nossas páginas são escritas em código limpo e hospedadas nas melhores CDNs Globais. Elas abrem em milissegundos no 4G.</p>
-            <div style="display: flex; gap: 8px;"><span class="bento-tag">Vite/Next.js</span><span class="bento-tag">CDN Global</span><span class="bento-tag">PageSpeed 100</span></div>
-          </div>
-        </div>
-        <!-- Card 3 -->
-        <div style="display: grid; grid-template-columns: auto 1fr; gap: 32px; padding: 44px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); align-items: center;">
-          <div style="font-size: 3.5rem; line-height: 1; color: var(--neon); font-weight: 900; opacity: 0.2;">03</div>
-          <div>
-            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 8px;">🎢 Experiência Fluida (Smooth Scroll)</h3>
-            <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 14px;">Retemos a atenção do usuário através de animações sutis e interações 3D (WebGL) que prendem o olhar e guiam a rolagem até o botão de compra.</p>
-            <div style="display: flex; gap: 8px;"><span class="bento-tag">Lenis</span><span class="bento-tag">WebGL / Three.js</span><span class="bento-tag">GSAP</span></div>
-          </div>
-        </div>
-        <!-- Segmentos -->
-        <div style="padding: 36px; background: rgba(0,255,65,0.03); border: 1px solid rgba(0,255,65,0.1); border-radius: var(--radius-lg);">
-          <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 16px;">🎯 Para quem é o Design High-End?</h3>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px;"><span class="bento-tag">Lançamentos High-Ticket</span><span class="bento-tag">SaaS B2B</span><span class="bento-tag">Clínicas Premium</span><span class="bento-tag">Imobiliário de Luxo</span><span class="bento-tag">Startups (Pitch)</span><span class="bento-tag">Financeiro e Corretoras</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- @include footer -->
 
-  <!-- CTA FINAL -->
-  <section class="cta-final" id="contact" style="position: relative; background: var(--neon); padding: 100px 0; min-height: auto;">
-    <div class="wavy-border top"></div>
-    <div class="container">
-      <div class="reveal" style="text-align: center;">
-        <h2 class="section-title" style="margin-bottom: 40px; color: #000; letter-spacing: -1px;">Pare de queimar tráfego pago com<br/><span style="color: #fff; text-shadow: none;">páginas que não convertem.</span></h2>
-        <a href="https://wa.me/5527992630725?text=Olá!%20Quero%20agendar%20um%20diagnóstico%20para%20Landing%20Pages." target="_blank" class="btn-cta" style="background: #000; color: #fff !important; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.2); padding: 18px 40px; font-size: 1.1rem; border-radius: 50px;">Quero uma página de alta conversão <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-        <p style="font-size: 1rem; color: #111; margin-top: 24px; font-weight: 600;">O investimento se paga no primeiro aumento da taxa de conversão.</p>
-      </div>
-    </div>
-    <div class="wavy-border bottom"></div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="faq" id="faq" style="padding: 120px 0;">
-    <div class="container">
-      <div class="faq-header reveal" style="text-align:center; max-width:700px; margin: 0 auto 64px;">
-        <h2 class="section-title"><span class="highlight">F</span>AQ</h2>
-      </div>
-      <div class="faq-list reveal" style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
-        <details class="faq-item"><summary>Vocês escrevem os textos (copy) da página?</summary><div class="faq-content">Sim! Nós estudamos o seu produto, entendemos as dores do seu cliente ideal e escrevemos 100% da carta de vendas persuasiva.</div></details>
-        <details class="faq-item"><summary>Como altero textos e imagens depois de pronto?</summary><div class="faq-content">Integramos a página com um CMS "Headless" ultra rápido e seguro (ex: Sanity ou Builder.io). Você terá um painel super fácil para mudar qualquer texto em segundos.</div></details>
-        <details class="faq-item"><summary>Vocês configuram o Pixel de Rastreamento?</summary><div class="faq-content">Com certeza. Entregamos a página com o GTM (Google Tag Manager) embarcado e todos os eventos de conversão disparando perfeitamente.</div></details>
-        <details class="faq-item"><summary>Quanto tempo leva para ficar pronta?</summary><div class="faq-content">O processo de imersão, copy, design no Figma e programação leva em média de 10 a 20 dias úteis, dependendo da extensão da página.</div></details>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand"><img src="/assets/Logos/Logo_Utopia.svg" alt="Utopia" /><p>Arquitetura Digital & IA para negócios. Sistemas inteligentes que escalam sozinhos.</p></div>
-        <div><h4>Navegação</h4><ul><li><a href="/">Home</a></li><li><a href="/#about">Sobre</a></li><li><a href="/#services">Serviços</a></li><li><a href="/#produtos">Produtos</a></li></ul></div>
-        <div><h4>Serviços</h4><ul><li><a href="/pages/agentes-ia.html">Agentes de IA</a></li><li><a href="/pages/automacao.html">Automação</a></li><li><a href="/pages/integracao.html">Integração</a></li><li><a href="/pages/landing-pages.html">Landing Pages</a></li><li><a href="/pages/base-conhecimento.html">Base RAG</a></li><li><a href="/pages/saas.html">SaaS</a></li></ul></div>
-        <div><h4>Contato</h4><ul><li><a href="https://wa.me/5527992630725" target="_blank">WhatsApp</a></li><li><a href="https://utopiasolutions.com.br">utopiasolutions.com.br</a></li></ul></div>
-      </div>
-      <div class="footer-bottom"><p>© 2026 Utopia Solutions · Todos os direitos reservados</p></div>
-    </div>
-  </footer>
-
-  <script type="module" src="/main.js"></script>
+<script type="module" src="/src/js/site.js"></script>
 </body>
 </html>

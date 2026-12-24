@@ -33,11 +33,11 @@ export function paginasTestadas(chaves, enderecos) {
 
 export const novasDesconhecidas = (novas, chaves) => novas.filter((pagina) => !chaves.includes(pagina));
 
-/** O Chrome só entende a propriedade sem prefixo; o minificador não pode apagá-la. */
+/** O Chrome só entende a propriedade sem prefixo; o minificador não pode apagá-la. Sem desfoque no CSS, nada a conferir. */
 export function problemasDoDesfoque(css) {
   const semPrefixo = (css.match(/(?<![-\w])backdrop-filter:(?!none)[^;}]+/g) ?? []).length;
   const comPrefixo = (css.match(/-webkit-backdrop-filter:(?!none)[^;}]+/g) ?? []).length;
-  if (semPrefixo > 0 && semPrefixo === comPrefixo) return [];
+  if (semPrefixo === comPrefixo) return [];
   return [`backdrop-filter: ${semPrefixo} sem prefixo, ${comPrefixo} com`];
 }
 

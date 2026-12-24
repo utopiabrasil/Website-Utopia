@@ -29,3 +29,11 @@ if (menu && botao) {
     if (para && para !== botao && !menu.contains(para)) fechar();
   });
 }
+
+// No celular, o botão do topo aparece quando o da abertura sai da tela. A página não encontrada não tem esse botão.
+const topo = document.querySelector('.topo');
+const ctaAbertura = document.querySelector('#cta-abertura');
+if (topo && ctaAbertura) {
+  new IntersectionObserver(([e]) => topo.classList.toggle('com-cta', !e.isIntersecting && e.boundingClientRect.top < 0))
+    .observe(ctaAbertura);
+}

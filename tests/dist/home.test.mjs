@@ -13,7 +13,7 @@ const ZAP = `https://wa.me/5527992630725?text=${encodeURIComponent('Olá! Quero 
 
 test('título, descrição e prévia são os quatro textos do Copy', () => {
   assert.equal(site.name, 'Utopia');
-  const { scriptAntesDePintar, ...textos } = pages['/index.html'];
+  const { scriptAntesDePintar, mensagem, ...textos } = pages['/index.html'];
   assert.equal(scriptAntesDePintar, true);
   assert.deepEqual(textos, {
     path: '/',
@@ -74,14 +74,6 @@ test('logos dos clientes somam até 40 KB', () => {
   const total = readdirSync(new URL('../../assets/home/clientes/', import.meta.url))
     .reduce((soma, n) => soma + readFileSync(new URL(`../../assets/home/clientes/${n}`, import.meta.url)).length, 0);
   assert.ok(total <= 40 * 1024, `${total} bytes`);
-});
-
-test('as seis páginas trocaram Resultados por Produtos', () => {
-  for (const chave of Object.keys(pages).filter((c) => c.startsWith('/pages/'))) {
-    const html = readFileSync(new URL(`.${chave}`, dist), 'utf8');
-    assert.doesNotMatch(html, /#results|>Resultados</, chave);
-    assert.equal(html.match(/href="\/#produtos">Produtos</g)?.length, 2, chave);
-  }
 });
 
 test('3D: código à parte, até 180 KB, sem pedido adiantado no HTML nem objeto de teste exposto', () => {

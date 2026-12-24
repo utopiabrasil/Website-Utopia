@@ -8,5 +8,10 @@
   { "texto": "15:00", "origem": "exemplo inventado na home (agenda); protótipo 9ed6f1e, S10" },
   { "texto": "12", "origem": "exemplo inventado na home (painel); protótipo 9ed6f1e, S10" },
   { "texto": "9", "origem": "exemplo inventado na home (painel); protótipo 9ed6f1e, S10" },
-  { "texto": "3", "origem": "exemplo inventado na home (painel); protótipo 9ed6f1e, S10" }
+  { "texto": "3", "origem": "exemplo inventado na home (painel); protótipo 9ed6f1e, S10" },
+  { "texto": "30", "origem": "exemplo inventado na página de serviço (prazo de troca), marcado na tela como inventado; textos d6e6c08, S19" },
+  { "texto": "4", "origem": "exemplo inventado na página de serviço (página do manual), marcado na tela como inventado; textos d6e6c08, S19" },
+  { "texto": "7:00", "origem": "exemplo inventado na página de serviço (aula de pilates), marcado na tela como inventado; textos d6e6c08, S19" },
+  { "texto": "18", "origem": "exemplo inventado na página de serviço (painel de pedidos), marcado na tela como inventado; textos d6e6c08, S19" },
+  { "texto": "15", "origem": "exemplo inventado na página de serviço (painel: 18 pedidos, 15 entregues), marcado na tela como inventado; textos d6e6c08, S19" }
 ]
