@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { ids, textoDoCorpo } from '../lib/html.mjs';
 import { pages, site } from '../../site.config.js';
 
@@ -74,4 +75,14 @@ test('as seis páginas trocaram Resultados por Produtos', () => {
     assert.doesNotMatch(html, /#results|>Resultados</, chave);
     assert.equal(html.match(/href="\/#produtos">Produtos</g)?.length, 2, chave);
   }
+});
+
+test('3D: código à parte, até 180 KB, sem pedido adiantado no HTML nem objeto de teste exposto', () => {
+  const pedacos = readdirSync(new URL('assets/', dist)).filter((n) => /^(cena|three).*\.js$/.test(n));
+  assert.ok(pedacos.some((n) => n.startsWith('cena')), 'a cena tem arquivo próprio');
+  const conteudos = pedacos.map((n) => readFileSync(new URL(`assets/${n}`, dist)));
+  const total = conteudos.reduce((soma, c) => soma + gzipSync(c).length, 0);
+  assert.ok(total <= 180 * 1024, `${total} bytes`);
+  assert.doesNotMatch(home, /assets\/(cena|three)/);
+  conteudos.forEach((c) => assert.doesNotMatch(c.toString(), /__cobra/));
 });

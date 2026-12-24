@@ -40,3 +40,24 @@ export function problemasDoDesfoque(css) {
   if (semPrefixo > 0 && semPrefixo === comPrefixo) return [];
   return [`backdrop-filter: ${semPrefixo} sem prefixo, ${comPrefixo} com`];
 }
+
+/** Limites do 3D (U-008 e U-009). KB = 1024 bytes comprimidos; imagem conta como é servida. */
+export const LIMITES_3D = {
+  celular: {
+    peso: { primeira: 180, abertura3d: 350, total3d: 800, codigo3d: 180, pagina: 1300 },
+    quadro: { triangulos: 30_000, desenhos: 25, dadosKB: 160, leituras: 6, leiturasMs: 1, cpuMs: 10 },
+    texturasMB: 48, pixels: 1.2e6,
+  },
+  computador: {
+    peso: { primeira: 180, abertura3d: 700, total3d: 1600, codigo3d: 180, pagina: 2100 },
+    quadro: { triangulos: 60_000, desenhos: 40, dadosKB: 240, leituras: 6, leiturasMs: 1, cpuMs: 10 },
+    texturasMB: 170, pixels: 3e6,
+  },
+};
+
+/** Compara medida com limite, campo a campo. Medida que faltou também reprova. */
+export function excessosDoQuadro(medida, limites) {
+  return Object.entries(limites)
+    .filter(([campo, limite]) => !(medida[campo] <= limite))
+    .map(([campo, limite]) => `${campo} ${medida[campo] ?? 'sem medida'} (limite ${limite})`);
+}

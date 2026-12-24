@@ -17,6 +17,8 @@ for (const pagina of PAGINAS) {
       const semReferencia = !existsSync(info.snapshotPath(arquivo));
       test.skip(semReferencia && info.config.updateSnapshots !== 'all',
         'sem referência: rode "npm run capturas:base" com o build anterior (ver handoff)');
+      // Imagem parada no lugar do 3D: a captura não depende da placa de vídeo.
+      await page.emulateMedia({ reducedMotion: 'reduce' });
       await abrir(page, pagina, largura);
       await page.addStyleTag({ content: PARADO });
       await esperarContadores(page);

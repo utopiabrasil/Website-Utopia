@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { decodificar, ids, metadados, referencias, textoDoCorpo } from '../lib/html.mjs';
 import { readFileSync } from 'node:fs';
 import {
-  novasDesconhecidas, numerosSemFonte, paginasTestadas, problemasDoDesfoque, problemasDoNome, veredito,
+  excessosDoQuadro, novasDesconhecidas, numerosSemFonte, paginasTestadas, problemasDoDesfoque, problemasDoNome, veredito,
 } from '../lib/regras.mjs';
 import { pages } from '../../site.config.js';
 
@@ -64,4 +64,11 @@ test('desfoque: CSS sem nenhuma declaração ou sem a forma padrão reprova', ()
   assert.deepEqual(problemasDoDesfoque(`a{${par}}b{backdrop-filter:none}`), []);
   assert.equal(problemasDoDesfoque('a{color:red}').length, 1);
   assert.equal(problemasDoDesfoque('a{-webkit-backdrop-filter:blur(2px)}').length, 1);
+});
+
+test('quadro 3D: igual ao limite passa, acima reprova e medida que faltou também', () => {
+  assert.deepEqual(excessosDoQuadro({ desenhos: 25, cpuMs: 2 }, { desenhos: 25, cpuMs: 10 }), []);
+  assert.deepEqual(excessosDoQuadro({ desenhos: 26 }, { desenhos: 25, cpuMs: 10 }), [
+    'desenhos 26 (limite 25)', 'cpuMs sem medida (limite 10)',
+  ]);
 });

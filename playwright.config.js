@@ -11,6 +11,11 @@ export default defineConfig({
   reporter: 'list',
   snapshotPathTemplate: '{testDir}/base/{arg}{ext}',
   use: { baseURL: `http://localhost:${PORTA}`, channel: 'chrome' },
+  // Tempo por quadro só vale com o computador livre: roda sozinho, depois dos outros.
+  projects: [
+    { name: 'site', testIgnore: '**/cena-custo.spec.mjs' },
+    { name: 'custo', testMatch: '**/cena-custo.spec.mjs', dependencies: ['site'], fullyParallel: false, workers: 1 },
+  ],
   webServer: {
     command: `npx vite preview --port ${PORTA} --strictPort --outDir "${pasta}"`,
     port: PORTA,

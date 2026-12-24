@@ -2,10 +2,19 @@
 /* clip, não hidden: corta o fundo no fim do palco sem desligar o sticky */
 .palco { position: relative; isolation: isolate; overflow: clip; }
 .palco__fundo { position: sticky; top: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: hidden; z-index: -1; pointer-events: none; }
-#cena { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms var(--curva); }
-/* contrato da cena 3D (fase 2): ela cria o canvas #cena em .palco__fundo e põe .tem3d na raiz no primeiro quadro */
+/* cena 3D: uma tela fixa para a página toda, criada por cena/carregar.js. Acima dos fundos de seção, abaixo dos textos.
+   .tem3d entra no primeiro quadro desenhado e sai se a cena parar. Seção não pode ganhar camada própria
+   (transform, opacity, filter, isolation, will-change, z-index), senão o objeto some atrás dela. */
+#cena { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 500ms var(--curva); }
 .tem3d #cena { opacity: 1; }
 .tem3d .simbolo { opacity: 0; }
+.tem3d .palco { isolation: auto; }
+.tem3d :is(.abertura__texto, .maquininha, .maquina__titulo, .exemplos, .maquina__nota, .quem__frase, .quem__texto,
+  .projetos__cabeca, .mundo__texto, .bq__telas, .co__telas, .servicos__cabeca, .lista, .clientes > *, .trilho,
+  .chamada > :not(svg), .rodape > *) { position: relative; z-index: 2; }
+/* preso no computador: não pode virar relative */
+.tem3d .como__cabeca { z-index: 2; }
+@media (max-width: 899px) { .tem3d .como__cabeca { position: relative; } }
 .simbolo { width: 100%; height: 100%; }
 
 /* camada de trás: a palavra da vez, gigante e quase apagada */
@@ -39,6 +48,10 @@ h1 { font-size: clamp(2.375rem, 11.4vw, 3.5rem); line-height: 1.02; letter-spaci
 .balao--entra { left: 0; top: 8%; background: var(--grafite); border: 1px solid var(--linha); border-bottom-left-radius: 2px; }
 .balao--sai { right: 0; bottom: 14%; background: var(--branco); color: var(--preto); box-shadow: var(--sombra); font-weight: 800; }
 .balao--sai small { display: block; font-weight: 500; font-size: .875rem; color: #4d4d4d; }
+.pausa {
+  position: absolute; right: 0; top: 0; min-height: 44px; min-width: 96px; padding: 0 var(--e4);
+  background: var(--preto); color: var(--branco); border: 1px solid var(--controle); border-radius: 999px; font: inherit; font-size: .875rem;
+}
 @media (min-width: 900px) {
   h1 { font-size: clamp(3.5rem, 6vw, 6rem); }
   .abertura { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: var(--e6); }
@@ -49,6 +62,7 @@ h1 { font-size: clamp(2.375rem, 11.4vw, 3.5rem); line-height: 1.02; letter-spaci
   .balao { font-size: 1rem; }
   .balao--entra { left: -4%; top: 16%; }
   .balao--sai { right: 4%; bottom: 18%; }
+  .pausa { top: auto; bottom: 0; }
 }
 
 /* ---------- máquina: sem animação, três exemplos em lista ---------- */

@@ -16,15 +16,21 @@ function julgar(pagina, checagem, problemas) {
 function medirPeso(page) {
   const respostas = [];
   page.on('response', (resposta) => respostas.push(
-    resposta.body().then((corpo) => ({ tipo: resposta.request().resourceType(), bytes: gzipSync(corpo).length }))
+    resposta.body().then((corpo) => ({
+      tipo: resposta.request().resourceType(), bytes: gzipSync(corpo).length, inicio: resposta.request().timing().startTime,
+    }))
       // Redirecionamento e resposta sem corpo não têm peso.
-      .catch(() => ({ tipo: 'sem-corpo', bytes: 0 })),
+      .catch(() => ({ tipo: 'sem-corpo', bytes: 0, inicio: 0 })),
   ));
-  return async () => (await Promise.all(respostas)).reduce((soma, { tipo, bytes }) => {
-    soma.set(tipo, (soma.get(tipo) ?? 0) + bytes);
-    soma.set('total', (soma.get('total') ?? 0) + bytes);
-    return soma;
-  }, new Map());
+  // Primeira carga é o que foi pedido antes do evento load; o 3D vem depois e tem limite próprio (cena-peso.spec.mjs).
+  return async () => {
+    const carregou = await page.evaluate(() => performance.timeOrigin + performance.getEntriesByType('navigation')[0].loadEventStart);
+    return (await Promise.all(respostas)).filter(({ inicio }) => inicio < carregou).reduce((soma, { tipo, bytes }) => {
+      soma.set(tipo, (soma.get(tipo) ?? 0) + bytes);
+      soma.set('total', (soma.get('total') ?? 0) + bytes);
+      return soma;
+    }, new Map());
+  };
 }
 
 function excessos(pesos, limiteTotal) {

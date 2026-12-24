@@ -3,6 +3,7 @@
 ## Não lançado
 
 ### Adicionado
+- 23/12/2026: base do 3D da home: carrega depois do conteúdo, fica com a imagem parada em aparelho fraco ou falha, para fora da tela e tem botão de pausa. [U-006](docs/handoffs/2026-12-23-u006-fase2-base.md)
 - 23/12/2026: home nova, completa e parada, com cabeçalho e rodapé compartilhados, fontes servidas pelo próprio site e telas do Butequim e do Colibri. [U-006](docs/handoffs/2026-12-23-u006-fase1.md)
 - 23/12/2026: canonical em cada página, `sitemap.xml`, `robots.txt`, cache dos arquivos com hash na Vercel e testes em navegador. [U-006](docs/handoffs/2026-12-23-u006-fase0.md)
 - 23/12/2026: imagem e textos de prévia do link (Open Graph e Twitter) na home e nas 6 páginas de serviço. [U-001](docs/handoffs/2026-12-23-u001-consertos.md)
