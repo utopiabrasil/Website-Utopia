@@ -127,7 +127,7 @@ export function montarCaminho(itens, R, tw) {
 }
 
 const NO_LOGO = ['br', 'ba', 'bs'];
-const CAMPOS = ['x', 'y', 'z', 'fino', 'lado', 'cy', 'rolo', 'tras', ...NO_LOGO, 'lx', 'ly', 'nx', 'ny', 'nz'];
+export const CAMPOS = ['x', 'y', 'z', 'fino', 'lado', 'cy', 'rolo', 'tras', ...NO_LOGO, 'lx', 'ly', 'nx', 'ny', 'nz'];
 
 /** O caminho em passos iguais: no quadro, achar um ponto é uma divisão, sem busca nem raiz quadrada. */
 function amostrar(pontos, s, tw) {
@@ -152,9 +152,9 @@ function amostrar(pontos, s, tw) {
   return t;
 }
 
-/** Em cada amostra: para o lado (lx, ly) e para fora da tela (nx, ny, nz), já com y para cima. */
-function orientar(t, vizinho) {
-  for (let i = 0; i < t.n; i += 1) {
+/** Em cada amostra, a partir de `de`: para o lado (lx, ly) e para fora da tela (nx, ny, nz), já com y para cima. */
+export function orientar(t, vizinho, de = 0) {
+  for (let i = de; i < t.n; i += 1) {
     const a = Math.max(0, i - vizinho);
     const b = Math.min(t.n - 1, i + vizinho);
     const [dx, dy, dz] = [t.x[b] - t.x[a], t.y[a] - t.y[b], t.z[b] - t.z[a]];

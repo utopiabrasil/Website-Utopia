@@ -50,12 +50,12 @@ function escreverAnel(destino, i, { x, y, z, meia, lado, base, R, u, tras }, tri
 
 /**
  * `destino` são os vetores da malha; o anel 0 é o rabo e o último fica dentro da cabeça.
- * `quadro`: cabeca (distância no caminho), desloca, tempo em segundos, largura, altura, u (unidade por pixel), nuca.
+ * `quadro`: cabeca (distância no caminho), fase (o que já saiu do começo dele), sobe (quanto cada parte passa por cima da de trás), desloca, tempo em segundos, largura, altura, u (unidade por pixel), nuca.
  * `forma` (transicao.js) diz quanto dela é o logo 3D. Devolve se algum anel está na tela.
  */
 export function moldarCorpo(destino, aneis, rota, quadro, forma = SO_COBRA) {
   const { trilha, comprimento, tw, R } = rota;
-  const { cabeca, desloca, tempo, largura, altura, u, nuca } = quadro;
+  const { cabeca, desloca, tempo, largura, altura, u, nuca, fase = 0, sobe = 0 } = quadro;
   const anel = { R, u };
   const ponto = {};
   const pose = forma.lugar && poseDoLogo(forma, rota, quadro);
@@ -66,12 +66,12 @@ export function moldarCorpo(destino, aneis, rota, quadro, forma = SO_COBRA) {
     pontoEm(trilha, s, ponto);
     const t = ponto.i;
     // Parada, a onda ainda corre de leve pelo corpo; no rolo ela fica quieta.
-    const onda = ponto.rolo ? 0 : Math.sin(s / (tw * 1.3) - tempo * 3) * tw * 0.07 * limita(d / (tw * 5));
+    const onda = ponto.rolo ? 0 : Math.sin((s + fase) / (tw * 1.3) - tempo * 3) * tw * 0.07 * limita(d / (tw * 5));
     const px = ponto.x + trilha.lx[t] * onda;
     const py = ponto.y - desloca - trilha.ly[t] * onda;
     anel.x = px - largura / 2;
     anel.y = altura / 2 - py;
-    anel.z = ponto.z;
+    anel.z = ponto.z - (d - nuca) * sobe;
     anel.meia = s < 0 ? 0 : meiaLargura({ d, nuca, comprimento, tw, tempo, fino: ponto.fino, noRolo: ponto.rolo });
     anel.lado = ponto.lado;
     anel.base = altura / 2 - (ponto.cy - desloca);

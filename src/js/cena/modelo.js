@@ -1,7 +1,6 @@
 // A cobra da Utopia (U-009): junta caminho, corpo, luz e serviços e diz ao motor o que desenhar em cada quadro.
 // Contrato com o motor: ./CONTRATO.md.
 import { ehCelular, limita } from './regras.js';
-import { cabecaEm } from './cobra/caminho.js';
 import { criarCobra } from './cobra/corpo.js';
 import { criarLampadas, criarReflexo } from './cobra/estudio.js';
 import { criarFundo } from './cobra/fundo.js';
@@ -11,7 +10,8 @@ import { assinaturaDaPagina, lerPagina } from './cobra/pagina.js';
 import { CABECA, suave } from './cobra/rolo.js';
 import { montarRota } from './cobra/roteiro.js';
 import { criarServicos } from './cobra/servicos.js';
-import { avancar, comecar, DURA, formada, formaEm } from './cobra/transicao.js';
+import { avancar, DURA, formaEm } from './cobra/transicao.js';
+import { criarViva } from './cobra/viva.js';
 import { mostrarBaloes } from './entrada.js';
 import { esperarPlaca, respirar } from './folga.js';
 
@@ -29,11 +29,23 @@ const FOLGA_DO_FIM = 6;
 function criarRota() {
   let assinatura = '';
   let rota = null;
+  let viva = null;
+  let lugar = '';
+  /** Só recomeça o passeio se a abertura mudou; se a página cresceu embaixo, ela continua onde está. */
+  const acordarCobra = (p) => {
+    const agora = [p.W, p.abre.x, p.abre.y, p.abre.w, rota.tw].map(Math.round).join('|');
+    if (agora === lugar) return viva.trocarRota(rota);
+    lugar = agora;
+    viva = criarViva(rota, p, Math.floor(Math.random() * 1e9));
+  };
   return {
     atual: () => rota,
+    viva: () => viva,
     medir() {
       if (assinaturaDaPagina() === assinatura) return;
-      rota = montarRota(lerPagina());
+      const p = lerPagina();
+      rota = montarRota(p);
+      acordarCobra(p);
       // Depois de ler: a leitura acerta a caixa do logo do fim, e isso pode mudar a altura da página.
       assinatura = assinaturaDaPagina();
     },
@@ -51,21 +63,19 @@ function criarPerseguicao(pedirQuadro) {
   };
 }
 
-/** A linha do tempo da entrada e do fecho (cobra/transicao.js), ligada à rolagem. */
+/** A linha do tempo do fecho (cobra/transicao.js), ligada à rolagem. A entrada do logo saiu da abertura (U-012). */
 function criarTransicao() {
   let estado = null;
   return ({ rota, macio, rolagem, altura, passou, pausado }) => {
     const { heroi, roloFim } = rota;
-    estado ??= comecar(rolagem, altura);
+    estado ??= { entrada: DURA, fecho: 0 };
     const antes = estado;
     const chegou = macio >= roloFim.S1 - FOLGA_DO_FIM;
     estado = avancar(antes, { dt: Math.min(50, passou) / 1000, rolagem, altura, chegou, pausado });
-    // Em pausa a página fica como na imagem parada: com os balões.
-    if (pausado || formada(estado, rolagem, altura)) mostrarBaloes();
+    mostrarBaloes();
     return {
-      entrada: estado.entrada,
       forma: formaEm(estado, { rolagem, altura, heroi, roloFim }),
-      andando: !pausado && (estado.entrada < DURA || (chegou ? estado.fecho < 1 : estado.fecho > 0)),
+      andando: !pausado && (chegou ? estado.fecho < 1 : estado.fecho > 0),
     };
   };
 }
@@ -136,16 +146,18 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
         rolagem, altura, celular, tw: rota.tw, lerPreso: quadro.caixaPresa,
         densidade: renderer.getPixelRatio(), alturaDaTela: renderer.domElement.height,
       });
+      const viva = caminho.viva();
+      const { comprimento, ...cobraViva } = viva.atualizar({ macio, dt: Math.min(50, quadro.passou) / 1000, pausado });
       const pose = {
-        cabeca: cabecaEm(rota.ritmo, macio), nuca: rota.tw * CABECA * 0.72,
+        ...cobraViva, nuca: rota.tw * CABECA * 0.72,
         desloca, tempo: quadro.tempo / 1000, pausado, largura, altura, u, celular,
       };
-      const { forma, entrada, andando } = transitar({ ...quadro, rota, macio });
-      const naTela = mover(rota, pose, forma, claroAVista);
+      const { forma, andando } = transitar({ ...quadro, rota, macio });
+      const naTela = mover({ ...rota, trilha: viva.trilha(), comprimento }, pose, forma, claroAVista);
       if (andando && naTela) pedirQuadro();
       const partes = [
         naTela,
-        fundo.atualizar({ ...quadro, rota, desloca, macio, entrada }),
+        fundo.atualizar({ ...quadro, rota, desloca, macio, entrada: quadro.tempo / 1000 }),
         mostrarServicos(quadro),
       ];
       return partes.includes(true);

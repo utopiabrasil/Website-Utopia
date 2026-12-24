@@ -31,13 +31,14 @@ export function criarPose({ cabeca, lingua, olhos }) {
     olhos.forEach((olho) => olho.scale.set(0.17, 0.1 * aberto, 0.11 * aberto));
   };
   /** `pronta`: 0 é guardada dentro do logo, 1 é a cabeça inteira. `olhar`: quanto os olhos estão abertos. */
-  return function posar({ trilha, tw }, { cabeca: s, desloca, tempo, pausado, largura, altura, u }, { pronta, olhar }) {
+  return function posar({ trilha, tw }, { cabeca: s, desloca, tempo, pausado, largura, altura, u, balanco = 0 }, { pronta, olhar }) {
     cabeca.visible = pronta > 0.02;
     if (!cabeca.visible) return;
     pontoEm(trilha, s, ponta);
     pontoEm(trilha, s - tw * CABECA, nuca);
     frente.set(ponta.x - nuca.x, nuca.y - ponta.y, ponta.z - nuca.z).normalize();
     if (ponta.rolo) frente.applyAxisAngle(eixoZ, Math.sin(tempo * 0.8) * 0.09);
+    else if (balanco) frente.applyAxisAngle(eixoZ, Math.sin(tempo * 1.3) * 0.07 * balanco);
     fora.set(-frente.z * frente.x, -frente.z * frente.y, 1 - frente.z * frente.z).normalize();
     lado.crossVectors(fora, frente);
     cabeca.quaternion.setFromRotationMatrix(base.makeBasis(frente, lado, fora));

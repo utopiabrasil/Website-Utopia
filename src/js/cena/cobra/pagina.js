@@ -34,6 +34,20 @@ function igualarFecho() {
   if (fecho.style.getPropertyValue('--teto') !== teto) fecho.style.setProperty('--teto', teto);
 }
 
+/** Só as letras contam: a caixa do título vai até o meio da tela. */
+function letras(el) {
+  const faixa = document.createRange();
+  faixa.selectNodeContents(el);
+  return caixa(faixa);
+}
+
+/** O que a cobra não pode tapar enquanto passeia pela abertura. */
+const lerAbertura = () => ({
+  textos: [...document.querySelectorAll('.abertura__texto :is(.selo, .linha, .abertura__apoio, .botao)')]
+    .map((el) => (el.matches('.botao') ? caixa(el) : letras(el))),
+  baloes: [...document.querySelectorAll('.maquininha :is(.balao, .pausa)')].map((el) => caixa(el)),
+});
+
 export function lerPagina() {
   igualarFecho();
   const W = document.documentElement.clientWidth;
@@ -44,7 +58,7 @@ export function lerPagina() {
     W, H: window.innerHeight, movel: W < 900, pagina: document.documentElement.scrollHeight,
     maquina: caixa(um('.maquina')), presoAlto: preso.offsetHeight, obra: lerObra(),
     msg: noPreso(exemplo.querySelector('.msg')), saida: noPreso(exemplo.querySelector('.saida')), alvo: noPreso(um('#alvo-maquina')),
-    abre: caixa(um('.marca')), fecha: caixa(um('.chamada__simbolo')),
+    ...lerAbertura(), abre: caixa(um('.marca')), fecha: caixa(um('.chamada__simbolo')),
     quem: caixa(um('.quem')), alvoQuem: caixa(um('#alvo-quem')),
     bq: caixa(um('.mundo.bq')), cenas: [...document.querySelectorAll('.cena-bq__tela')].map((el) => caixa(el)),
     conversa: caixa(um('.co__conversa')), clientes: caixa(um('.clientes')),
