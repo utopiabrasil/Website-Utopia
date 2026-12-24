@@ -1,7 +1,7 @@
 // Diz à pele da cobra onde estão os blocos claros da página de serviço. Mede fora do quadro; no quadro só desconta a rolagem.
 import { criarUniformes } from '../cobra/pele.js';
 
-const CLAROS = '.problema, .pessoa, .chamada';
+const CLAROS = '.passo--neon, .passo--claro, .chamada';
 
 export function criarLuz() {
   const uniformes = criarUniformes();

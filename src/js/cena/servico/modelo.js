@@ -16,15 +16,23 @@ import { criarPecas } from '../cobra/servicos.js';
 import { esperarPlaca, respirar } from '../folga.js';
 import { lugarDoAtor } from './ator.js';
 import { criarLuz } from './luz.js';
-import { CENAS, QUANTAS } from './objetos-agentes.js';
 import { montarRotaDeServico } from './rota.js';
 
+/** Os objetos de cada página (`<main data-obra>`): cada uma baixa só os seus. */
+const OBJETOS = {
+  'agentes-ia': () => import('./objetos-agentes.js'),
+  automacao: () => import('./objetos-automacao.js'),
+  'base-conhecimento': () => import('./objetos-base-conhecimento.js'),
+  integracao: () => import('./objetos-integracao.js'),
+  'landing-pages': () => import('./objetos-landing-pages.js'),
+  saas: () => import('./objetos-saas.js'),
+};
 /** O objeto cabe nesta largura e altura, em unidades do desenho. */
 const CABE = { l: 3.8, a: 4.6 };
 /** O objeto é achatado e fica atrás do corpo da cobra: com fundura inteira, a cabeça atravessava as peças. */
 const FUNDURA = 0.45;
-/** Segundos de cada volta do celular da abertura: as mensagens chegam, ficam e saem. */
-const VOLTA_DO_FONE_S = 7;
+/** Segundos de cada volta do objeto da abertura: monta, fica e desmonta. */
+const VOLTA_DA_ABERTURA_S = 7;
 /** Onde a sombra das letras pode ligar. A conversa de exemplo fica de fora: os balões já têm fundo. */
 const TEXTOS = '.selo, .abertura h1, .abertura__apoio, .passo h2, .passo__texto > p, .perguntas h2, .perguntas summary, .chamada > h2, .chamada > p';
 
@@ -64,13 +72,13 @@ function criarRota() {
   };
 }
 
-/** O avanço do celular da abertura anda com o tempo, não com a rolagem: entra uma mensagem de cada vez. */
-function voltaDoFone(segundos) {
-  const fase = (segundos % VOLTA_DO_FONE_S) / VOLTA_DO_FONE_S;
+/** O avanço do objeto da abertura anda com o tempo, não com a rolagem. */
+function voltaDaAbertura(segundos) {
+  const fase = (segundos % VOLTA_DA_ABERTURA_S) / VOLTA_DA_ABERTURA_S;
   return Math.max(0.14, fase < 0.85 ? Math.min(1, fase / 0.6) : 1 - (fase - 0.85) / 0.15);
 }
 
-function criarAtor(ator, medidas) {
+function criarAtor({ CENAS, QUANTAS }, ator, medidas) {
   const palcos = [...document.querySelectorAll('[data-cena]')];
   palcos.forEach(medidas.registrar);
   return ({ rolagem, altura, tempo, unidade: u, ponto, caixa }, tw) => {
@@ -83,7 +91,7 @@ function criarAtor(ator, medidas) {
     grupo.visible = l.escala > 0.01 && l.cy + l.h / 2 > 0 && l.cy - l.h / 2 < altura;
     if (!grupo.visible) return false;
     const segundos = tempo / 1000;
-    const desenhar = (i) => CENAS[i](i ? l.avancos[i] : voltaDoFone(segundos), segundos);
+    const desenhar = (i) => CENAS[i](i ? l.avancos[i] : voltaDaAbertura(segundos), segundos);
     const obra = desenhar(l.obra);
     ator.aplicar(trocar(obra, obra, 0, QUANTAS));
     const { x, y } = ponto(l.cx, l.cy);
@@ -102,6 +110,8 @@ function percorrer(cena, fazer) {
 }
 
 export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro }) {
+  const objetos = await OBJETOS[document.querySelector('main').dataset.obra]();
+  const { CENAS, QUANTAS } = objetos;
   const luz = criarLuz();
   const cobra = criarCobra(luz.uniformes, ehCelular(innerWidth));
   await respirar();
@@ -116,7 +126,7 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
   cena.environment = reflexo.texture;
   await respirar();
   const caminho = criarRota();
-  const mostrarAtor = criarAtor(ator, medidas);
+  const mostrarAtor = criarAtor(objetos, ator, medidas);
   const medir = () => {
     if (sinal.aborted) return;
     caminho.medir();

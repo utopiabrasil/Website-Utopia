@@ -8,64 +8,93 @@
   <link rel="icon" type="image/svg+xml" href="/assets/Logos/Logo_Utopia.svg" />
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/src/css/base.css" />
-  <link rel="stylesheet" href="/src/css/servicos.css" />
+  <link rel="stylesheet" href="/src/css/servico-cena.css" />
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <!-- @include header -->
 
-<main id="conteudo">
+<main id="conteudo" data-obra="base-conhecimento">
 <section class="abertura" aria-labelledby="titulo">
   <div class="abertura__texto">
     <p class="selo">Base de conhecimento</p>
     <h1 id="titulo">Sua equipe pergunta e vê a fonte.</h1>
-    <p class="abertura__apoio">A IA (um programa que responde em texto) usa os seus documentos e mostra de onde tirou a resposta.</p>
+    <p class="abertura__apoio">A IA, um programa que responde em texto, usa os seus documentos.</p>
     <a class="botao botao--grande" id="cta-abertura" href="@zap">Falar no WhatsApp</a>
   </div>
-  <figure class="exemplo">
-    <figcaption>Exemplo com dados inventados</figcaption>
-    <ol class="fluxo">
-      <li class="msg"><small>Pergunta</small>Qual o prazo de troca?</li>
-      <li class="elo" aria-hidden="true"></li>
-      <li class="saida"><p class="saida__nome">Resposta</p><p class="saida__forte">30 dias, com a nota fiscal.</p><p class="fonte"><span class="fonte__folha" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Fonte: Manual da loja, página 4.</span></p></li>
-    </ol>
-  </figure>
+  <div class="abertura__palco">
+    <div class="palco palco--abertura" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-1.75" y="-0.6" width="1.9" height="2.4" rx="0.14" fill="#242824"/><rect x="-1.61" y="-0.74" width="1.9" height="2.4" rx="0.14" fill="#6c736c"/><rect x="-1.47" y="-0.88" width="1.9" height="2.4" rx="0.14" fill="#d6dad6"/><rect x="-0.4" y="-1.6" width="1.9" height="2.4" rx="0.14" fill="#d6dad6" transform="rotate(5.16 0.55 -0.4)"/><rect x="-0.15" y="-1.3" width="0.95" height="0.2" rx="0.1" fill="#242824" transform="rotate(5.16 0.32 -1.2)"/><rect x="-0.17" y="-0.84" width="1.5" height="0.13" rx="0.07" fill="#6c736c" transform="rotate(5.16 0.58 -0.78)"/><rect x="-0.26" y="0.18" width="1.2" height="0.13" rx="0.07" fill="#6c736c" transform="rotate(5.16 0.34 0.24)"/><rect x="-0.29" y="-0.45" width="1.66" height="0.42" rx="0.1" fill="#00ff41" transform="rotate(5.16 0.54 -0.24)"/><rect x="-0.21" y="-0.31" width="1.3" height="0.13" rx="0.07" fill="#242824" transform="rotate(5.16 0.44 -0.25)"/></svg></div>
+    <div class="ninho" aria-hidden="true"></div>
+  </div>
 </section>
 
-<section class="problema" aria-labelledby="problema-titulo">
-  <h2 id="problema-titulo">A resposta existe e ninguém acha.</h2>
-  <p>Está em um arquivo, em uma pasta, na cabeça de alguém. Quem chegou agora interrompe quem sabe.</p>
+<section class="passo problema passo--neon" data-passa aria-labelledby="problema-titulo">
+  <div class="passo__texto">
+    <h2 id="problema-titulo">A resposta existe e ninguém acha.</h2>
+    <p>Quem chegou agora interrompe quem sabe.</p>
+  </div>
+  <div class="palco" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-1.85" y="-1.66" width="1.1" height="1.42" rx="0.12" fill="#d6dad6" transform="rotate(-13.75 -1.3 -0.95)"/><rect x="0.6" y="-1.76" width="1.1" height="1.42" rx="0.12" fill="#d6dad6" transform="rotate(17.19 1.15 -1.05)"/><rect x="-1.5" y="0.24" width="1.1" height="1.42" rx="0.12" fill="#d6dad6" transform="rotate(9.17 -0.95 0.95)"/><rect x="0.65" y="0.09" width="1.1" height="1.42" rx="0.12" fill="#d6dad6" transform="rotate(-11.46 1.2 0.8)"/><rect x="-1.78" y="-1.29" width="0.66" height="0.13" rx="0.07" fill="#242824" transform="rotate(-13.75 -1.45 -1.22)"/><rect x="0.83" y="-1.43" width="0.66" height="0.13" rx="0.07" fill="#242824" transform="rotate(17.19 1.16 -1.36)"/><rect x="-1.31" y="0.58" width="0.66" height="0.13" rx="0.07" fill="#242824" transform="rotate(9.17 -0.98 0.64)"/><rect x="0.73" y="0.46" width="0.66" height="0.13" rx="0.07" fill="#242824" transform="rotate(-11.46 1.06 0.52)"/><rect x="0.84" y="0.41" width="0.66" height="0.22" rx="0.11" fill="#242824" transform="rotate(45 1.17 0.52)"/><rect x="0.1" y="-0.55" width="1.1" height="1.1" rx="0.55" fill="#242824"/><rect x="0.27" y="-0.38" width="0.76" height="0.76" rx="0.38" fill="#00ff41"/></svg></div>
 </section>
 
-<section class="fazemos" aria-labelledby="fazemos-titulo">
-  <h2 id="fazemos-titulo">O que fazemos</h2>
-  <ul>
-    <li><h3>Juntamos os documentos.</h3><p>Manuais, regras e procedimentos que a equipe consulta.</p></li>
-    <li><h3>A equipe pergunta com as próprias palavras.</h3><p>A resposta vem com o documento de origem.</p></li>
-    <li><h3>Separamos o acesso.</h3><p>Cada pessoa vê o que pode ver.</p></li>
-  </ul>
+<section class="passo documentos passo--inverso" data-passa aria-labelledby="documentos-titulo">
+  <div class="passo__texto">
+    <h2 id="documentos-titulo">Juntamos os seus documentos.</h2>
+    <p>Manuais, regras e procedimentos.</p>
+  </div>
+  <div class="palco" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-1.52" y="-0.42" width="1.15" height="0.6" rx="0.16" fill="#6c736c"/><rect x="-1.65" y="-0.18" width="3.3" height="1.75" rx="0.2" fill="#6c736c"/><rect x="-1.21" y="-0.53" width="0.95" height="1.25" rx="0.1" fill="#d6dad6"/><rect x="-1.03" y="-0.27" width="0.6" height="0.13" rx="0.07" fill="#242824"/><rect x="-0.47" y="-0.53" width="0.95" height="1.25" rx="0.1" fill="#d6dad6"/><rect x="-0.3" y="-0.27" width="0.6" height="0.13" rx="0.07" fill="#242824"/><rect x="0.26" y="-0.53" width="0.95" height="1.25" rx="0.1" fill="#d6dad6"/><rect x="0.43" y="-0.27" width="0.6" height="0.13" rx="0.07" fill="#242824"/><rect x="-1.73" y="0.3" width="3.45" height="1.45" rx="0.2" fill="#00ff41"/><rect x="-0.65" y="0.8" width="1.3" height="0.24" rx="0.12" fill="#242824"/></svg></div>
+</section>
+
+<section class="passo pergunta passo--centro" data-passa aria-labelledby="pergunta-titulo">
+  <div class="passo__texto">
+    <h2 id="pergunta-titulo">A equipe pergunta com as próprias palavras.</h2>
+    <p>A resposta vem com o documento de origem.</p>
+    <figure class="exemplo">
+      <figcaption>Exemplo com dados inventados</figcaption>
+      <ol class="fluxo">
+        <li class="msg"><small>Pergunta</small>Qual o prazo de troca?</li>
+        <li class="elo" aria-hidden="true"></li>
+        <li class="saida"><small>Resposta</small><span class="marcado">30 dias, com a nota fiscal.</span><span class="fonte">Fonte: Manual da loja, página 4.</span></li>
+      </ol>
+    </figure>
+  </div>
+  <div class="palco" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-1.22" y="-0.58" width="0.14" height="1.3" rx="0.07" fill="#00ff41"/><rect x="-1.15" y="0.63" width="1" height="0.14" rx="0.07" fill="#00ff41"/><rect x="-0.18" y="-0.65" width="1.85" height="2.4" rx="0.14" fill="#d6dad6"/><rect x="-1.9" y="-1.7" width="2" height="1.1" rx="0.36" fill="#d6dad6"/><rect x="-1.67" y="-0.81" width="0.34" height="0.34" rx="0.05" fill="#d6dad6" transform="rotate(-45 -1.5 -0.64)"/><rect x="0" y="-0.36" width="1.2" height="0.13" rx="0.07" fill="#242824"/><rect x="0" y="0.05" width="1.5" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-0.06" y="0.52" width="1.62" height="0.36" rx="0.1" fill="#00ff41"/><rect x="0" y="1.11" width="1.5" height="0.13" rx="0.07" fill="#6c736c"/><rect x="0" y="1.46" width="1.1" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-1.63" y="-1.39" width="1.35" height="0.13" rx="0.07" fill="#242824"/><rect x="-1.63" y="-1.04" width="0.95" height="0.13" rx="0.07" fill="#242824"/></svg></div>
+</section>
+
+<section class="passo acesso" data-passa aria-labelledby="acesso-titulo">
+  <div class="passo__texto">
+    <h2 id="acesso-titulo">Cada pessoa vê o que pode ver.</h2>
+    <p>O acesso é separado.</p>
+  </div>
+  <div class="palco" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-1.45" y="-0.06" width="0.14" height="0.68" rx="0.07" fill="#00ff41"/><rect x="1.31" y="-0.06" width="0.14" height="0.68" rx="0.07" fill="#00ff41"/><rect x="-1.94" y="-1.55" width="1.12" height="1.5" rx="0.14" fill="#00ff41"/><rect x="-0.56" y="-1.55" width="1.12" height="1.5" rx="0.14" fill="#242824"/><rect x="0.82" y="-1.55" width="1.12" height="1.5" rx="0.14" fill="#d6dad6"/><rect x="-1.93" y="1.32" width="1.1" height="0.52" rx="0.26" fill="#00ff41"/><rect x="0.83" y="1.32" width="1.1" height="0.52" rx="0.26" fill="#d6dad6"/><rect x="-0.23" y="-1.27" width="0.46" height="0.46" rx="0.23" fill="#6c736c"/><rect x="-1.73" y="-1.17" width="0.7" height="0.13" rx="0.07" fill="#242824"/><rect x="1.03" y="-1.17" width="0.7" height="0.13" rx="0.07" fill="#242824"/><rect x="-1.69" y="0.64" width="0.62" height="0.62" rx="0.31" fill="#00ff41"/><rect x="1.07" y="0.64" width="0.62" height="0.62" rx="0.31" fill="#d6dad6"/><rect x="-0.32" y="-0.96" width="0.64" height="0.52" rx="0.12" fill="#d6dad6"/></svg></div>
+</section>
+
+<section class="passo nao-achou passo--claro passo--inverso" data-passa aria-labelledby="nao-achou-titulo">
+  <div class="passo__texto">
+    <h2 id="nao-achou-titulo">O combinado é dizer quando não encontrou.</h2>
+    <p>Em assunto sério, confira o documento.</p>
+  </div>
+  <div class="palco" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-1.52" y="-1.18" width="2.35" height="2.95" rx="0.18" fill="#242824"/><rect x="-1.24" y="-0.67" width="0.38" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-0.64" y="-0.67" width="0.38" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-1.24" y="-0.12" width="0.38" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-0.64" y="-0.12" width="0.38" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-1.24" y="0.43" width="0.38" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-0.64" y="0.43" width="0.38" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-1.24" y="0.99" width="0.38" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-0.64" y="0.99" width="0.38" height="0.13" rx="0.07" fill="#6c736c"/><rect x="0.39" y="1.16" width="0.66" height="0.22" rx="0.11" fill="#0b7a2c" transform="rotate(45 0.72 1.27)"/><rect x="-0.35" y="0.2" width="1.1" height="1.1" rx="0.55" fill="#0b7a2c"/><rect x="-0.18" y="0.37" width="0.76" height="0.76" rx="0.38" fill="#6c736c"/><rect x="0.63" y="-1.88" width="1.35" height="1.05" rx="0.34" fill="#00ff41"/><rect x="0.97" y="-1.43" width="0.66" height="0.15" rx="0.07" fill="#242824" transform="rotate(-41.25 1.3 -1.35)"/><rect x="0.97" y="-1.43" width="0.66" height="0.15" rx="0.07" fill="#242824" transform="rotate(41.25 1.3 -1.35)"/></svg></div>
 </section>
 
 <section class="perguntas" aria-labelledby="perguntas-titulo">
-  <h2 id="perguntas-titulo">Perguntas</h2>
+  <h2 id="perguntas-titulo">Antes de começar</h2>
   <div>
-    <details><summary>A IA pode errar?</summary><p>Pode. Por isso a resposta mostra a fonte. Em assunto sério, confira o documento.</p></details>
-    <details><summary>E se a resposta não estiver nos documentos?</summary><p>O combinado é dizer que não encontrou.</p></details>
+    <details><summary>A IA pode errar?</summary><p>Pode. Por isso a resposta mostra a fonte.</p></details>
     <details><summary>Meus documentos ficam protegidos?</summary><p>Antes de começar, mostramos onde eles ficam, quais serviços de IA são usados e quem tem acesso.</p></details>
   </div>
 </section>
 
 <section class="chamada" aria-labelledby="chamada-titulo">
-  <svg class="marca" viewBox="-1.55 -1.035 3.1 2.07" aria-hidden="true" focusable="false"><path d="M-1.4796 0A1 1 0 0 1 .5204 0V.004H-1.4796Z"/><path d="M-.5204-.004H1.4796V0A1 1 0 0 1-.5204 0Z"/></svg>
+  <svg class="chamada__simbolo" viewBox="-1.55 -1.035 3.1 2.07" aria-hidden="true" focusable="false"><path d="M-1.4796 0A1 1 0 0 1 .5204 0V.004H-1.4796Z"/><path d="M-.5204-.004H1.4796V0A1 1 0 0 1-.5204 0Z"/></svg>
   <h2 id="chamada-titulo">Qual dúvida a sua equipe repete?</h2>
-  <p>Conte onde estão os documentos. Dizemos o que dá para consultar.</p>
+  <p>Conte onde estão os documentos.</p>
   <a class="botao botao--grande" href="@zap">Falar no WhatsApp</a>
 </section>
 </main>
 
 <!-- @include footer -->
 
-<script type="module" src="/src/js/site.js"></script>
+<script type="module" src="/src/js/servico.js"></script>
 </body>
 </html>

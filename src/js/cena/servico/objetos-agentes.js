@@ -1,19 +1,10 @@
 // Os objetos da página Agentes de IA, um por tela: arranjos das mesmas peças da home. `t` é o quanto a tela já avançou
 // (0 a 1) e `tempo`, os segundos, para o que se mexe sozinho. Contas puras, em unidades do desenho (cabe em ±2).
-import { limita } from '../regras.js';
 import { linha, peca } from '../cobra/pecas.js';
-import { suave } from '../cobra/rolo.js';
+import { BRANCO, CINZA, GRAFITE, VERDE, bola, completar as fecha, cresce, passo, vira } from './formas.js';
 
 export const QUANTAS = 14;
-const [VERDE, BRANCO, GRAFITE, CINZA, MUSGO] = [0, 1, 2, 3, 4];
-const bola = (x, y, z, diametro, cor, d = 0.14) => peca(x, y, z, diametro, diametro, diametro / 2, cor, d);
-const vira = (p, rz) => ({ ...p, rz });
-/** A peça nasce crescendo do próprio centro. */
-const cresce = (p, k) => ({ ...p, l: p.l * k, a: p.a * k, r: p.r * k, d: p.d * k });
-/** Sobe de 0 a 1 quando `t` passa de `de` até `de + dura`. */
-const passo = (t, de, dura = 0.2) => suave(limita((t - de) / dura));
-/** Completa a lista com peças vazias: todo objeto tem o mesmo número, para um virar o outro. */
-const completar = (lista) => [...lista, ...Array.from({ length: QUANTAS - lista.length }, () => peca(0, 0, 0, 0, 0, 0, 1, 0))];
+const completar = (lista) => fecha(lista, QUANTAS);
 
 /** Balão de conversa saindo da tela do celular, com um risco de texto. */
 const balao = (x, y, l, cor, risco, k) => [

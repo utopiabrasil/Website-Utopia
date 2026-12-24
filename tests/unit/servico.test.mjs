@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { lugarDoAtor } from '../../src/js/cena/servico/ator.js';
-import { CENAS, QUANTAS } from '../../src/js/cena/servico/objetos-agentes.js';
+import { readdirSync, readFileSync } from 'node:fs';
 import { montarRotaDeServico } from '../../src/js/cena/servico/rota.js';
 import { cabecaEm } from '../../src/js/cena/cobra/caminho.js';
 
@@ -31,16 +31,34 @@ for (const [W, H] of [[390, 844], [1440, 900]]) {
   });
 }
 
-test('cada tela tem um objeto, todos com o mesmo número de peças e dentro do quadro', () => {
-  assert.equal(CENAS.length, 6);
-  for (const cena of CENAS) {
-    for (const t of [0, 0.5, 1]) {
-      const pecas = cena(t, 3.7);
-      assert.equal(pecas.length, QUANTAS);
-      for (const p of pecas.filter((q) => q.l > 0)) {
-        assert.ok(Math.abs(p.x) <= 2.2 && Math.abs(p.y) <= 2.1, `peça fora do quadro: ${p.x},${p.y}`);
+const PASTA = new URL('../../src/js/cena/servico/', import.meta.url);
+/** Um conjunto de objetos por página de serviço: `objetos-<página>.js`. */
+const CONJUNTOS = readdirSync(PASTA).filter((nome) => nome.startsWith('objetos-'));
+
+for (const arquivo of CONJUNTOS) {
+  test(`${arquivo}: um objeto por tela, todos com o mesmo número de peças e dentro do quadro`, async () => {
+    const { CENAS, QUANTAS } = await import(new URL(arquivo, PASTA));
+    assert.equal(CENAS.length, 6);
+    for (const cena of CENAS) {
+      for (const [t, tempo] of [[0, 0], [0.14, 1.3], [0.5, 3.7], [1, 6.9], [1, 0]]) {
+        const pecas = cena(t, tempo);
+        assert.equal(pecas.length, QUANTAS);
+        for (const p of pecas.filter((q) => q.l > 0.02)) {
+          assert.ok(Object.values(p).every(Number.isFinite), `peça com conta inválida em t=${t}`);
+          assert.ok(Math.abs(p.x) <= 2.2 && Math.abs(p.y) <= 2.1, `peça fora do quadro: ${p.x},${p.y}`);
+        }
       }
     }
+  });
+}
+
+test('cada página com cena carrega os próprios objetos', () => {
+  const modelo = readFileSync(new URL('modelo.js', PASTA), 'utf8');
+  for (const arquivo of CONJUNTOS) {
+    const pagina = arquivo.replace(/^objetos-|\.js$/g, '').replace('agentes', 'agentes-ia');
+    const html = readFileSync(new URL(`../../pages/${pagina}.html`, import.meta.url), 'utf8');
+    assert.match(html, new RegExp(`data-obra="${pagina}"`), pagina);
+    assert.ok(modelo.includes(`import('./${arquivo}')`), arquivo);
   }
 });
 

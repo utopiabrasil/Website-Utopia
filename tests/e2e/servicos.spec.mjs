@@ -49,15 +49,14 @@ test('entrada das páginas não desloca o conteúdo', async ({ page }) => {
   }
 });
 
-// A página modelo tem 3D; as outras cinco ainda não.
 const MODELO = '/pages/agentes-ia.html';
 
-for (const [width, height] of [[390, 844], [1440, 900]]) {
-  test(`modelo em ${width}: o 3D entra, pausa, e a cobra fecha no logo`, async ({ page }) => {
+for (const pagina of SERVICOS) for (const [width, height] of [[390, 844], [1440, 900]]) {
+  test(`cena de ${nome(pagina)} em ${width}: o 3D entra, pausa, e a cobra fecha no logo`, async ({ page }) => {
     const erros = [];
     page.on('pageerror', (e) => erros.push(e.message));
     await page.setViewportSize({ width, height });
-    await page.goto(MODELO);
+    await page.goto(pagina);
     await expect(page.locator('html')).toHaveClass(/tem3d/, { timeout: 20_000 });
     await expect(page.locator('#pausa')).toBeVisible();
     await page.locator('#pausa').click();
