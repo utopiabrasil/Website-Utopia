@@ -68,3 +68,10 @@ A luz da cobra (`cobra/estudio.js`) prepara os programas da placa antes de usar,
 
 Os números estão em `tests/lib/regras.mjs`. Vêm de `2026-12-23-u008-limites-3d.md` e `2026-12-23-u009-limites-cobra.md`.
 Seção da página não pode ganhar camada própria (`transform`, `opacity`, `filter`, `isolation`, `will-change`, `z-index`): o objeto sumiria atrás dela.
+
+## Sombra das letras quando a cobra passa atrás
+
+- A cobra nunca é apagada: quem escurece é a sombra das próprias letras, em CSS (`.cobra-atras`, em `home-movimento.css`).
+- `cobra/letras.js` liga a classe só no texto onde o corpo encosta e solta ao sair, ao parar e ao descansar. Lê no máximo 2 textos por quadro.
+- Texto novo no caminho da cobra: entra na lista de `letras.js` e na de transição do CSS. Fundo novo: definir `--atras` na seção.
+- Contraste ao lado da letra, com a cobra atrás: 4,5:1 no texto comum e 3:1 no grande.

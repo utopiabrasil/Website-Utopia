@@ -4,6 +4,7 @@ import { ehCelular, limita } from './regras.js';
 import { criarCobra } from './cobra/corpo.js';
 import { criarLampadas, criarReflexo } from './cobra/estudio.js';
 import { criarFundo } from './cobra/fundo.js';
+import { criarSombraDasLetras } from './cobra/letras.js';
 import { criarLuz } from './cobra/luz.js';
 import { criarMovimento } from './cobra/movimento.js';
 import { criarLogoVivo } from './cobra/logo-vivo.js';
@@ -117,6 +118,7 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
   const luz = criarLuz();
   const cobra = criarCobra(luz.uniformes, ehCelular(innerWidth));
   await respirar();
+  const letras = criarSombraDasLetras();
   const servicos = criarServicos();
   const fundo = criarFundo();
   const objetos = criarObjetosDaAbertura({ medidas, sinal, pedirQuadro });
@@ -132,8 +134,10 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
     if (sinal.aborted) return;
     caminho.medir();
     luz.medir();
+    letras.medir();
   };
   luz.medir();
+  letras.medir();
   await respirar();
   caminho.medir();
   await respirar();
@@ -151,7 +155,7 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
       const macio = perseguir(quadro, transicao.alvoDaCabeca(rota, quadro));
       const desloca = rota.desloca(rolagem);
       const claroAVista = luz.atualizar({
-        rolagem, altura, celular, tw: rota.tw, lerPreso: quadro.caixaPresa,
+        rolagem, altura, tw: rota.tw,
         densidade: renderer.getPixelRatio(), alturaDaTela: renderer.domElement.height,
       });
       const viva = caminho.viva();
@@ -162,6 +166,9 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
       };
       const { forma, fechando, reabrindo } = transicao.avancar({ ...quadro, rota, macio });
       const naTela = mover({ ...rota, trilha: viva.trilha(), comprimento }, pose, forma, claroAVista);
+      letras.atualizar(naTela && cobra.corpo.visible ? cobra.corpo.geometry.attributes.position.array : null, {
+        rolagem, largura, altura, u, tw: rota.tw, ler: quadro.caixaPresa,
+      });
       if (reabrindo || (fechando && naTela)) pedirQuadro();
       const partes = [
         naTela,
@@ -180,6 +187,7 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
     },
     soltar() {
       clearTimeout(relogio);
+      letras.soltar();
       percorrer(cena, ({ geometry, material }) => {
         geometry.dispose();
         material.map?.dispose();
