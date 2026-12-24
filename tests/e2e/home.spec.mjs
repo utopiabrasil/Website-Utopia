@@ -55,7 +55,7 @@ test('sem JavaScript: conteúdo inteiro e âncoras antigas funcionam', async ({ 
     await page.goto(`/#${ancora}`);
     await expect(page.getByRole('heading', { name: titulo })).toBeInViewport();
   }
-  await expect(page.locator('#cta-abertura')).toHaveAttribute('href', /wa\.me\/5527992630725\?text=/);
+  await expect(page.locator('#cta-abertura')).toHaveAttribute('href', /wa\.me\/5527988930629\?text=/);
   await expect(page.locator('#giro-negocio')).toHaveText('negócio.');
   await expect(page.locator('#pausa')).toHaveCount(0);
   await contexto.close();
