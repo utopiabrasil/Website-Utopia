@@ -50,7 +50,7 @@ test('entrada das páginas não desloca o conteúdo', async ({ page }) => {
 });
 
 // Páginas no padrão da reforma, com 3D.
-const COM_CENA = ['/pages/agentes-ia.html', '/pages/automacao.html', '/pages/base-conhecimento.html'];
+const COM_CENA = ['/pages/agentes-ia.html', '/pages/automacao.html', '/pages/base-conhecimento.html', '/pages/integracao.html'];
 const MODELO = COM_CENA[0];
 
 for (const pagina of COM_CENA) for (const [width, height] of [[390, 844], [1440, 900]]) {
