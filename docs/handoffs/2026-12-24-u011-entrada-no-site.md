@@ -29,8 +29,18 @@ Com o computador entre 88% e 96% ocupado, antes do último ajuste, a entrada tam
 
 Movimento reduzido conferido em 390 e 1440: fotos carregadas na abertura e no fim, nenhuma tela 3D, balões à vista. Testes novos em `tests/e2e/entrada.spec.mjs`: ordem da troca, fecho e volta, pausa e rolagem no meio da entrada, chegada por âncora.
 
+## Foto da abertura em rede lenta (S24)
+Processador 4x mais lento, sem cache, 3 visitas cada; tempo até a foto aparecer, da menor à maior medida. Limite: 2,5 s.
+
+| Rede | 390 | 1440 |
+|---|---|---|
+| 150 ms e 1,6 Mbps (PageSpeed) | 0,78 a 1,26 s | 0,89 a 1,27 s |
+| 562 ms e 1,44 Mbps ("Slow 4G" do Chrome) | 1,63 a 1,91 s | 1,95 a 2,08 s |
+
+Coube nas duas: a foto não foi reduzida (17 KB em 390, 29 KB em 1440). A rede mais dura virou teste em `cena-custo.spec.mjs`. O teste usa o servidor local, que não comprime os arquivos: 1,81 a 2,24 s em 390. Com outro build rodando no mesmo computador, duas das três visitas em 390 passaram do limite (2,68 s numa delas); por isso o teste espera o computador folgar e aceita até 3 visitas, como os outros testes de tempo. É simulação no computador: não inclui o tempo de abrir a conexão segura com o servidor.
+
 ## Mudou nos testes
-- **Decisão para o Chefe:** a U-008 pede texto como maior elemento da abertura (LCP). A foto aprovada é maior que o texto em 390 e 1440. O teste agora aceita a foto, com pré-carga, e cobra o prazo de 2,5 s (medido sem lentidão: até 220 ms).
+- **Decidido (S24):** a foto fica. A U-008 pede texto como maior elemento da abertura (LCP). A foto aprovada é maior que o texto em 390 e 1440. O teste agora aceita a foto, com pré-carga, e cobra o prazo de 2,5 s (sem lentidão: até 220 ms).
 - Referências da home refeitas nas 4 larguras. Conferido antes: só os dois logos e os balões mudaram.
 - O limite de 30 desenhos por segundo no celular é medido depois da entrada, que anda na velocidade da tela.
 - Tempo máximo dos testes de custo: de 2 para 5 minutos. Nenhum limite de desempenho mudou.

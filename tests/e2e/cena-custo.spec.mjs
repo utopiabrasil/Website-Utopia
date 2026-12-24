@@ -146,3 +146,38 @@ for (const [aparelho, tela] of Object.entries(TELAS)) {
     expect(entradas.some(cabe), `maior tarefa até 300 ms e bloqueio até 500 ms; processador a ${carga}% antes: ${JSON.stringify(entradas)}`).toBe(true);
   });
 }
+
+// S24: a foto do logo é o maior elemento da abertura e aparece em até 2,5 s também em rede lenta.
+// "Slow 4G" do Chrome, o mais duro dos dois perfis medidos (ver handoff da U-011).
+const LENTA = { offline: false, latency: 562.5, downloadThroughput: 1.44e6 / 8, uploadThroughput: 0.675e6 / 8 };
+
+/** Uma visita com cache vazio: endereço da imagem que ficou como maior elemento e quando ela apareceu. */
+async function visitarEmRedeLenta(browser, baseURL, viewport) {
+  const contexto = await browser.newContext({ baseURL, viewport });
+  const page = await contexto.newPage();
+  const cdp = await contexto.newCDPSession(page);
+  await cdp.send('Network.enable');
+  await cdp.send('Network.emulateNetworkConditions', LENTA);
+  await deixarLento(page);
+  await page.goto('/', { waitUntil: 'load' });
+  await page.waitForTimeout(1000);
+  const maior = await page.evaluate(() => new Promise((ok) => {
+    new PerformanceObserver((lista) => {
+      const { url, startTime } = lista.getEntries().at(-1);
+      ok({ url, em: Math.round(startTime) });
+    }).observe({ type: 'largest-contentful-paint', buffered: true });
+  }));
+  await contexto.close();
+  return maior;
+}
+
+for (const [width, height] of [[390, 844], [1440, 900]]) {
+  test(`foto da abertura em até 2,5 s com rede e processador lentos em ${width}`, async ({ browser, baseURL }) => {
+    const carga = await esperarFolga();
+    let maior = { em: Infinity };
+    for (let visita = 0; visita < 3 && !(maior.em <= 2500); visita += 1) maior = await visitarEmRedeLenta(browser, baseURL, { width, height });
+    process.stdout.write(`[medida] foto da abertura em rede lenta, ${width}: ${maior.em} ms, processador em uso ${carga}%\n`);
+    expect(maior.url).toContain('/logo3d');
+    expect(maior.em).toBeLessThanOrEqual(2500);
+  });
+}

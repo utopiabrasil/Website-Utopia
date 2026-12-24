@@ -9,6 +9,7 @@
 - 23/12/2026: home nova, completa e parada, com cabeçalho e rodapé compartilhados, fontes servidas pelo próprio site e telas do Butequim e do Colibri. [U-006](docs/handoffs/2026-12-23-u006-fase1.md)
 - 23/12/2026: canonical em cada página, `sitemap.xml`, `robots.txt`, cache dos arquivos com hash na Vercel e testes em navegador. [U-006](docs/handoffs/2026-12-23-u006-fase0.md)
 - 23/12/2026: imagem e textos de prévia do link (Open Graph e Twitter) na home e nas 6 páginas de serviço. [U-001](docs/handoffs/2026-12-23-u001-consertos.md)
+- 24/12/2026: teste que cobra a foto da abertura em até 2,5 s com rede e processador lentos, em 390 e 1440. [U-011](docs/handoffs/2026-12-24-u011-entrada-no-site.md)
 
 ### Alterado
 - 23/12/2026: WhatsApp do site passa para (27) 99263-0725 em todos os links. [U-006](docs/handoffs/2026-12-23-u006-whatsapp.md)
