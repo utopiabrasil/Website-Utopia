@@ -87,8 +87,9 @@ export async function esperarParada(page, motivo, timeout = 15000) {
 }
 
 /** A página ficou inteira com a imagem parada: sem tela 3D, logo e balões à vista. O botão de pausa fica enquanto as palavras giram. */
-export async function conferirImagemParada(page, { semMovimento = false } = {}) {
-  await expect(page.locator('canvas')).toHaveCount(0);
+export async function conferirImagemParada(page, { semMovimento = false, descansando = false } = {}) {
+  if (descansando) await expect(page.locator('#cena')).toHaveCSS('opacity', '0');
+  else await expect(page.locator('canvas')).toHaveCount(0);
   await expect(page.locator('#pausa')).toHaveCount(semMovimento ? 0 : 1);
   await expect(page.locator('html')).not.toHaveClass(/tem3d/);
   await expect(page.locator('#alvo-abertura .marca')).toHaveCSS('opacity', '1');

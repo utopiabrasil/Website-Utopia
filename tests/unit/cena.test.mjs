@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  criarMedidor, ehCelular, limita, motivoParaFicarParada, proximoNivel, ritmo, tetoDeDensidade,
+  criarMedidor, criarVoltas, ehCelular, limita, melhorResposta, motivoParaFicarParada, proximoNivel, ritmo, tetoDeDensidade,
 } from '../../src/js/cena/regras.js';
 import { criarMedidas } from '../../src/js/cena/medidas.js';
 
@@ -14,9 +14,49 @@ test('aparelho comum carrega; cada restrição conhecida diz o motivo', () => {
   assert.equal(motivoParaFicarParada({ reduzido: false, economia: false }), null);
   assert.equal(motivoParaFicarParada({ ...APARELHO, reduzido: true }), 'movimento-reduzido');
   assert.equal(motivoParaFicarParada({ ...APARELHO, economia: true }), 'economia-de-dados');
-  for (const rede of ['slow-2g', '2g', '3g']) assert.equal(motivoParaFicarParada({ ...APARELHO, rede }), 'rede-lenta');
   assert.equal(motivoParaFicarParada({ ...APARELHO, memoria: 2 }), 'pouca-memoria');
   assert.equal(motivoParaFicarParada({ ...APARELHO, memoria: 4 }), null);
+});
+
+test('rede: o palpite do navegador não basta, a página também precisa ter demorado', () => {
+  const motivo = (rede, respostaMs) => motivoParaFicarParada({ ...APARELHO, rede, respostaMs });
+  for (const rede of ['slow-2g', '2g']) {
+    assert.equal(motivo(rede, 600), 'rede-lenta');
+    // Computador ocupado: o navegador chuta 2g, mas a página respondeu logo.
+    assert.equal(motivo(rede, 599), null);
+    assert.equal(motivo(rede, null), null);
+    assert.equal(motivo(rede), null);
+  }
+  assert.equal(motivo('3g', 5000), null);
+  assert.equal(motivo('4g', 5000), null);
+  assert.equal(motivoParaFicarParada({ ...APARELHO, rede: '4g', economia: true, respostaMs: 5 }), 'economia-de-dados');
+});
+
+test('melhor resposta: a mais rápida entre as que vieram mesmo da rede', () => {
+  const pedido = (requestStart, responseStart, transferSize = 900) => ({ requestStart, responseStart, transferSize });
+  assert.equal(melhorResposta([pedido(10, 900), pedido(20, 60), pedido(5, 700)]), 40);
+  // Guardado no navegador ou de outro endereço sem permissão: não diz nada da rede.
+  assert.equal(melhorResposta([pedido(10, 11, 0), pedido(0, 0), pedido(20, 820)]), 800);
+  assert.equal(melhorResposta([pedido(10, 11, 0)]), null);
+  assert.equal(melhorResposta([]), null);
+});
+
+test('voltas: espera cada vez mais, volta no máximo duas vezes e depois desiste', () => {
+  const semAlivio = criarVoltas();
+  const esperas = [];
+  for (let e = semAlivio.espera(); e !== null; e = semAlivio.espera()) esperas.push(e);
+  assert.deepEqual(esperas, [4000, 8000, 16000, 32000, 32000, 32000, 32000, 32000]);
+
+  const comAlivio = criarVoltas();
+  assert.equal(comAlivio.espera(), 4000);
+  assert.equal(comAlivio.aliviou(1000, 60), true);
+  assert.equal(comAlivio.espera(), 8000);
+  // 20 quadros em um segundo sem desenhar nada: o computador segue ocupado, e isso não gasta uma volta.
+  assert.equal(comAlivio.aliviou(1000, 20), false);
+  assert.equal(comAlivio.espera(), 16000);
+  // Pouca energia do iPhone: 30 por segundo é o normal dele.
+  assert.equal(comAlivio.aliviou(1000, 30), true);
+  assert.equal(comAlivio.espera(), null);
 });
 
 test('teto de pixels: 1,2 milhão no celular, 3 no computador, 800 mil no nível reduzido', () => {

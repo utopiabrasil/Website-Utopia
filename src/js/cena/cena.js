@@ -65,7 +65,7 @@ function ligarOuvintes({ laco, modelo, medidas, tela, sinal, parar }) {
   sinal.addEventListener('abort', () => olho.disconnect(), { once: true });
 }
 
-export async function iniciar({ tela, contexto, estado, sinal, parar, aoPrimeiroQuadro }) {
+export async function iniciar({ tela, contexto, estado, sinal, parar, aoPrimeiroQuadro, aoDescansar, aoVoltar }) {
   await respirar();
   if (sinal.aborted) return;
   const palco = criarPalco(tela, contexto, sinal);
@@ -89,7 +89,7 @@ export async function iniciar({ tela, contexto, estado, sinal, parar, aoPrimeiro
   enviarFormas(palco);
   await esperarPlaca(contexto);
   if (sinal.aborted) return;
-  laco = criarLaco({ desenho: criarDesenho({ palco, modelo, medidas, estado }), estado, parar });
+  laco = criarLaco({ desenho: criarDesenho({ palco, modelo, medidas, estado }), estado, parar, aoDescansar, aoVoltar });
   sinal.addEventListener('abort', laco.encerrar, { once: true });
   ligarOuvintes({ laco, modelo, medidas, tela, sinal, parar });
   laco.redesenhar();

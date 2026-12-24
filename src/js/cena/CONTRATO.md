@@ -14,7 +14,7 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
 - `pedirQuadro()`: algo chegou depois (textura, por exemplo) e é preciso desenhar de novo.
 - `medir()`: a página mudou de tamanho; leia de novo o que precisar. É o único lugar para ler a página.
 - `atualiza(quadro)`: posiciona o objeto e devolve `true` se alguma parte está na tela. `false` limpa a tela e para o laço até a próxima rolagem.
-- `qualidade(1)`: tire o que pesa (verniz). O motor já baixa os pixels. Depois disso, só a imagem parada.
+- `qualidade(1)`: tire o que pesa (verniz). O motor já baixa os pixels. Depois disso, o descanso (abaixo).
 - `soltar()`: libere geometrias, materiais e texturas.
 
 ## Quando o laço desenha
@@ -22,6 +22,14 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
 O laço segue desenhando com a página parada só enquanto há algo em movimento à vista (`emCena`): o símbolo da abertura (`estado.aVista`) ou o logo da chamada final (`estado.fimAVista`). `home/pausa.js` observa os dois. Fora deles, página parada é zero quadros.
 
 Há dois botões de pausa, `#pausa` na abertura e `#pausa-fim` na chamada final, com o mesmo estado. Na pausa `tempo` não anda, e quem está no fim vê o logo pronto.
+
+## Quando o 3D não entra, descansa ou para
+
+`window.utopia.cena` diz a situação (`carregando`, `ativa`, `descansando`, `parada`) e o motivo. As contas estão em `regras.js`.
+
+- Não entra: movimento reduzido, economia de dados, menos de 4 GB de memória, sem WebGL 2 ou rede lenta.
+- Rede lenta pede duas provas: o navegador diz `2g` ou `slow-2g` **e** a resposta mais rápida da página levou 600 ms ou mais. O palpite do navegador sozinho cai com o computador ocupado, até em localhost. 3g não desliga nada; quem demora mais de 10 s para baixar cai em `demorou`.
+- Quadro lento (média acima de 40 ms em 2 s): primeiro menos qualidade, depois descanso. No descanso aparece a imagem parada e nada é desenhado; `descanso.js` conta um segundo de quadros vazios após 4, 8, 16 e 32 s. Aliviou (até 35 ms por quadro), o 3D volta, no máximo duas vezes por visita. Sem alívio em oito olhadas, ou lento de novo depois das duas voltas, para de vez e solta a memória.
 
 ## O que vem em `quadro`
 
