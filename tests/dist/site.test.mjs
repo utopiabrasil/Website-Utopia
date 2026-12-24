@@ -126,6 +126,14 @@ for (const chave of chaves) {
   });
 }
 
+test('todo link de WhatsApp leva ao número confirmado', () => {
+  for (const chave of chaves) {
+    const numeros = [...ler(chave).matchAll(/wa\.me\/(\d+)/g)].map((m) => m[1]);
+    assert.ok(numeros.length > 0, `${chave} sem WhatsApp`);
+    assert.deepEqual([...new Set(numeros)], ['5527992630725'], chave);
+  }
+});
+
 test('imagem de prévia é um PNG de 1200x630', () => {
   const png = readFileSync(new URL(`.${site.ogImage}`, dist));
   assert.equal(png.toString('ascii', 1, 4), 'PNG');
