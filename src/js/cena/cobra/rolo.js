@@ -90,8 +90,8 @@ function trechos() {
     [dobra(direita(MEIO), direita(DENTRO)), naBase(MEIO, DENTRO, 0, -1)],
     [miolo, volta(DENTRO, 1, Math.PI / 2)],
   ].map(([pontos, noLogo, z]) => ({ pontos: erguer(pontos, SOBE), lado: sempre(1), noLogo, z }));
-  // O pescoço sobe por cima das voltas e a cabeça descansa dentro da meia-lua.
-  const subida = curva(erguer([miolo.at(-1), [-0.72, DENTRO], [-0.9, 0.2], [-0.92, 0.52]], SOBE));
+  // O pescoço sobe por cima das voltas e a cabeça deita na do meio. A curva é aberta: a cabeça é reta e sairia dobrada do pescoço.
+  const subida = curva(erguer([miolo.at(-1), [-0.7, DENTRO], [-0.88, 0.2], [-1.03, 0.32]], SOBE));
   const pescoco = {
     pontos: subida,
     lado: sempre(1),

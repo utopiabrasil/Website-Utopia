@@ -243,6 +243,11 @@ figcaption { font-size: .875rem; margin-top: var(--e4); }
 .chamada :focus-visible { outline-color: var(--preto); }
 .chamada h2 { font-size: clamp(2.75rem, 1.2rem + 7vw, 7.5rem); max-width: 12ch; }
 .chamada p { font-weight: 500; font-size: 1.125rem; max-width: 40ch; }
+/* tela larga e baixa: o botão cabe na mesma vista do logo */
+@media (min-width: 900px) and (max-height: 960px) {
+  .chamada { gap: var(--e4); }
+  .chamada h2 { font-size: clamp(2.75rem, min(1.2rem + 7vw, 11.5vh), 7.5rem); }
+}
 
 /* âncora antiga /#results: precisa de caixa para a rolagem achar o ponto */
 #results { display: block; }
