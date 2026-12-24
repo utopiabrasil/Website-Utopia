@@ -3,6 +3,7 @@
 ## Não lançado
 
 ### Adicionado
+- 24/12/2026: Automação, Base de conhecimento, Integração, Landing pages e SaaS e BI no desenho novo, cada uma com cena 3D própria. [U-017](docs/handoffs/2026-12-24-u017-servicos.md)
 - 24/12/2026: página Agentes de IA no desenho novo, com cena 3D própria. [U-014](docs/handoffs/2026-12-24-u016-barra-vidro.md)
 - 24/12/2026: página não encontrada, com caminho de volta e WhatsApp. [U-007](docs/handoffs/2026-12-24-u007-paginas.md)
 - 24/12/2026: na abertura o logo 3D vira a cobra, e no fim da página ela volta a ser o logo; sem 3D, fica a foto do logo. A entrada não trava mais. [U-011](docs/handoffs/2026-12-24-u011-entrada-no-site.md)
