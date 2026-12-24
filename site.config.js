@@ -1,5 +1,6 @@
 // Endereço, título e descrição de cada página. O build, o sitemap e o @head saem daqui.
-// Opcionais por página: ogTitle e ogDescription (texto só da prévia do link).
+// Opcionais por página: ogTitle e ogDescription (texto só da prévia do link);
+// scriptAntesDePintar (o script muda a altura da página: a primeira pintura espera por ele).
 export const site = {
   url: 'https://utopiasolutions.com.br',
   name: 'Utopia',
@@ -9,6 +10,7 @@ export const site = {
 export const pages = {
   '/index.html': {
     path: '/',
+    scriptAntesDePintar: true,
     title: 'Utopia Solutions | Criamos soluções para o seu negócio',
     description: 'Software house com produtos próprios e soluções sob medida: agentes de IA, automação, integração, landing pages, base de conhecimento, SaaS e BI.',
     ogTitle: 'Utopia: criamos soluções para o seu negócio',

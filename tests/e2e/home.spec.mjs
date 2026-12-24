@@ -1,6 +1,6 @@
 // Fase 1 da U-006: o que só o navegador mostra.
 import { expect, test } from '@playwright/test';
-import { textoCortado } from './texto-cortado.mjs';
+import { textoCortado, textoCortadoNaRolagem } from './texto-cortado.mjs';
 
 const TELAS = [[360, 640], [390, 844], [1440, 900]];
 
@@ -86,7 +86,7 @@ test('tirar um cliente não quebra a seção', async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
     await page.locator('.logos li').nth(1).evaluate((li) => li.remove());
-    expect(await textoCortado(page)).toEqual([]);
+    expect(await textoCortadoNaRolagem(page)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { abrir, LARGURAS, nome, NOVAS, PAGINAS, PARADO } from './comum.mjs';
-import { textoCortado } from './texto-cortado.mjs';
+import { textoCortadoNaRolagem } from './texto-cortado.mjs';
 
 async function rolarTudo(page) {
   await page.evaluate(async () => {
@@ -32,9 +32,8 @@ for (const pagina of PAGINAS) {
     test(`texto cortado em ${nome(pagina)} a ${largura}`, async ({ page }) => {
       await abrir(page, pagina, largura);
       await rolarTudo(page);
-      await page.evaluate(() => window.scrollTo(0, 0));
       await page.addStyleTag({ content: PARADO });
-      const cortados = (await textoCortado(page)).map((c) => `"${c.trecho}" passa ${c.px} px`);
+      const cortados = (await textoCortadoNaRolagem(page)).map((c) => `"${c.trecho}" passa ${c.px} px`);
       if (cortados.length) process.stdout.write(`[relatório] ${pagina} a ${largura}: texto cortado: ${cortados.join('; ')}\n`);
       if (NOVAS.includes(pagina)) expect(cortados, 'texto cortado').toEqual([]);
     });

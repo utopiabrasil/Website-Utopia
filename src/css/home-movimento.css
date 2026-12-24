@@ -1,0 +1,206 @@
+/* Movimento da home. Regra: o estado parado, em home.css, é o visual inteiro. Cada efeito sai dele e volta para ele.
+   .anima: movimento ligado. .com-obra: o aparelho vai tentar o 3D. .tem3d: o 3D está desenhando. Tudo vem do home.js. */
+
+/* ---------- a tela 3D ---------- */
+/* cena 3D: uma tela fixa para a página toda, criada por cena/carregar.js. Acima dos fundos de seção, abaixo dos textos.
+   .tem3d entra no primeiro quadro desenhado e sai se a cena parar. Seção não pode ganhar camada própria
+   (transform, opacity, filter, isolation, will-change, z-index), senão o objeto some atrás dela. */
+#cena { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 500ms var(--curva); }
+.tem3d #cena { opacity: 1; }
+.tem3d .simbolo { opacity: 0; }
+.tem3d .palco { isolation: auto; }
+.tem3d :is(.abertura__texto, .maquininha, .maquina__titulo, .exemplos, .maquina__nota, .quem__frase, .quem__texto,
+  .projetos__cabeca, .mundo__texto, .servicos__cabeca, .lista, .clientes > *, .trilho, .como__cabeca,
+  .chamada > :not(svg), .rodape > *) { position: relative; z-index: 2; }
+.tem3d .maquina__preso { z-index: 2; }
+/* celular: os passos passam por baixo do palco da obra, não por cima do símbolo */
+@media (max-width: 899px) { .tem3d.com-obra :is(.trilho, .lista) { z-index: auto; } }
+
+/* abertura: o símbolo é grande e passa na frente da palavra gigante. O tamanho vale desde o começo:
+   mudar na entrada do 3D conta como pulo da página. */
+.tem3d .eco { fill: #181818; }
+.com-obra .alvo--abertura { inset: -2% -16% 0 -6%; }
+/* o 3D guarda uma folga em volta: assim a imagem parada espera no mesmo lugar e quase do mesmo tamanho */
+.com-obra .alvo--abertura .simbolo { scale: .75; }
+@media (min-width: 900px) {
+  .com-obra .eco { max-height: 58vh; }
+  .com-obra .alvo--abertura { inset: -6% -20% -4% 0; }
+}
+
+/* produtos: as telas ficam na frente da cobra, ela passa por trás delas */
+.tem3d :is(.cena-bq__tela, .cena-bq__texto, .historia__nota, .co__telas) { position: relative; z-index: 2; }
+
+
+/* ---------- textos que trocam ---------- */
+.anima .giro > span { transition: opacity 240ms var(--curva), transform 240ms var(--curva); }
+.giro > span.saiu { transform: translateY(-.45em); }
+.anima .eco { transition: opacity 250ms; }
+/* o balão troca de texto escondido de verdade (visibility): só transparente, a troca conta como pulo da página */
+.anima .balao { transition: opacity 240ms var(--curva), transform 240ms var(--curva), visibility 180ms; }
+.anima .eco.troca-agora, .anima .eco.fora { opacity: 0; }
+.anima .balao.troca-agora { opacity: 0; visibility: hidden; transform: translateY(8px); }
+
+/* ---------- máquina presa: um exemplo de cada vez ---------- */
+.anima .maquina { height: 300svh; }
+.anima .maquina__preso {
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  padding: calc(var(--topo) + var(--e3)) var(--margem) var(--e4);
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; justify-items: center; gap: var(--e3);
+}
+.anima .alvo--maquina { grid-row: 2; width: 100%; max-width: 360px; height: 100%; aspect-ratio: auto; min-height: 0; }
+.anima .exemplos { grid-row: 3; display: grid; grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+.anima .exemplo { grid-area: 1 / 1; opacity: 0; transform: translateY(24px); transition: opacity 250ms var(--curva), transform 250ms var(--curva); }
+.anima .exemplo.on { opacity: 1; transform: none; }
+.anima .troca { display: grid; }
+.anima .troca > span { display: block; grid-area: 1 / 1; opacity: 0; transition: opacity 220ms var(--curva); }
+.anima .troca > span.on { opacity: 1; }
+.anima .maquina__nota { grid-row: 4; }
+@media (max-height: 700px) and (max-width: 899px) {
+  .anima .maquina__titulo { font-size: 1.625rem; }
+  .anima .saida { padding: var(--e3) var(--e4); }
+  .anima .saida__forte, .anima .painel dd { font-size: 1.25rem; }
+  .anima .comanda { padding-bottom: var(--e5); }
+  .anima .saida__status { margin-top: var(--e1); }
+}
+@media (min-width: 900px) {
+  .anima .maquina__preso { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: var(--e5); }
+  .anima .maquina__titulo { grid-column: 1 / -1; grid-row: 1; margin-top: var(--e4); max-width: 22ch; }
+  .anima .alvo--maquina { grid-column: 2; grid-row: 2; max-width: none; }
+  /* mensagem entra pela esquerda, resultado sai pela direita */
+  .anima .exemplos { grid-column: 1 / -1; grid-row: 2; max-width: 1280px; width: 100%; align-self: stretch; }
+  .anima .exemplo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; align-content: stretch; transform: none; }
+  .anima .msg { grid-column: 1; align-self: start; margin-top: 12%; justify-self: end; font-size: 1.125rem; transform: translateX(-32px); transition: transform 320ms var(--curva); }
+  .anima .saida { grid-column: 3; grid-row: 1; align-self: end; margin-bottom: 12%; justify-self: start; width: min(100%, 320px); transform: translateX(-48px); transition: transform 320ms var(--curva); }
+  .anima .exemplo.on .msg, .anima .exemplo.on .saida { transform: none; }
+  .anima .maquina__nota { grid-column: 1 / -1; grid-row: 3; }
+}
+
+/* ---------- vitrine dos serviços e palco dos passos: presos ao lado da lista ---------- */
+.com-obra .vitrine { display: block; position: sticky; top: var(--topo); height: 36svh; min-height: 220px; z-index: 1; background: var(--preto); margin-inline: calc(-1 * var(--margem)); }
+.com-obra .vitrine::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--e7); background: linear-gradient(var(--preto), transparent); }
+.com-obra .lista li { display: grid; align-items: center; min-height: 30svh; }
+@media (min-width: 900px) {
+  .com-obra .servicos__corpo { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--e7); align-items: start; }
+  .com-obra .vitrine { grid-column: 2; grid-row: 1; top: calc(var(--topo) + var(--e6)); height: min(74vh, 660px); margin: 0; background: none; }
+  .com-obra .vitrine::after { display: none; }
+  .com-obra .lista { grid-column: 1; grid-row: 1; }
+  .com-obra .lista li { min-height: 34vh; }
+  .com-obra .lista a { grid-template-columns: minmax(0, 1fr); gap: var(--e3); }
+  .com-obra .lista h3 { font-size: clamp(2.25rem, 4vw, 4rem); }
+  .com-obra .lista span { justify-self: start; }
+}
+@media (max-height: 560px) { .com-obra .vitrine { display: none; } }
+
+.com-obra .como__palco { display: contents; }
+.com-obra .obra { display: block; position: sticky; top: var(--topo); height: 36svh; min-height: 220px; z-index: 1; background: var(--preto); margin-inline: calc(-1 * var(--margem)); padding-inline: var(--margem); }
+.com-obra .obra::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--e7); background: linear-gradient(var(--preto), transparent); }
+.com-obra .trilho li { min-height: 30svh; }
+.com-obra .trilho::before { bottom: var(--e9); }
+@media (min-width: 900px) {
+  /* com 3D o título rola e só a construção fica presa, ocupando a altura da tela */
+  .com-obra .como { max-width: 1440px; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); grid-template-rows: auto 1fr; row-gap: var(--e5); }
+  .com-obra .como__palco { display: contents; }
+  .com-obra .como__cabeca { grid-column: 1; grid-row: 1; }
+  .com-obra .obra { grid-column: 1; grid-row: 2; align-self: start; top: calc(var(--topo) + var(--e4)); height: calc(100vh - var(--topo) - var(--e7)); max-height: 820px; margin: 0; padding: 0; background: none; }
+  .com-obra .obra::after { display: none; }
+  .com-obra .trilho { grid-column: 2; grid-row: 1 / 3; }
+  .com-obra .trilho li { min-height: 36vh; }
+}
+/* altura curta: o palco deitado não pode tomar a tela */
+@media (max-height: 560px) { .com-obra .obra { display: none; } }
+
+/* 1. a abertura monta uma vez: três linhas, apoio e botão */
+@media (prefers-reduced-motion: no-preference) {
+  .abertura :is(.selo, .linha, .abertura__apoio, #cta-abertura) { animation: sobe 800ms cubic-bezier(.16, 1, .3, 1) backwards; }
+  .abertura .linha:nth-child(2) { animation-delay: 90ms; }
+  .abertura .linha:nth-child(3) { animation-delay: 180ms; }
+  .abertura__apoio { animation-delay: 280ms; }
+  #cta-abertura { animation-delay: 360ms; }
+}
+
+/* 2. ao sair da abertura, cada camada anda numa velocidade */
+.anima .abertura__texto { translate: 0 calc(var(--s, 0) * -96px); }
+.anima .eco { translate: calc(var(--s, 0) * -28vw) calc(var(--s, 0) * -16vh); }
+.anima .balao--entra { translate: calc(var(--s, 0) * -14px) 0; }
+.anima .balao--sai { translate: calc(var(--s, 0) * 14px) 0; }
+@media (min-width: 900px) {
+  .anima .abertura__texto { translate: 0 calc(var(--s, 0) * -160px); }
+  .anima .balao--entra { translate: calc(var(--s, 0) * -120px) calc(var(--s, 0) * -180px); }
+  .anima .balao--sai { translate: calc(var(--s, 0) * 100px) calc(var(--s, 0) * -60px); }
+}
+
+/* 3. quem somos: a frase se levanta palavra por palavra */
+.anima .quem__frase span {
+  --k: clamp(0, calc(var(--p, 1) * 2.4 - var(--i) * .42), 1);
+  opacity: calc(.62 + .38 * var(--k));
+  transform-origin: 50% 100%;
+  transform: perspective(500px) translateY(calc((1 - var(--k)) * .5em)) rotateX(calc((1 - var(--k)) * -65deg));
+}
+.anima .quem__texto { translate: calc((1 - var(--p, 1)) * var(--margem)) 0; }
+.anima .quem { position: relative; overflow-x: clip; }
+.anima .quem > * { min-width: 0; }
+/* o campo chega como a meia-lua do símbolo */
+.anima .quem::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: min(160px, 22vw);
+  background: var(--neon); border-radius: 50% 50% 0 0 / 100% 100% 0 0; pointer-events: none;
+  transform-origin: bottom; transform: scaleY(calc(1 - var(--p, 1)));
+}
+
+/* 4. telas dos produtos: chegam em perspectiva e depois andam em planos diferentes */
+.anima .mundo { overflow-x: clip; }
+.anima .co__telas { perspective: 1200px; --falta: calc(1 - var(--p, 1)); --meio: calc(.5 - var(--q, .5)); }
+.anima .co__conversa { transform: rotateY(calc(var(--falta) * -42deg)) rotateX(calc(var(--falta) * 12deg)) scale(calc(1 - var(--falta) * .14)); }
+.anima .co__nota { opacity: calc(1 - var(--falta) * .4); }
+.anima .co__nota--preco { transform: translateX(calc(var(--falta) * -48px)); }
+.anima .co__nota--dor { transform: translateX(calc(var(--falta) * 48px)); }
+@media (min-width: 900px) {
+  .anima .co__nota--preco { transform: translateX(calc(var(--falta) * -110px)); translate: 0 calc(var(--meio) * 120px); }
+  .anima .co__nota--dor { transform: translateX(calc(var(--falta) * 140px)); translate: 0 calc(var(--meio) * -90px); }
+}
+
+/* 5. serviços: a linha da vez acende */
+.anima .lista li { position: relative; }
+.anima .lista li::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--neon);
+  transform: scaleX(0); transform-origin: left; transition: transform 500ms cubic-bezier(.16, 1, .3, 1);
+}
+.anima .lista li.foco::before { transform: scaleX(1); }
+.anima .lista li.foco h3 { color: var(--neon); transform: translateX(var(--e3)); }
+
+/* 6. clientes: o campo neon chega como a meia-lua do símbolo e se assenta reto */
+.anima .clientes { position: relative; }
+.anima .servicos { padding-bottom: calc(var(--e5) + min(160px, 18vw)); }
+.anima .clientes::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: min(160px, 18vw);
+  background: var(--neon); border-radius: 50% 50% 0 0 / 100% 100% 0 0; pointer-events: none;
+  transform-origin: bottom; transform: scaleY(calc(1 - var(--p, 1)));
+}
+.anima .logos li {
+  --k: clamp(0, calc(var(--p, 1) * 1.8 - var(--n, 0) * .18), 1);
+  transform: translateY(calc((1 - var(--k)) * 40px)) scale(calc(.82 + .18 * var(--k)));
+}
+.logos li:nth-child(2) { --n: 1; }
+.logos li:nth-child(3) { --n: 2; }
+.logos li:nth-child(4) { --n: 3; }
+.logos li:nth-child(5) { --n: 4; }
+
+/* 7. trilho: a linha enche e cada parada encaixa quando ela chega */
+.anima .trilho::before { transform: scaleY(var(--p, 1)); }
+.anima .trilho li::before { transform: scale(.4) rotate(-90deg); transition: transform 500ms cubic-bezier(.16, 1, .3, 1); }
+.anima .trilho li.chegou::before { transform: none; }
+.anima .trilho h3 { opacity: .5; transform: translateX(var(--e4)); transition: opacity 400ms var(--curva), transform 500ms cubic-bezier(.16, 1, .3, 1); }
+.anima .trilho li.chegou h3 { opacity: 1; transform: none; }
+
+/* 8. chamada final: o símbolo volta. Sem 3D, fica a cobra enrolada em SVG. */
+.anima .chamada { position: relative; overflow-x: clip; }
+.tem3d .chamada__simbolo { opacity: 0; }
+
+/* passagem para o Colibri: a noite sobe em meia-lua sobre o papel */
+.anima .co::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: min(110px, 22vw);
+  background: var(--co-fundo); border-radius: 50% 50% 0 0 / 100% 100% 0 0; pointer-events: none;
+  transform-origin: bottom; transform: scaleY(calc(1 - var(--p, 1)));
+}
+
+/* a cobra enrolada na chamada precisa do mesmo tamanho da abertura */
+.tem3d .chamada__simbolo { width: min(560px, 80vw); }

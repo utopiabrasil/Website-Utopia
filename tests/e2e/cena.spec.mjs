@@ -28,7 +28,7 @@ for (const tela of [CELULAR, COMPUTADOR]) {
     await page.goto('/');
     await esperarCena(page);
     await expect(page.locator('#cena')).toHaveAttribute('aria-hidden', 'true');
-    await expect(page.locator('#pausa')).toHaveText('Pausar');
+    await expect(page.locator('#pausa')).toHaveText('Pausar animação');
     const tempos = await page.evaluate(() => ({
       carregou: performance.getEntriesByType('navigation')[0].loadEventStart,
       pediu: performance.getEntriesByName('utopia:cena-pedida')[0].startTime,
@@ -61,7 +61,7 @@ for (const [nome, motivo, aparelho] of FRACOS) {
     await page.setViewportSize(CELULAR);
     await page.goto('/', { waitUntil: 'networkidle' });
     await esperarParada(page, motivo);
-    await conferirImagemParada(page);
+    await conferirImagemParada(page, { semMovimento: motivo === 'movimento-reduzido' });
     expect(pedidos).toEqual([]);
     expect(erros).toEqual([]);
   });
@@ -126,8 +126,11 @@ test('ligar movimento reduzido com o 3D rodando troca na hora', async ({ page })
   await esperarCena(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await esperarParada(page, 'movimento-reduzido');
-  await conferirImagemParada(page);
+  await conferirImagemParada(page, { semMovimento: true });
 });
+
+/** Um quadro já pedido ainda pode sair depois do clique, mais tarde ainda em máquina ocupada. Em 2 s tem que acabar. */
+const esperarAssentar = (page) => expect.poll(async () => (await contarQuadros(page, 200)).quadros, { timeout: 2000 }).toBe(0);
 
 for (const tela of [CELULAR, COMPUTADOR]) {
   test(`pausar zera os quadros, rolar pausado ainda acompanha, em ${tela.width}`, async ({ page }) => {
@@ -138,13 +141,14 @@ for (const tela of [CELULAR, COMPUTADOR]) {
     await page.waitForTimeout(600);
     expect((await contarQuadros(page, 500)).desenhados, 'respira com o botão à vista').toBeGreaterThan(5);
     await page.locator('#pausa').press('Enter');
-    await expect(page.locator('#pausa')).toHaveText('Continuar');
+    await expect(page.locator('#pausa')).toHaveText('Continuar animação');
+    await esperarAssentar(page);
     expect(await contarQuadros(page, 1000)).toEqual({ quadros: 0, desenhados: 0 });
     await rolarPara(page, 60);
     await page.waitForTimeout(100);
     expect((await page.evaluate(() => window.medida3d.quadros.filter((q) => q.desenhos > 0).at(-1).agora > performance.now() - 1000)), 'redesenha ao rolar').toBe(true);
-    await page.waitForTimeout(200);
-    expect(await contarQuadros(page, 500)).toEqual({ quadros: 0, desenhados: 0 });
+    await esperarAssentar(page);
+    expect(await contarQuadros(page, 1000)).toEqual({ quadros: 0, desenhados: 0 });
     await page.locator('#pausa').press('Enter');
     expect((await contarQuadros(page, 500)).desenhados).toBeGreaterThan(5);
   });
@@ -169,12 +173,55 @@ test('objeto fora da tela: zero quadros logo depois da rolagem, e volta ao subir
   await page.setViewportSize(CELULAR);
   await page.goto('/');
   await esperarCena(page);
-  await rolarPara(page, await page.evaluate(() => document.querySelector('#services').getBoundingClientRect().top));
-  await page.waitForTimeout(300);
+  // No rodapé a cobra já ficou para cima; a cabeça leva um instante para alcançar a rolagem.
+  await rolarPara(page, await page.evaluate(() => document.documentElement.scrollHeight));
+  await page.waitForTimeout(1500);
   expect(await contarQuadros(page, 700)).toEqual({ quadros: 0, desenhados: 0 });
   await rolarPara(page, 0);
   await page.waitForTimeout(200);
   expect((await contarQuadros(page, 500)).desenhados).toBeGreaterThan(5);
+});
+
+for (const tela of [CELULAR, COMPUTADOR]) {
+  test(`ir ao fim e voltar depressa deixa a cobra na mesma pose, em ${tela.width}`, async ({ page }) => {
+    const erros = ouvirErros(page);
+    await page.setViewportSize(tela);
+    await page.goto('/');
+    await esperarCena(page);
+    // Com a pausa o tempo não anda: a mesma rolagem tem de dar o mesmo desenho.
+    await page.locator('#pausa').press('Enter');
+    const fim = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    for (const fracao of [0.08, 0.32, 0.84]) {
+      const foto = async () => {
+        await rolarPara(page, Math.round(fim * fracao));
+        await page.waitForTimeout(1200);
+        return page.evaluate(() => new Promise((ok) => {
+          dispatchEvent(new Event('resize'));
+          requestAnimationFrame(() => setTimeout(() => ok(document.querySelector('#cena').toDataURL())));
+        }));
+      };
+      const antes = await foto();
+      await rolarPara(page, fim);
+      await page.waitForTimeout(60);
+      await rolarPara(page, 0);
+      await page.waitForTimeout(60);
+      expect(await foto() === antes, `mesma pose em ${fracao * 100}% da página`).toBe(true);
+    }
+    expect(erros).toEqual([]);
+  });
+}
+
+test('cada serviço no meio da tela monta o seu arranjo', async ({ page }) => {
+  await page.setViewportSize(COMPUTADOR);
+  await page.goto('/');
+  await esperarCena(page);
+  const itens = page.locator('.lista li');
+  expect(await itens.count()).toBe(6);
+  for (let i = 0; i < 6; i += 1) {
+    await itens.nth(i).evaluate((li) => li.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await expect.poll(() => page.evaluate(() => Math.floor(window.utopia.servico))).toBe(i);
+    await expect(itens.nth(i)).toHaveClass(/foco/);
+  }
 });
 
 test('aba escondida: zero quadros', async ({ page }) => {
@@ -198,9 +245,15 @@ test('no celular, respirando, desenha até 30 vezes por segundo', async ({ page 
   await page.goto('/');
   await esperarCena(page);
   await page.waitForTimeout(600);
-  const { desenhados } = await contarQuadros(page, 2000);
-  expect(desenhados).toBeGreaterThan(30);
-  expect(desenhados).toBeLessThanOrEqual(66);
+  // Conta pelo relógio dos quadros: com o computador ocupado, a espera de 2 s passa de 2 s.
+  const porSegundo = await page.evaluate(async () => {
+    const inicio = window.medida3d.quadros.length;
+    await new Promise((ok) => { setTimeout(ok, 2000); });
+    const vezes = window.medida3d.quadros.slice(inicio).filter((q) => q.desenhos > 0).map((q) => q.agora);
+    return ((vezes.length - 1) * 1000) / (vezes.at(-1) - vezes[0]);
+  });
+  expect(porSegundo).toBeGreaterThan(15);
+  expect(porSegundo).toBeLessThanOrEqual(33);
 });
 
 test('quadro lento: primeiro menos pixels, depois imagem parada, sem erro', async ({ page }) => {
@@ -235,6 +288,7 @@ test('girar o celular ajusta a tela; a barra do navegador abrindo não mexe nela
   });
   await page.waitForTimeout(200);
   expect(await page.evaluate(() => window.trocas)).toBe(0);
+  expect(await page.evaluate(() => window.__cobra)).toBeUndefined();
   await page.setViewportSize({ width: 844, height: 390 });
   await expect.poll(() => page.locator('#cena').evaluate((c) => Math.abs(c.width / c.height - 844 / 390) < 0.02)).toBe(true);
 });

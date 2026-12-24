@@ -1,89 +1,161 @@
-// PROVISÓRIO: o símbolo da Utopia, simples, só para provar o motor. O objeto do Designer entra no lugar deste arquivo.
-// Contrato: ./CONTRATO.md. O motor (cena.js e laco.js) não muda quando o objeto muda.
-import {
-  AmbientLight, Color, DirectionalLight, ExtrudeGeometry, Group, Mesh, MeshPhysicalMaterial, Shape,
-} from 'three';
-import { limita } from './regras.js';
+// A cobra da Utopia (U-009): junta caminho, corpo, luz e serviços e diz ao motor o que desenhar em cada quadro.
+// Contrato com o motor: ./CONTRATO.md.
+import { ehCelular, limita } from './regras.js';
+import { cabecaEm } from './cobra/caminho.js';
+import { criarPose } from './cobra/cabeca.js';
+import { CABECA, criarCobra } from './cobra/corpo.js';
+import { criarLampadas, criarReflexo } from './cobra/estudio.js';
+import { criarFundo } from './cobra/fundo.js';
+import { criarLuz } from './cobra/luz.js';
+import { moldarCorpo } from './cobra/molda.js';
+import { assinaturaDaPagina, lerPagina } from './cobra/pagina.js';
+import { suave } from './cobra/rolo.js';
+import { montarRota } from './cobra/roteiro.js';
+import { criarServicos } from './cobra/servicos.js';
 
-// Medidas do logo oficial, com o raio valendo 1 (plano U-005, seção 2).
-const RETO = 5.27 / 59.84;
-const CENTRO = 57.4 / 59.84 / 2;
-const LARGURA = 182.3 / 59.84;
-const FUNDURA = 0.5;
-const CHEGA_EM = 0.85;
-const suave = (k) => k * k * (3 - 2 * k);
+/** Lente longa: quase sem perspectiva, o rolo fica igual ao logo em qualquer canto da tela. */
+export const PALCO = { fov: 12, distancia: 32, perto: 1, longe: 80 };
 
-function meiaLua() {
-  const forma = new Shape();
-  forma.moveTo(-1 - RETO / 2, 0);
-  forma.lineTo(1 + RETO / 2, 0);
-  forma.absarc(RETO / 2, 0, 1, 0, Math.PI / 2);
-  forma.absarc(-RETO / 2, 0, 1, Math.PI / 2, Math.PI);
-  const geometria = new ExtrudeGeometry(forma, {
-    depth: FUNDURA, curveSegments: 32, bevelThickness: 0.06, bevelSize: 0.06, bevelOffset: -0.06, bevelSegments: 4,
-  });
-  return geometria.translate(0, 0, -FUNDURA / 2);
+/** A cabeça persegue a rolagem com atraso curto: rolagem brusca não a faz pular. */
+const ATRASO_S = 0.14;
+/** A entrada dos textos termina depois da primeira medida. */
+const REMEDIR_MS = 1400;
+
+const respirar = () => new Promise((ok) => { setTimeout(ok); });
+
+/** O caminho atual, refeito só quando a largura ou a altura da página muda. */
+function criarRota() {
+  let assinatura = '';
+  let rota = null;
+  return {
+    atual: () => rota,
+    medir() {
+      const nova = assinaturaDaPagina();
+      if (nova === assinatura) return;
+      assinatura = nova;
+      rota = montarRota(lerPagina());
+    },
+  };
 }
 
-function montarSimbolo(geometria, material) {
-  const grupo = new Group();
-  const cima = new Mesh(geometria, material);
-  const baixo = new Mesh(geometria, material);
-  cima.position.x = -CENTRO;
-  baixo.position.x = CENTRO;
-  baixo.rotation.z = Math.PI;
-  grupo.add(cima, baixo);
-  return grupo;
+function criarPerseguicao(pedirQuadro) {
+  let macio = null;
+  return ({ rolagem, passou, pausado }) => {
+    if (macio === null || pausado) macio = rolagem;
+    macio += (rolagem - macio) * (1 - Math.exp(-Math.min(50, passou) / 1000 / ATRASO_S));
+    if (Math.abs(rolagem - macio) > 0.5) pedirQuadro();
+    else macio = rolagem;
+    return macio;
+  };
 }
 
-function luzes() {
-  const principal = new DirectionalLight(0xffffff, 2.2);
-  principal.position.set(-4, 5, 6);
-  const contra = new DirectionalLight(0xbfffd0, 1.4);
-  contra.position.set(6, -2, 3);
-  return [new AmbientLight(0xffffff, 1.1), principal, contra];
+/** Corpo, cabeça e sombra no lugar certo. Devolve se a cobra aparece na tela. */
+function criarMovimento(cobra) {
+  const { attributes } = cobra.corpo.geometry;
+  const { position, normal, aCorte, aTras } = attributes;
+  const destino = { posicao: position.array, normal: normal.array, corte: aCorte.array, atras: aTras.array };
+  const posar = criarPose(cobra);
+  return (rota, quadro, claroAVista) => {
+    const aparece = moldarCorpo(destino, cobra.aneis, rota, quadro);
+    cobra.grupo.visible = aparece;
+    if (!aparece) return false;
+    Object.values(attributes).forEach((a) => { a.needsUpdate = true; });
+    posar(rota, quadro);
+    const { tw } = rota;
+    cobra.sombra.visible = claroAVista;
+    cobra.sombra.position.set(tw * 0.16 * quadro.u, -tw * 0.34 * quadro.u, -tw * quadro.u);
+    return true;
+  };
 }
 
-/** Centro e tamanho, em pixels da tela, que o símbolo ocupa dentro de uma caixa. */
-const lugar = (caixa) => ({
-  x: caixa.esquerda + caixa.largura / 2,
-  y: caixa.topo + caixa.altura / 2,
-  raio: Math.min(caixa.largura / (LARGURA + 0.25), caixa.altura / 2.5),
-});
+/** Os objetos dos serviços na vitrine presa ao lado da lista. */
+function criarVitrine(servicos, medidas) {
+  const vitrine = document.querySelector('#vitrine');
+  const secao = vitrine.parentElement;
+  medidas.registrar(secao);
+  return ({ servico, altura, unidade: u, ponto, caixa, caixaPresa }) => {
+    const { grupo } = servicos;
+    const lista = caixa(secao);
+    const perto = servico > 0.01 && lista.topo < altura && lista.topo + lista.altura > 0;
+    const lugar = perto ? caixaPresa(vitrine) : null;
+    grupo.visible = Boolean(lugar?.altura) && lugar.topo < altura && lugar.topo + lugar.altura > 0;
+    if (!grupo.visible) return false;
+    const { x, y } = ponto(lugar.esquerda + lugar.largura / 2, lugar.topo + lugar.altura / 2);
+    const tamanho = Math.min((lugar.largura * u) / 4.2, (lugar.altura * u) / 4) * suave(limita(servico / 0.3));
+    grupo.position.set(x, y, 0);
+    grupo.rotation.set(0.14, -0.36 + (servico % 1) * 0.16, 0);
+    grupo.scale.setScalar(Math.max(0.001, tamanho));
+    servicos.arrumar(servico);
+    return true;
+  };
+}
 
-const entre = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, raio: a.raio + (b.raio - a.raio) * k });
+function percorrer(cena, fazer) {
+  cena.traverse((o) => o.material && fazer(o));
+}
 
-export function criarModelo({ cena, medidas }) {
-  const alvos = ['#alvo-abertura', '#alvo-maquina'].map((s) => document.querySelector(s));
-  alvos.forEach(medidas.registrar);
-  const geometria = meiaLua();
-  const material = new MeshPhysicalMaterial({ color: new Color(0x00ff41), roughness: 0.42, clearcoat: 1, clearcoatRoughness: 0.12 });
-  const simbolo = montarSimbolo(geometria, material);
-  cena.add(simbolo, ...luzes());
+export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro }) {
+  const luz = criarLuz();
+  const cobra = criarCobra(luz.uniformes, ehCelular(innerWidth));
+  const servicos = criarServicos();
+  const fundo = criarFundo();
+  // Os programas da placa são preparados com todas as peças já com forma.
+  servicos.arrumar(1);
+  cena.add(...criarLampadas(), ...fundo.objetos, cobra.grupo, servicos.grupo);
+  await respirar();
+  const reflexo = await criarReflexo(renderer);
+  cena.environment = reflexo.texture;
+  await respirar();
+  const caminho = criarRota();
+  const medir = () => {
+    if (sinal.aborted) return;
+    caminho.medir();
+    luz.medir();
+  };
+  medir();
+  await respirar();
+  const relogio = setTimeout(() => { medir(); pedirQuadro(); }, REMEDIR_MS);
+  const perseguir = criarPerseguicao(pedirQuadro);
+  const mover = criarMovimento(cobra);
+  const mostrarServicos = criarVitrine(servicos, medidas);
 
   return {
-    atualiza({ caixa, ponto, unidade, altura, rolagem, tempo }) {
-      const [saida, chegada] = alvos.map((el) => lugar(caixa(el)));
-      // Chega quando o lugar da máquina ainda está entrando na tela: parado no meio do caminho, cobriria o título.
-      const fim = chegada.y + rolagem - altura * CHEGA_EM;
-      const ida = suave(limita(rolagem / Math.max(1, fim)));
-      const aqui = entre(saida, chegada, ida);
-      const alcance = aqui.raio * LARGURA;
-      if (aqui.y + alcance < 0 || aqui.y - alcance > altura) return false;
-      const { x, y } = ponto(aqui.x, aqui.y);
-      const respiro = Math.sin(tempo / 1400);
-      simbolo.position.set(x, y, 0);
-      simbolo.rotation.set(0.12 + respiro * 0.04, -0.3 + respiro * 0.12 + ida * Math.PI * 2, 0);
-      simbolo.scale.setScalar(aqui.raio * unidade);
-      return true;
+    medir,
+    atualiza(quadro) {
+      const rota = caminho.atual();
+      const { rolagem, largura, altura, celular, unidade: u, pausado } = quadro;
+      const macio = perseguir(quadro);
+      const desloca = rota.desloca(rolagem);
+      const claroAVista = luz.atualizar({
+        rolagem, altura, celular, tw: rota.tw, lerPreso: quadro.caixaPresa,
+        densidade: renderer.getPixelRatio(), alturaDaTela: renderer.domElement.height,
+      });
+      const pose = {
+        cabeca: cabecaEm(rota.ritmo, macio), nuca: rota.tw * CABECA * 0.72,
+        desloca, tempo: quadro.tempo / 1000, pausado, largura, altura, u,
+      };
+      const partes = [
+        mover(rota, pose, claroAVista),
+        fundo.atualizar({ ...quadro, rota, desloca, macio }),
+        mostrarServicos(quadro),
+      ];
+      return partes.includes(true);
     },
     qualidade(nivel) {
-      material.clearcoat = nivel > 0 ? 0 : 1;
-      material.needsUpdate = true;
+      percorrer(cena, ({ material }) => {
+        if (material.clearcoat === undefined) return;
+        material.clearcoat = nivel > 0 ? 0 : 1;
+        material.needsUpdate = true;
+      });
     },
     soltar() {
-      geometria.dispose();
-      material.dispose();
+      clearTimeout(relogio);
+      percorrer(cena, ({ geometry, material }) => {
+        geometry.dispose();
+        material.map?.dispose();
+        material.dispose();
+      });
+      reflexo.dispose();
     },
   };
 }

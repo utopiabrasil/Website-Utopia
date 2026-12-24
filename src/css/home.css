@@ -2,25 +2,13 @@
 /* clip, não hidden: corta o fundo no fim do palco sem desligar o sticky */
 .palco { position: relative; isolation: isolate; overflow: clip; }
 .palco__fundo { position: sticky; top: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: hidden; z-index: -1; pointer-events: none; }
-/* cena 3D: uma tela fixa para a página toda, criada por cena/carregar.js. Acima dos fundos de seção, abaixo dos textos.
-   .tem3d entra no primeiro quadro desenhado e sai se a cena parar. Seção não pode ganhar camada própria
-   (transform, opacity, filter, isolation, will-change, z-index), senão o objeto some atrás dela. */
-#cena { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 500ms var(--curva); }
-.tem3d #cena { opacity: 1; }
-.tem3d .simbolo { opacity: 0; }
-.tem3d .palco { isolation: auto; }
-.tem3d :is(.abertura__texto, .maquininha, .maquina__titulo, .exemplos, .maquina__nota, .quem__frase, .quem__texto,
-  .projetos__cabeca, .mundo__texto, .bq__telas, .co__telas, .servicos__cabeca, .lista, .clientes > *, .trilho,
-  .chamada > :not(svg), .rodape > *) { position: relative; z-index: 2; }
-/* preso no computador: não pode virar relative */
-.tem3d .como__cabeca { z-index: 2; }
-@media (max-width: 899px) { .tem3d .como__cabeca { position: relative; } }
 .simbolo { width: 100%; height: 100%; }
+.simbolo--preto { --pele: #000; --sulco: var(--neon); }
 
 /* camada de trás: a palavra da vez, gigante e quase apagada */
 .eco {
   position: absolute; right: 0; bottom: -.5vw; width: 100%; height: auto; max-height: 40vh; overflow: visible;
-  fill: #101010;
+  font-weight: 800; font-size: 100px; letter-spacing: -.06em; fill: #101010; user-select: none;
 }
 
 .abertura {
@@ -93,14 +81,22 @@ h1 { font-size: clamp(2.375rem, 11.4vw, 3.5rem); line-height: 1.02; letter-spaci
 .maquina__nota { color: var(--cinza); font-size: .875rem; }
 @media (min-width: 900px) { .exemplos { grid-template-columns: repeat(3, 1fr); } }
 
-/* ---------- quem somos ---------- */
-.quem { padding: var(--e10) var(--margem); max-width: 1280px; margin: 0 auto; }
+/* ---------- quem somos: campo neon ---------- */
+.quem { display: grid; background: var(--neon); color: var(--preto); padding: var(--e9) max(var(--margem), (100% - 1216px) / 2); }
 .quem__frase { font-size: clamp(2.75rem, 12vw, 9rem); line-height: .98; letter-spacing: -.05em; }
 .quem__frase span { display: inline-block; }
-.quem__texto { max-width: 36ch; margin-top: var(--e6); font-weight: 300; font-size: clamp(1.125rem, .9rem + 1vw, 1.75rem); color: var(--cinza); }
-@media (min-width: 900px) { .quem__texto { margin-left: auto; } }
+.quem__texto { max-width: 36ch; margin-top: var(--e6); font-weight: 500; font-size: clamp(1.125rem, .9rem + 1vw, 1.75rem); }
+/* lugar do símbolo: preto sobre o neon, como as marcas dos clientes */
+.quem__alvo { width: 100%; max-width: 560px; aspect-ratio: 3 / 2; margin: var(--e6) auto 0; }
+@media (min-width: 900px) {
+  .quem { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--e7); align-items: center; }
+  .quem__frase { grid-column: 1 / -1; }
+  .quem__texto { grid-column: 2; grid-row: 2; }
+  .quem__alvo { grid-column: 1; grid-row: 2; }
+}
+
 /* ---------- projetos: cada produto no próprio mundo ---------- */
-.projetos__cabeca { padding: 0 var(--margem) var(--e7); max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--e4); }
+.projetos__cabeca { padding: var(--e9) var(--margem) var(--e7); max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--e4); }
 .projetos__cabeca p { color: var(--cinza); font-weight: 300; font-size: 1.125rem; }
 .mundo { position: relative; padding: var(--e9) var(--margem); display: grid; gap: var(--e7); }
 .mundo__texto { max-width: 520px; }
@@ -113,12 +109,14 @@ figcaption { font-size: .875rem; margin-top: var(--e4); }
 .bq::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; background: var(--bq-papel); mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 24px 100%; }
 .bq h3, .bq .mundo__marca { font-family: Sora, Inter, sans-serif; letter-spacing: -.02em; }
 .bq .mundo__texto > p:last-child, .bq figcaption { color: var(--bq-cinza); }
-.bq__telas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e3); align-items: start; }
-.bq__telas img { border-radius: var(--raio); border: 1px solid #d8d5cc; background: #fff; }
-.bq__cozinha { grid-column: 1 / -1; box-shadow: 0 20px 44px rgb(11 11 11 / .14); }
-.bq__cel { box-shadow: 0 20px 44px rgb(11 11 11 / .14); }
-.bq__cel--b { margin-top: var(--e7); }
-.bq__telas figcaption { grid-column: 1 / -1; }
+.historia { display: grid; gap: var(--e9); }
+.cena-bq { display: grid; gap: var(--e5); }
+.cena-bq h4 { font-family: Sora, Inter, sans-serif; font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); letter-spacing: -.02em; margin-bottom: var(--e2); }
+.cena-bq p { font-size: 1.0625rem; max-width: 30ch; }
+.cena-bq__tela { display: block; width: 100%; height: auto; border-radius: var(--raio); border: 1px solid #d8d5cc; background: #fff; box-shadow: 0 20px 44px rgb(11 11 11 / .14); }
+.cena-bq__tela--fone { width: min(240px, 62vw); }
+.cena-bq:nth-child(odd) .cena-bq__tela { justify-self: end; }
+.historia__nota { font-size: .875rem; color: var(--bq-cinza); }
 
 .co { background: var(--co-fundo); color: var(--co-texto); }
 .co h3 .clinica { font-style: normal; color: var(--co-teal); }
@@ -134,13 +132,23 @@ figcaption { font-size: .875rem; margin-top: var(--e4); }
 @media (min-width: 900px) {
   .mundo { padding: var(--e10) var(--margem); grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e8); align-items: center; }
   .mundo > * { min-width: 0; }
+  /* a virada de um produto para o outro não deixa tela só com fundo */
+  .mundo.bq { padding-bottom: var(--e7); }
+  .mundo.co { padding-top: var(--e8); }
   .mundo__texto { justify-self: end; }
-  /* Butequim: cozinha ao fundo, celulares à frente */
-  .bq__telas { position: relative; display: block; max-width: 860px; }
-  .bq__cozinha { width: 100%; }
-  .bq__cel { position: relative; display: inline-block; width: 29%; margin-top: -24%; vertical-align: top; }
-  .bq__cel--a { margin-left: 6%; }
-  .bq__cel--b { margin-left: 34%; margin-top: -18%; }
+  /* Butequim: as cenas trocam de lado e a cobra desce entre elas */
+  .mundo.bq { grid-template-columns: minmax(0, 1fr); gap: var(--e9); }
+  .mundo.bq > * { width: 100%; max-width: 1180px; margin-inline: auto; }
+  .mundo.bq > .mundo__texto { justify-self: center; text-align: center; max-width: 760px; }
+  .mundo.bq > .mundo__texto > p { margin-inline: auto; }
+  .historia { gap: 180px; }
+  .cena-bq { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e9); align-items: center; }
+  .cena-bq__tela { grid-column: 2; grid-row: 1; justify-self: center; }
+  .cena-bq__texto { grid-column: 1; grid-row: 1; justify-self: center; }
+  .cena-bq:nth-child(even) .cena-bq__tela { grid-column: 1; }
+  .cena-bq:nth-child(even) .cena-bq__texto { grid-column: 2; }
+  .cena-bq__tela--fone { width: min(300px, 100%); }
+  .historia__nota { text-align: center; }
   /* Colibri: texto à direita, para o olho trocar de lado */
   .co { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .co .mundo__texto { grid-column: 2; grid-row: 1; justify-self: start; }
@@ -196,7 +204,7 @@ figcaption { font-size: .875rem; margin-top: var(--e4); }
 .clientes :focus-visible { outline-color: var(--preto); }
 
 /* ---------- como trabalhamos: um trilho, sete paradas ---------- */
-.como { padding: var(--e10) var(--margem); max-width: 1280px; margin: 0 auto; }
+.como { padding: var(--e10) var(--margem) var(--e7); max-width: 1280px; margin: 0 auto; }
 .trilho { position: relative; margin-top: var(--e7); padding-left: var(--e7); }
 .trilho::before { content: ""; position: absolute; left: 11px; top: var(--e2); bottom: var(--e8); width: 2px; background: var(--neon); transform-origin: top; }
 .trilho li { position: relative; padding-bottom: var(--e7); }
@@ -205,17 +213,21 @@ figcaption { font-size: .875rem; margin-top: var(--e4); }
 .trilho h3 { font-size: clamp(1.5rem, 1rem + 2vw, 2.75rem); margin-bottom: var(--e2); }
 .trilho p { color: var(--cinza); font-weight: 300; max-width: 44ch; }
 .trilho .trilho__fim { border: 1px dashed var(--neon); border-radius: var(--raio); padding: var(--e5); }
+.obra, .vitrine { display: none; }
 .trilho .trilho__fim::before { top: var(--e6); left: calc(-1 * var(--e7) - 1px); }
 @media (min-width: 900px) {
   .como { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e8); align-items: start; }
-  .como__cabeca { position: sticky; top: calc(var(--topo) + var(--e7)); }
+  .como__palco { position: sticky; top: calc(var(--topo) + var(--e6)); }
   .trilho { margin-top: 0; }
 }
 /* ---------- chamada final: o símbolo volta e se fecha ---------- */
-.chamada { min-height: 90svh; padding: var(--e10) var(--margem); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--e5); border-top: 1px solid var(--linha); }
-.chamada__simbolo { width: min(360px, 74vw); overflow: visible; fill: var(--neon); }
+.chamada { padding: var(--e8) var(--margem) var(--e9); display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--e5); background: var(--neon); color: var(--preto); }
+.chamada__simbolo { width: min(360px, 74vw); overflow: visible; fill: var(--preto); }
+.chamada .botao { background: var(--preto); color: var(--neon); }
+.chamada .botao::after { background: var(--grafite); }
+.chamada :focus-visible { outline-color: var(--preto); }
 .chamada h2 { font-size: clamp(2.75rem, 1.2rem + 7vw, 7.5rem); max-width: 12ch; }
-.chamada p { color: var(--cinza); font-weight: 300; font-size: 1.125rem; max-width: 40ch; }
+.chamada p { font-weight: 500; font-size: 1.125rem; max-width: 40ch; }
 
 /* âncora antiga /#results: precisa de caixa para a rolagem achar o ponto */
 #results { display: block; }

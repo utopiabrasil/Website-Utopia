@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import utopiaHtml from '../../build/utopia-html.js';
+import utopiaHtml, { pintarDepoisDoScript } from '../../build/utopia-html.js';
 import { pages as paginasDoSite, site as siteReal } from '../../site.config.js';
 
 const site = { url: 'https://exemplo.test', name: 'Marca', ogImage: '/og.png' };
@@ -87,4 +87,12 @@ test('site.config usa o domínio sem www e caminhos coerentes com as chaves', ()
   for (const [chave, pagina] of Object.entries(paginasDoSite)) {
     assert.equal(pagina.path, chave === '/index.html' ? '/' : chave);
   }
+});
+
+test('só a página marcada espera o script antes de pintar, e depois do Vite', () => {
+  const { transformIndexHtml } = pintarDepoisDoScript({ pages: { '/index.html': { scriptAntesDePintar: true }, '/p.html': {} } });
+  const html = '<script type="module" crossorigin src="/a.js"></script>';
+  assert.equal(transformIndexHtml.order, 'post');
+  assert.equal(transformIndexHtml.handler(html, { path: '/index.html' }), '<script type="module" blocking="render" crossorigin src="/a.js"></script>');
+  assert.equal(transformIndexHtml.handler(html, { path: '/p.html' }), html);
 });

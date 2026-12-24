@@ -57,6 +57,22 @@ function sitemap(site, pages) {
   ].join('\n');
 }
 
+/**
+ * Páginas com `scriptAntesDePintar`: a primeira pintura espera o script, que muda a altura da página.
+ * Sem isso o navegador monta a página inteira duas vezes. Se o script falhar, ela pinta do mesmo jeito.
+ */
+export function pintarDepoisDoScript({ pages }) {
+  return {
+    name: 'utopia-pintar-depois-do-script',
+    transformIndexHtml: {
+      order: 'post',
+      handler: (html, ctx) => (pages[ctx.path]?.scriptAntesDePintar
+        ? html.replace('<script type="module"', '<script type="module" blocking="render"')
+        : html),
+    },
+  };
+}
+
 export default function utopiaHtml({ site, pages }) {
   let root = process.cwd();
   return {

@@ -32,11 +32,11 @@ async function deixarLento(page) {
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
 }
 
-/** Rola do alto até o fim da máquina, um pouco por quadro, e devolve só os quadros desenhados. */
+/** Rola a página inteira, um pouco por quadro, e devolve só os quadros desenhados. */
 const rolarMedindo = (page) => page.evaluate(async () => {
   const inicio = window.medida3d.quadros.length;
-  const fim = document.querySelector('.palco').offsetHeight;
-  const passo = fim / 150;
+  const fim = document.documentElement.scrollHeight - innerHeight;
+  const passo = fim / 240;
   for (let y = 0; y <= fim; y += passo) {
     window.scrollTo({ top: y, behavior: 'instant' });
     await new Promise((ok) => requestAnimationFrame(ok));

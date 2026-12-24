@@ -1,18 +1,16 @@
 // Quando desenhar e com que qualidade. As decisões puras estão em regras.js.
-import { criarMedidor, ehCelular, limita, proximoNivel, ritmo } from './regras.js';
+import { criarMedidor, ehCelular, proximoNivel, ritmo } from './regras.js';
 
 const MEIO_RITMO_MS = 30;
 const PASSO_MAXIMO_MS = 100;
 
 /** O que o modelo recebe a cada quadro. */
-function montarQuadro({ estado, medidas, maquina, tamanho, rolagem, tempo }) {
+function montarQuadro({ estado, medidas, tamanho, rolagem, tempo, passou }) {
   const { largura, altura, unidade } = tamanho;
-  estado.viagem = limita(rolagem / Math.max(1, medidas.naTela(maquina, 0).topo));
   return {
-    tempo, rolagem, largura, altura, unidade,
+    tempo, passou, rolagem, largura, altura, unidade,
     celular: ehCelular(largura),
-    viagem: estado.viagem,
-    passo: estado.passo,
+    servico: estado.servico,
     pausado: estado.pausado,
     caixa: (el) => medidas.naTela(el, rolagem),
     caixaPresa: medidas.aoVivo,
@@ -24,7 +22,6 @@ function montarQuadro({ estado, medidas, maquina, tamanho, rolagem, tempo }) {
 /** Desenha um quadro e guarda a qualidade atual. */
 export function criarDesenho({ palco, modelo, medidas, estado }) {
   const { renderer, cena, camera, tamanho } = palco;
-  const maquina = document.querySelector('#maquina');
   let nivel = 0;
   let tempo = 0;
   let visivel = true;
@@ -44,7 +41,7 @@ export function criarDesenho({ palco, modelo, medidas, estado }) {
     desenhar(rolagem, passou) {
       if (!estado.pausado) tempo += Math.min(passou, PASSO_MAXIMO_MS);
       const antes = visivel;
-      visivel = modelo.atualiza(montarQuadro({ estado, medidas, maquina, tamanho, rolagem, tempo }));
+      visivel = modelo.atualiza(montarQuadro({ estado, medidas, tamanho, rolagem, tempo, passou }));
       if (visivel) renderer.render(cena, camera);
       else if (antes) renderer.clear();
     },

@@ -13,7 +13,9 @@ const ZAP = `https://wa.me/5527992630725?text=${encodeURIComponent('Olá! Quero 
 
 test('título, descrição e prévia são os quatro textos do Copy', () => {
   assert.equal(site.name, 'Utopia');
-  assert.deepEqual(pages['/index.html'], {
+  const { scriptAntesDePintar, ...textos } = pages['/index.html'];
+  assert.equal(scriptAntesDePintar, true);
+  assert.deepEqual(textos, {
     path: '/',
     title: 'Utopia Solutions | Criamos soluções para o seu negócio',
     description: 'Software house com produtos próprios e soluções sob medida: agentes de IA, automação, integração, landing pages, base de conhecimento, SaaS e BI.',
@@ -37,6 +39,11 @@ test('seções, âncoras antigas e nenhum id repetido', () => {
   for (const id of ['produtos', 'results', 'services', 'clientes', 'como', 'about', 'alvo-abertura', 'alvo-maquina']) {
     assert.ok(ids(home).has(id), id);
   }
+});
+
+test('a primeira pintura espera o script, que muda a altura da página', () => {
+  const [cabeca] = home.split('</head>');
+  assert.match(cabeca, /<script type="module" blocking="render" crossorigin src="\/assets\/index-[^"]+\.js"><\/script>/);
 });
 
 test('como trabalhamos: sete etapas em ordem', () => {

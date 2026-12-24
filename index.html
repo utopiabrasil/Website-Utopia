@@ -9,20 +9,27 @@
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/src/css/base.css" />
   <link rel="stylesheet" href="/src/css/home.css" />
+  <link rel="stylesheet" href="/src/css/home-movimento.css" />
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <svg class="so-leitor" aria-hidden="true" focusable="false">
   <defs>
-    <path id="meia-cima" d="M0 59.84A59.84 59.84 0 0 1 59.84 0h5.27a59.84 59.84 0 0 1 59.84 59.84z"/>
-    <path id="meia-baixo" d="M57.4 59.84h124.95a59.84 59.84 0 0 1-59.84 59.84h-5.27a59.84 59.84 0 0 1-59.84-59.84z"/>
+    <clipPath id="corte-cima"><rect x="-20" y="-20" width="222.3" height="80.2"/></clipPath>
+    <clipPath id="corte-baixo"><rect x="-20" y="59.5" width="222.3" height="80"/></clipPath>
   </defs>
-  <symbol id="parado" viewBox="-12 -8 206 136">
-    <g transform="skewY(2)">
-      <g fill="#00a82b"><use href="#meia-cima" x="-7" y="5"/><use href="#meia-baixo" x="-7" y="5"/></g>
-      <g fill="#00c933"><use href="#meia-cima" x="-3.5" y="2.5"/><use href="#meia-baixo" x="-3.5" y="2.5"/></g>
-      <g fill="#00ff41"><use href="#meia-cima"/><use href="#meia-baixo"/></g>
+  <!-- a cobra enrolada: mesmo desenho do 3D, gerado por código -->
+  <symbol id="cobra" viewBox="-3 -3 188.3 125.7">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g clip-path="url(#corte-baixo)"><path d="M133.1 59.8l-.1 1.4-.3 1.4-.4 1.3-.6 1.2-.8 1.2-.9 1-1.1 .9-1.1 .8-1.3 .6-1.3 .4-1.3 .3-6.7 .1-1.3-.1-1.4-.3-1.3-.4-1.2-.6-1.2-.8-1-.9-.9-1-.8-1.2-.6-1.2-.5-1.3-.2-1.4-.1-1.4-1.4-2.1-3.6-1.5-5-.5-5 .5-3.6 1.5-1.4 2.1 .3 4 .8 3.9 1.3 3.8 1.7 3.6 2.2 3.3 2.7 3 3 2.6 3.3 2.2 3.6 1.8 3.7 1.3 4 .8 3.9 .2 9.3-.2 3.9-.8 3.8-1.3 3.5-1.8 3.4-2.2 3-2.6 2.6-3 2.2-3.3 1.8-3.6 1.3-3.8 .7-3.9 .3-4 1.3-2.1 3.7-1.5 5-.5 4.9 .5 3.7 1.5 1.3 2.1-.4 6.6-1.3 6.5-2.1 6.2-2.9 5.9-3.7 5.5-4.3 5-5 4.3-5.5 3.7-5.9 2.9-6.2 2.1-6.5 1.3-11.9 .5-6.5-.5-6.5-1.3-6.3-2.1-5.9-2.9-5.5-3.7-4.9-4.3-4.4-5-3.6-5.5-2.9-5.9-2.2-6.2-1.2-6.5-.5-6.6" stroke-width="21.2" style="stroke:var(--sulco,#000)"/><path d="M133.1 59.8l-.1 1.4-.3 1.4-.4 1.3-.6 1.2-.8 1.2-.9 1-1.1 .9-1.1 .8-1.3 .6-1.3 .4-1.3 .3-6.7 .1-1.3-.1-1.4-.3-1.3-.4-1.2-.6-1.2-.8-1-.9-.9-1-.8-1.2-.6-1.2-.5-1.3-.2-1.4-.1-1.4-1.4-2.1-3.6-1.5-5-.5-5 .5-3.6 1.5-1.4 2.1 .3 4 .8 3.9 1.3 3.8 1.7 3.6 2.2 3.3 2.7 3 3 2.6 3.3 2.2 3.6 1.8 3.7 1.3 4 .8 3.9 .2 9.3-.2 3.9-.8 3.8-1.3 3.5-1.8 3.4-2.2 3-2.6 2.6-3 2.2-3.3 1.8-3.6 1.3-3.8 .7-3.9 .3-4 1.3-2.1 3.7-1.5 5-.5 4.9 .5 3.7 1.5 1.3 2.1-.4 6.6-1.3 6.5-2.1 6.2-2.9 5.9-3.7 5.5-4.3 5-5 4.3-5.5 3.7-5.9 2.9-6.2 2.1-6.5 1.3-11.9 .5-6.5-.5-6.5-1.3-6.3-2.1-5.9-2.9-5.5-3.7-4.9-4.3-4.4-5-3.6-5.5-2.9-5.9-2.2-6.2-1.2-6.5-.5-6.6" stroke-width="18.2" style="stroke:var(--pele,#00ff41)"/></g>
+      <g><path d="M66.8 59.8l.6-2.2 1.5-1.3 2.4-.6 3.1 .1 3.7 .6 4.1 .9 4.4 1.2 4.6 1.3 4.5 1.4 4.4 1.2 4.1 .9 3.7 .6 3.1 0 2.4-.5 1.6-1.4 .5-2.2" stroke-width="21.2" style="stroke:var(--sulco,#000)"/><path d="M66.8 59.8l.6-2.2 1.5-1.3 2.4-.6 3.1 .1 3.7 .6 4.1 .9 4.4 1.2 4.6 1.3 4.5 1.4 4.4 1.2 4.1 .9 3.7 .6 3.1 0 2.4-.5 1.6-1.4 .5-2.2" stroke-width="18.2" style="stroke:var(--pele,#00ff41)"/></g>
+      <g clip-path="url(#corte-cima)"><path d="M115.5 59.8l-.4-6.5-1.3-6.5-2.1-6.3-2.9-5.9-3.7-5.5-4.3-4.9-5-4.4-5.5-3.6-5.9-2.9-6.2-2.2-6.5-1.2-6.6-.5-11.8 .5-6.5 1.2-6.3 2.2-5.9 2.9-5.5 3.6-4.9 4.4-4.4 4.9-3.6 5.5-2.9 5.9-2.2 6.3-1.2 6.5-.5 6.5 1.4 2.1 3.6 1.6 5 .5 5-.5 3.6-1.6 1.3-2.1 .3-3.9 .8-4 1.3-3.7 1.7-3.6 2.2-3.3 2.7-3 3-2.6 3.3-2.3 3.6-1.7 3.7-1.3 4-.8 9.2-.2 4 .2 3.9 .8 3.8 1.3 3.5 1.7 3.4 2.3 3 2.6 2.6 3 2.2 3.3 1.8 3.6 1.3 3.7 .7 4 .3 3.9-1.3 2.1-3.7 1.6-5 .5-5-.5-3.6-1.6-1.3-2.1-.1-1.5-.4-1.5-.5-1.4-.8-1.4-.9-1.2-1.1-1-1.2-.9-1.4-.8-1.4-.5-1.6-.2-6.8-.1-1.5 .1-1.5 .4-1.4 .6-1.3 .8-1.2 .9" stroke-width="21.2" style="stroke:var(--sulco,#000)"/><path d="M115.5 59.8l-.4-6.5-1.3-6.5-2.1-6.3-2.9-5.9-3.7-5.5-4.3-4.9-5-4.4-5.5-3.6-5.9-2.9-6.2-2.2-6.5-1.2-6.6-.5-11.8 .5-6.5 1.2-6.3 2.2-5.9 2.9-5.5 3.6-4.9 4.4-4.4 4.9-3.6 5.5-2.9 5.9-2.2 6.3-1.2 6.5-.5 6.5 1.4 2.1 3.6 1.6 5 .5 5-.5 3.6-1.6 1.3-2.1 .3-3.9 .8-4 1.3-3.7 1.7-3.6 2.2-3.3 2.7-3 3-2.6 3.3-2.3 3.6-1.7 3.7-1.3 4-.8 9.2-.2 4 .2 3.9 .8 3.8 1.3 3.5 1.7 3.4 2.3 3 2.6 2.6 3 2.2 3.3 1.8 3.6 1.3 3.7 .7 4 .3 3.9-1.3 2.1-3.7 1.6-5 .5-5-.5-3.6-1.6-1.3-2.1-.1-1.5-.4-1.5-.5-1.4-.8-1.4-.9-1.2-1.1-1-1.2-.9-1.4-.8-1.4-.5-1.6-.2-6.8-.1-1.5 .1-1.5 .4-1.4 .6-1.3 .8-1.2 .9" stroke-width="18.2" style="stroke:var(--pele,#00ff41)"/></g>
     </g>
+      <g transform="translate(52.6 52.1) rotate(147.2)">
+        <path d="M-24.5 -8.7C-17 -13.6 -9.4 -13.2 -3.8 -9C3.8 -5.7 6.4 -3.4 6.4 0C6.4 3.4 3.8 5.7 -3.8 9C-9.4 13.2 -17 13.6 -24.5 8.7Z" style="fill:var(--pele,#00ff41);stroke:var(--sulco,#000)" stroke-width="1.2"/>
+        <ellipse cx="-9.4" cy="-6.4" rx="3.2" ry="2.1" style="fill:var(--sulco,#000)"/>
+        <ellipse cx="-9.4" cy="6.4" rx="3.2" ry="2.1" style="fill:var(--sulco,#000)"/>
+      </g>
   </symbol>
 </svg>
 
@@ -52,7 +59,7 @@
 
     <div class="maquininha">
       <div class="alvo alvo--abertura" id="alvo-abertura">
-        <svg class="simbolo" aria-hidden="true" focusable="false"><use href="#parado"/></svg>
+        <svg class="simbolo" aria-hidden="true" focusable="false"><use href="#cobra"/></svg>
       </div>
       <p class="balao balao--entra" aria-hidden="true"><span id="entra">Quanto custa?</span></p>
       <p class="balao balao--sai" aria-hidden="true"><small>Exemplo</small><span id="sai">Respondido e anotado</span></p>
@@ -69,7 +76,7 @@
         </span>
       </h2>
       <div class="alvo alvo--maquina" id="alvo-maquina">
-        <svg class="simbolo" aria-hidden="true" focusable="false"><use href="#parado"/></svg>
+        <svg class="simbolo" aria-hidden="true" focusable="false"><use href="#cobra"/></svg>
       </div>
       <ol class="exemplos">
         <li class="exemplo on" data-passo="0">
@@ -112,6 +119,8 @@
 <section class="quem" id="about" aria-labelledby="quem-titulo">
   <h2 id="quem-titulo" class="quem__frase"><span style="--i:0">Somos</span> <span style="--i:1">uma</span> <span style="--i:2">software</span> <span style="--i:3">house.</span></h2>
   <p class="quem__texto">É uma empresa que cria programas. Criamos os nossos e criamos sob medida. Você conta como o seu negócio funciona. Nós construímos em cima disso.</p>
+  <!-- as fotos da equipe e do bar entram aqui quando existirem; até lá, o símbolo ocupa o lugar -->
+  <div class="quem__alvo" id="alvo-quem" aria-hidden="true"><svg class="simbolo simbolo--preto" focusable="false"><use href="#cobra"/></svg></div>
 </section>
 
 <section class="projetos" id="produtos" aria-labelledby="produtos-titulo">
@@ -125,14 +134,32 @@
     <div class="mundo__texto">
       <p class="mundo__marca">Butequim</p>
       <h3 id="bq-titulo">O pedido sai da mesa e chega no balcão.</h3>
-      <p>Um sistema para bares. O cliente lê o QR Code da mesa e pede pelo celular. O pedido vai para o balcão e para a cozinha. A conta sai separada por pessoa.</p>
+      <p>Um sistema para bares. Acompanhe um pedido da mesa até a conta.</p>
     </div>
-    <figure class="bq__telas">
-      <img class="bq__cozinha" src="/assets/home/bq-cozinha-640.webp" srcset="/assets/home/bq-cozinha-640.webp 640w, /assets/home/bq-cozinha.webp 1200w" sizes="(min-width: 900px) 55vw, 92vw" width="1200" height="750" loading="lazy" alt="Tela da cozinha do Butequim com pedidos a fazer e em preparo, separados por mesa.">
-      <img class="bq__cel bq__cel--a" src="/assets/home/bq-cardapio-320.webp" srcset="/assets/home/bq-cardapio-320.webp 320w, /assets/home/bq-cardapio.webp 520w" sizes="(min-width: 900px) 17vw, 45vw" width="520" height="1125" loading="lazy" alt="Cardápio do Butequim no celular do cliente, na mesa 5.">
-      <img class="bq__cel bq__cel--b" src="/assets/home/bq-conta-320.webp" srcset="/assets/home/bq-conta-320.webp 320w, /assets/home/bq-conta.webp 520w" sizes="(min-width: 900px) 17vw, 45vw" width="520" height="1125" loading="lazy" alt="Conta de uma pessoa no Butequim, com a porção dividida por dois.">
-      <figcaption>Telas reais do sistema. Dados de exemplo.</figcaption>
-    </figure>
+    <ol class="historia">
+      <li class="cena-bq">
+        <div class="cena-bq__texto">
+          <h4>No celular</h4>
+          <p>O cliente lê o QR Code da mesa e pede pelo celular.</p>
+        </div>
+        <img class="cena-bq__tela cena-bq__tela--fone" src="/assets/home/bq-cardapio-320.webp" srcset="/assets/home/bq-cardapio-320.webp 320w, /assets/home/bq-cardapio.webp 520w" sizes="(min-width: 900px) 300px, min(240px, 62vw)" width="520" height="1125" loading="lazy" alt="Cardápio do Butequim no celular do cliente, na mesa 5.">
+      </li>
+      <li class="cena-bq">
+        <div class="cena-bq__texto">
+          <h4>Na cozinha</h4>
+          <p>O pedido vai para o balcão e para a cozinha.</p>
+        </div>
+        <img class="cena-bq__tela" src="/assets/home/bq-cozinha-640.webp" srcset="/assets/home/bq-cozinha-640.webp 640w, /assets/home/bq-cozinha.webp 1200w" sizes="(min-width: 900px) 540px, 92vw" width="1200" height="750" loading="lazy" alt="Tela da cozinha do Butequim com pedidos a fazer e em preparo, separados por mesa.">
+      </li>
+      <li class="cena-bq">
+        <div class="cena-bq__texto">
+          <h4>Na conta</h4>
+          <p>A conta sai separada por pessoa.</p>
+        </div>
+        <img class="cena-bq__tela cena-bq__tela--fone" src="/assets/home/bq-conta-320.webp" srcset="/assets/home/bq-conta-320.webp 320w, /assets/home/bq-conta.webp 520w" sizes="(min-width: 900px) 300px, min(240px, 62vw)" width="520" height="1125" loading="lazy" alt="Conta de uma pessoa no Butequim, com a porção dividida por dois.">
+      </li>
+    </ol>
+    <p class="historia__nota">Telas reais do sistema. Dados de exemplo.</p>
   </article>
 
   <article class="mundo co" aria-labelledby="co-titulo">
@@ -155,6 +182,8 @@
     <h2 id="servicos-titulo">O que fazemos para a sua empresa</h2>
     <p>Seis serviços. Cada um resolve um tipo de trabalho.</p>
   </header>
+  <div class="servicos__corpo">
+  <div class="vitrine" id="vitrine" aria-hidden="true"><svg class="simbolo" focusable="false"><use href="#cobra"/></svg></div>
   <ul class="lista">
     <li><a href="/pages/agentes-ia.html"><h3>Agentes de IA</h3><p>Um atendente automático no WhatsApp. Responde, faz as primeiras perguntas e marca horário.</p><span>Ver agentes de IA</span></a></li>
     <li><a href="/pages/automacao.html"><h3>Automação</h3><p>Cobrança, boas-vindas e relatórios disparam sozinhos, sem alguém lembrar.</p><span>Ver automação</span></a></li>
@@ -163,6 +192,7 @@
     <li><a href="/pages/base-conhecimento.html"><h3>Base de conhecimento</h3><p>Sua equipe pergunta. A IA responde com base nos seus documentos e mostra a fonte.</p><span>Ver base de conhecimento</span></a></li>
     <li><a href="/pages/saas.html"><h3>SaaS e BI</h3><p>Sistemas que rodam no navegador e painéis que mostram os números do negócio.</p><span>Ver SaaS e BI</span></a></li>
   </ul>
+  </div>
 </section>
 
 <section class="clientes" id="clientes" aria-labelledby="clientes-titulo">
@@ -178,9 +208,12 @@
 </section>
 
 <section class="como" id="como" aria-labelledby="como-titulo">
-  <header class="como__cabeca">
-    <h2 id="como-titulo">Como um projeto anda</h2>
-  </header>
+  <div class="como__palco">
+    <header class="como__cabeca">
+      <h2 id="como-titulo">Como um projeto anda</h2>
+    </header>
+    <div class="obra" id="obra" aria-hidden="true"><svg class="simbolo" focusable="false"><use href="#cobra"/></svg></div>
+  </div>
   <ol class="trilho">
     <li><h3>Levantamento de requisitos</h3><p>Entendemos o que o seu negócio precisa que a solução faça.</p></li>
     <li><h3>Arquitetura</h3><p>Definimos como as partes se ligam e onde os dados ficam.</p></li>
@@ -193,10 +226,7 @@
 </section>
 
 <section class="chamada" aria-labelledby="chamada-titulo">
-  <svg class="chamada__simbolo" viewBox="0 0 182.3 119.7" aria-hidden="true" focusable="false">
-    <path class="meia meia--cima" d="M0 59.84A59.84 59.84 0 0 1 59.84 0h5.27a59.84 59.84 0 0 1 59.84 59.84z"/>
-    <path class="meia meia--baixo" d="M57.4 59.84h124.95a59.84 59.84 0 0 1-59.84 59.84h-5.27a59.84 59.84 0 0 1-59.84-59.84z"/>
-  </svg>
+  <svg class="chamada__simbolo simbolo--preto" viewBox="-3 -3 188.3 125.7" aria-hidden="true" focusable="false"><use href="#cobra"/></svg>
   <h2 id="chamada-titulo">Qual tarefa trava o seu dia?</h2>
   <p>Conte para a gente. Dizemos se dá para resolver com sistema e por onde começar.</p>
   <a class="botao botao--grande" href="https://wa.me/5527992630725?text=Ol%C3%A1!%20Quero%20falar%20sobre%20um%20projeto%20para%20o%20meu%20neg%C3%B3cio.">Falar no WhatsApp</a>
