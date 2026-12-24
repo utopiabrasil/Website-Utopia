@@ -76,6 +76,10 @@ export function criarMovimento(cobra, uniformes) {
     grupo.visible = semCorpo ? logoNaTela(forma, rota, quadro) : moldarCorpo(destino, aneis, rota, quadro, forma);
     if (!grupo.visible) return false;
     if (!semCorpo) enviar(forma);
+    // As escamas somem enquanto o corpo vira bloco: o logo é liso.
+    uniformes.uPele.value = forma.lugar ? forma.abertura(0.5) ** 2 : 1;
+    uniformes.uCorpo.value = rota.comprimento / rota.tw;
+    uniformes.uRelevo.value = rota.tw * quadro.u;
     corpo.visible = !inteiro;
     mostrarAvesso(forma.lugar !== null);
     mostrarLogo(forma.lugar && poseDoLogo(forma, rota, quadro), forma, inteiro);

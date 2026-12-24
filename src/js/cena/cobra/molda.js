@@ -12,9 +12,9 @@ const CX = Float32Array.from(SECAO, (s) => s.cx);
 const CY = Float32Array.from(SECAO, (s) => s.cy);
 /** Meia largura do anel a `d` da ponta do focinho: rabo fino, pescoço fino, respiro no rolo. */
 export function meiaLargura({ d, nuca, comprimento, tw, tempo, fino, noRolo }) {
-  const k = (d / comprimento - 0.88) / 0.12;
-  const rabo = k > 0 ? 1 - 0.9 * Math.min(1, k) ** 1.3 : 1;
-  const pescoco = 0.72 + 0.28 * suave(limita((d - nuca) / (tw * 3)));
+  const k = (d / comprimento - 0.66) / 0.34;
+  const rabo = k > 0 ? 1 - 0.93 * Math.min(1, k) ** 1.25 : 1;
+  const pescoco = 0.66 + 0.34 * suave(limita((d - nuca) / (tw * 3.5)));
   const respiro = noRolo ? 1 + 0.014 * Math.sin(tempo * 1.7 + d / tw) : 1;
   const passagem = 1 - 0.9 * fino * limita((d - tw * 5) / (tw * 5));
   return (tw / 2) * rabo * pescoco * respiro * passagem;
@@ -68,6 +68,8 @@ export function moldarCorpo(destino, aneis, rota, quadro, forma = SO_COBRA) {
     anel.y = altura / 2 - py;
     anel.z = ponto.z - (d - nuca) * sobe;
     anel.meia = s < 0 ? 0 : meiaLargura({ d, nuca, comprimento, tw, tempo, fino: ponto.fino, noRolo: ponto.rolo });
+    // O último anel quase fecha: sem a cabeça por cima, o pescoço não fica aberto.
+    if (i === aneis - 1) anel.meia *= 0.05;
     anel.tras = ponto.tras;
     escreverAnel(destino, i, anel, trilha, t);
     if (pose) {

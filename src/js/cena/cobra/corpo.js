@@ -3,11 +3,12 @@ import {
   BufferAttribute, BufferGeometry, DoubleSide, DynamicDrawUsage, Group, Mesh, MeshBasicMaterial, NotEqualStencilFunc,
   ReplaceStencilOp, SphereGeometry,
 } from 'three';
-import { criarFace } from './face.js';
+import { criarCranio } from './cranio.js';
+import { criarFace, porFace } from './face.js';
 import { pecaInteira } from './peca.js';
 import { criarVerniz, pintar, sombrear } from './pele.js';
 import { CABECA } from './rolo.js';
-import { LADOS, SECAO } from './secao.js';
+import { LADOS } from './secao.js';
 
 const ANEIS = { celular: 210, computador: 320 };
 const VERDE_E_PRETO = [0x00ff41, 0x060807];
@@ -40,6 +41,16 @@ function comOsMesmosPontos(geometria, indices) {
   return outra.setIndex(indices);
 }
 
+/** Onde cada ponto fica na pele: [quanto de escama, quanto do corpo já passou desde o rabo, cosseno e seno em volta]. Não muda. */
+function vestir(tubo, aneis) {
+  const pele = new Float32Array(aneis * LADOS * 4);
+  for (let o = 0; o < aneis * LADOS; o += 1) {
+    const angulo = ((o % LADOS) / LADOS) * Math.PI * 2;
+    pele.set([1, 1 - Math.floor(o / LADOS) / (aneis - 1), Math.cos(angulo), Math.sin(angulo)], o * 4);
+  }
+  return tubo.setAttribute('aPele', new BufferAttribute(pele, 4));
+}
+
 /** O corpo com as faces também do avesso: dobrado em bloco ele mostra o lado de dentro. Solto, desenha só `frente`. */
 function criarCorpo(tubo, pele) {
   const frente = Array.from(tubo.index.array);
@@ -58,30 +69,6 @@ function criarEcos(tubo, aneis) {
   const atras = { polygonOffset: true, polygonOffsetFactor: 3, polygonOffsetUnits: 12 };
   const ecos = ECOS.map((color) => new Mesh(solto, new MeshBasicMaterial({ color, side: DoubleSide, ...atras })));
   return { ecos, solto };
-}
-
-// Cabeça vista de cima: distância da nuca (0) ao focinho (1) e meia largura, em grossuras do corpo.
-const PERFIL = [[0, 0.44], [0.14, 0.53], [0.34, 0.66], [0.52, 0.63], [0.7, 0.5], [0.85, 0.39], [0.94, 0.27], [0.985, 0.14], [1, 0.01]];
-
-function criarCranio() {
-  const geometria = criarTubo(PERFIL.length);
-  const { position, normal } = geometria.attributes;
-  PERFIL.forEach(([t, largo], i) => {
-    const alto = Math.min(0.34, largo * 0.62);
-    const antes = PERFIL[Math.max(0, i - 1)];
-    const depois = PERFIL[Math.min(PERFIL.length - 1, i + 1)];
-    const inclina = (depois[1] - antes[1]) / ((depois[0] - antes[0]) * CABECA);
-    SECAO.forEach((s, j) => {
-      const k = i * LADOS + j;
-      position.setXYZ(k, (t - 1) * CABECA, s.x * largo, s.y * alto);
-      const ny = s.nx / Math.max(0.05, largo);
-      const nz = s.ny / Math.max(0.05, alto);
-      const plano = Math.hypot(ny, nz) || 1;
-      const m = Math.hypot(1, inclina);
-      normal.setXYZ(k, -inclina / m, ny / plano / m, nz / plano / m);
-    });
-  });
-  return geometria;
 }
 
 /** Peça solta (cabeça, olho, língua), com os mesmos atributos do corpo: nunca passa por trás e tem cor cheia. */
@@ -105,14 +92,29 @@ function criarLingua(uniformes) {
   return new Mesh(solta(geometria), material);
 }
 
+/** Meias medidas do olho, em grossuras do corpo. */
+export const OLHO = [0.15, 0.115, 0.11];
+
+/** Olho de cobra: pupila em fenda virada para fora e para cima, e um aro escuro em volta da íris. */
+function iris(lado) {
+  const bola = solta(new SphereGeometry(1, 20, 14));
+  const { position, aFace } = bola.attributes;
+  const fora = [0.12, lado * 0.62, 0.77];
+  for (let o = 0; o < position.count; o += 1) {
+    const [x, y, z] = [position.getX(o), position.getY(o), position.getZ(o)];
+    const olhando = x * fora[0] + y * fora[1] + z * fora[2];
+    porFace(aFace.array, o, olhando < 0.45 || (olhando > 0.6 && Math.abs(x) < 0.2) ? 0.04 : 1, 0);
+  }
+  return bola;
+}
+
 function criarOlhos(uniformes) {
   const material = pintar(criarVerniz({ roughness: 0.12, clearcoatRoughness: 0.02 }), uniformes, [0x040504, 0x00ff41]);
-  const bola = solta(new SphereGeometry(1, 16, 12));
   return [1, -1].map((lado) => {
-    const olho = new Mesh(bola, material);
-    olho.position.set(-0.56 * CABECA + 0.12, lado * 0.36, 0.25);
-    olho.scale.set(0.17, 0.1, 0.11);
-    olho.rotation.z = -lado * 0.32;
+    const olho = new Mesh(iris(lado), material);
+    olho.position.set(-0.31 * CABECA, lado * 0.305, 0.2);
+    olho.scale.set(...OLHO);
+    olho.rotation.z = -lado * 0.3;
     return olho;
   });
 }
@@ -130,7 +132,7 @@ function criarSombra(geometria, uniformes) {
 export function criarCobra(uniformes, celular) {
   const aneis = celular ? ANEIS.celular : ANEIS.computador;
   const pele = pintar(criarVerniz({ emissive: 0x00471a }), uniformes, VERDE_E_PRETO);
-  const tubo = criarTubo(aneis);
+  const tubo = vestir(criarTubo(aneis), aneis);
   const { corpo, mostrarAvesso } = criarCorpo(tubo, pele);
   const { ecos, solto } = criarEcos(tubo, aneis);
   const peca = new Mesh(pecaInteira(), pele);

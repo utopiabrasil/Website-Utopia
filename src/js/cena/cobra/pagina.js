@@ -1,5 +1,5 @@
 // Lê a página para o roteiro da cobra. Só roda na montagem e quando o tamanho muda, nunca no quadro.
-import { SOBE } from './rolo.js';
+import { MEIA_ALTURA } from './rolo.js';
 import { LARGURA } from './roteiro.js';
 
 const um = (seletor) => document.querySelector(seletor);
@@ -30,15 +30,15 @@ function lerObra() {
 
 /**
  * O 3D tem um raio só, o do logo da abertura: a caixa do logo do fim acompanha (o CSS dá o teto).
- * Enrolada, a cobra é mais alta que o logo (SOBE): o palco dos passos e a chamada abrem esse espaço.
+ * Enrolada, a cobra é um pouco mais alta que o logo (MEIA_ALTURA): o palco dos passos e a chamada abrem esse espaço.
  */
 function igualarFecho() {
   const R = um('.marca').getBoundingClientRect().width / LARGURA.abre;
   const fecho = um('.chamada__simbolo');
   const teto = `${(R * LARGURA.fecha).toFixed(1)}px`;
   if (fecho.style.getPropertyValue('--teto') !== teto) fecho.style.setProperty('--teto', teto);
-  fecho.style.marginBottom = `${Math.round(R * SOBE)}px`;
-  um('#obra').style.minHeight = `max(220px, ${Math.ceil(2 * (1 + SOBE) * R)}px)`;
+  fecho.style.marginBottom = `${Math.round(R * (MEIA_ALTURA - 1))}px`;
+  um('#obra').style.minHeight = `max(220px, ${Math.ceil(2 * MEIA_ALTURA * R)}px)`;
 }
 
 /** Só as letras contam: a caixa do título vai até o meio da tela. */

@@ -5,13 +5,19 @@ export const suave = (k) => k * k * (3 - 2 * k);
 
 const CENTRO = 57.4 / 59.84 / 2;
 const RETO = 5.27 / 59.84 / 2;
+/** Enrolada, ela é desenhada menor, para ficar do tamanho do logo: na troca de um pelo outro nada cresce. */
+export const ESCALA = 0.84;
+/** Largura do corpo no desenho do rolo, antes da escala. */
+const CORPO = 0.315;
 /** Largura do corpo, em raios do logo. */
-export const GROSSURA = 0.315;
+export const GROSSURA = CORPO * ESCALA;
 /** Comprimento da cabeça, em grossuras do corpo. */
 export const CABECA = 1.62;
 /** A meia-lua de cima sobe e a de baixo desce para as curvas caberem inteiras, sem cruzar as da outra. No logo 3D elas se juntam. */
 export const SOBE = 0.33;
-const [FORA, MEIO, DENTRO] = [0, 0.333, 0.666].map((recuo) => 1 - GROSSURA / 2 - recuo);
+/** Meia altura do rolo na tela, em raios do logo (a do logo é 1). */
+export const MEIA_ALTURA = (1 + SOBE) * ESCALA;
+const [FORA, MEIO, DENTRO] = [0, 0.333, 0.666].map((recuo) => 1 - CORPO / 2 - recuo);
 const JUNTOS = 0.008;
 
 const esquerda = (r) => -CENTRO - RETO - r;
@@ -43,7 +49,9 @@ const sempre = (v) => () => v;
 /** A passagem vai por trás das curvas. A descida começa já no fim da volta de fora, para não fazer degrau. */
 const FUNDA = 0.26;
 const DESCIDA = 0.22;
-const descida = (k) => -suave(limita(k)) * DESCIDA;
+/** Parte e chega sem quina nenhuma: com `suave` o reflexo quebrava onde a descida começava. */
+const macio = (k) => k * k * k * (k * (k * 6 - 15) + 10);
+const descida = (k) => -macio(limita(k)) * DESCIDA;
 
 // Onde cada ponto fica no logo 3D (U-011): [raio, ângulo, sentido]. Cada volta é um terço cheio da meia-lua; as dobras viram a base reta.
 const volta = (r, sentido, ate = Math.PI) => (k) => [r, sentido > 0 ? ate * k : ate * (1 - k), sentido];
@@ -52,7 +60,7 @@ const naBase = (de, para, angulo, sentido) => (k) => [de + ((para - de) * (1 - M
 /** O pescoço completa a volta do miolo; o trecho final fica dentro da cabeça. */
 function pescocoNoLogo(pontos) {
   const andado = pontos.reduce((t, [x, y], i) => [...t, i ? t[i - 1] + Math.hypot(x - pontos[i - 1][0], y - pontos[i - 1][1]) : 0], []);
-  const coberto = andado.at(-1) - GROSSURA * CABECA * 0.72;
+  const coberto = andado.at(-1) - CORPO * CABECA * 0.72;
   return (k) => [DENTRO, (Math.PI / 2) * (1 + Math.min(1, andado[Math.round(k * (pontos.length - 1))] / coberto)), 1];
 }
 
@@ -63,7 +71,7 @@ function trechos() {
     [dobra(direita(DENTRO), direita(MEIO)), naBase(DENTRO, MEIO, 0, -1)],
     [arco(MEIO), volta(MEIO, 1)],
     [dobra(esquerda(MEIO), esquerda(FORA)), naBase(MEIO, FORA, Math.PI, 1)],
-    [inverte(arco(FORA)), volta(FORA, -1), (t) => descida((t - 0.6) / 0.4)],
+    [inverte(arco(FORA)), volta(FORA, -1), (t) => descida((t - 0.15) / 0.85)],
   ].map(([pontos, noLogo, z]) => ({ pontos: erguer(gira(pontos), -SOBE), lado: sempre(-1), noLogo, z }));
   // Passa de uma meia-lua para a outra por baixo das curvas, e afina de leve, sem degrau, depois que a cabeça já passou.
   const [a, b] = [-direita(FORA), direita(FORA)];
@@ -76,7 +84,7 @@ function trechos() {
   };
   const miolo = arco(DENTRO, 24, Math.PI / 2);
   const emCima = [
-    [arco(FORA), volta(FORA, 1), (t) => descida((0.4 - t) / 0.4)],
+    [arco(FORA), volta(FORA, 1), (t) => descida((0.85 - t) / 0.85)],
     [dobra(esquerda(FORA), esquerda(MEIO)), naBase(FORA, MEIO, Math.PI, 1)],
     [inverte(arco(MEIO)), volta(MEIO, -1)],
     [dobra(direita(MEIO), direita(DENTRO)), naBase(MEIO, DENTRO, 0, -1)],
@@ -100,9 +108,9 @@ export function rolo() {
     pontos.forEach(([x, y], i) => {
       const k = i / (pontos.length - 1);
       const ultimo = saida.at(-1);
-      if (ultimo && Math.hypot(ultimo.x - x, ultimo.y - y) < JUNTOS) return;
+      if (ultimo && Math.hypot(ultimo.x / ESCALA - x, ultimo.y / ESCALA - y) < JUNTOS) return;
       const [br, ba, bs] = noLogo(k);
-      saida.push({ x, y, z: (camada + 1) * 0.004 + z(k), lado: lado(k), fino: fino(k), br, ba, bs });
+      saida.push({ x: x * ESCALA, y: y * ESCALA, z: ((camada + 1) * 0.004 + z(k)) * ESCALA, lado: lado(k), fino: fino(k), br, ba, bs });
     });
   });
   return saida;
