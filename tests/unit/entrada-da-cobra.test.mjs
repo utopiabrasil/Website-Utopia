@@ -11,7 +11,7 @@ import { pecaInteira } from '../../src/js/cena/cobra/peca.js';
 import { CABECA } from '../../src/js/cena/cobra/rolo.js';
 import { montarRota } from '../../src/js/cena/cobra/roteiro.js';
 import { LADOS } from '../../src/js/cena/cobra/secao.js';
-import { avancar, comecar, DURA, ehPecaInteira, formada, formaEm, SO_COBRA } from '../../src/js/cena/cobra/transicao.js';
+import { avancar, comecar, DURA, ehPecaInteira, formada, formaEm, rolagemDaCabeca, SO_COBRA } from '../../src/js/cena/cobra/transicao.js';
 
 const PAGINAS = JSON.parse(readFileSync(new URL('./paginas-da-cobra.json', import.meta.url), 'utf8'));
 const ANEIS = 210;
@@ -69,7 +69,7 @@ test('nada pula: passos de 1/60 s mudam pouco cada valor', () => {
   }
 });
 
-test('o relógio: entra em 1,9 s, rolar apressa, pausa segura, fecha em 1,5 s e reabre em 0,45 s', () => {
+test('o relógio: entra em 1,9 s, rolar apressa, pausa segura, fecha em 2,3 s e reabre em 0,9 s', () => {
   const passos = (estado, extra) => {
     let [n, e] = [0, estado];
     while (n < 200) {
@@ -83,14 +83,30 @@ test('o relógio: entra em 1,9 s, rolar apressa, pausa segura, fecha em 1,5 s e 
   perto(passos({ entrada: 0, fecho: 0 }), 38, 1);
   assert.ok(passos({ entrada: 0, fecho: 0 }, { rolagem: 80 }) <= 6);
   assert.equal(passos({ entrada: 0.5, fecho: 0.5 }, { pausado: true, chegou: true }), 0);
-  perto(passos({ entrada: DURA, fecho: 0 }, { chegou: true }), 30, 1);
-  perto(passos({ entrada: DURA, fecho: 1 }), 9, 1);
+  perto(passos({ entrada: DURA, fecho: 0 }, { chegou: true }), 46, 1);
+  perto(passos({ entrada: DURA, fecho: 1 }), 18, 1);
 });
 
 test('pausada, o fim da página já mostra o logo pronto, e subir devolve a cobra inteira', () => {
   const pausada = { ...andar, pausado: true };
   assert.equal(avancar({ entrada: DURA, fecho: 0 }, { ...pausada, chegou: true }).fecho, 1);
   assert.equal(avancar({ entrada: DURA, fecho: 1 }, pausada).fecho, 0);
+});
+
+test('ao subir, a cabeça espera no fim do rolo até o logo voltar a ser cobra', () => {
+  assert.equal(rolagemDaCabeca({ fecho: 0.4 }, { rolagem: 500, fim: 900 }), 900);
+  assert.equal(rolagemDaCabeca({ fecho: 0 }, { rolagem: 500, fim: 900 }), 500);
+  assert.equal(rolagemDaCabeca({ fecho: 1 }, { rolagem: 950, fim: 900 }), 950);
+  // Com o logo já fora da tela ninguém vê a reabertura: ela não segura a cabeça.
+  assert.equal(avancar({ entrada: DURA, fecho: 1 }, { ...andar, longe: 1 }).fecho, 0);
+  assert.ok(avancar({ entrada: DURA, fecho: 1 }, { ...andar, longe: 0.5 }).fecho > 0.9);
+});
+
+test('no fecho, a cabeça só some depois que o pescoço já entrou no bloco', () => {
+  for (let fecho = 0; fecho <= 1; fecho += 0.01) {
+    const { pronta, abertura } = formaEm({ entrada: DURA, fecho }, cena);
+    if (pronta <= 0.02) assert.ok(abertura(1) < 0.1, `pescoço aberto em ${fecho}`);
+  }
 });
 
 test('quem chega já rolado, ou rola logo, não espera a entrada', () => {

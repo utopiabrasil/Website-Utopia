@@ -11,7 +11,7 @@ import { CABECA, suave } from './cobra/rolo.js';
 import { criarObjetosDaAbertura } from './cobra/objetos-cena.js';
 import { montarRota } from './cobra/roteiro.js';
 import { criarServicos } from './cobra/servicos.js';
-import { avancar, DURA, formaEm } from './cobra/transicao.js';
+import { avancar, DURA, formaEm, rolagemDaCabeca } from './cobra/transicao.js';
 import { criarViva } from './cobra/viva.js';
 import { mostrarBaloes } from './entrada.js';
 import { esperarPlaca, respirar } from './folga.js';
@@ -55,7 +55,7 @@ function criarRota() {
 
 function criarPerseguicao(pedirQuadro) {
   let macio = null;
-  return ({ rolagem, passou, pausado }) => {
+  return ({ passou, pausado }, rolagem) => {
     if (macio === null || pausado) macio = rolagem;
     macio += (rolagem - macio) * (1 - Math.exp(-Math.min(50, passou) / 1000 / ATRASO_S));
     if (Math.abs(rolagem - macio) > 0.5) pedirQuadro();
@@ -66,18 +66,23 @@ function criarPerseguicao(pedirQuadro) {
 
 /** A linha do tempo do fecho (cobra/transicao.js), ligada à rolagem. A entrada do logo saiu da abertura (U-012). */
 function criarTransicao() {
-  let estado = null;
-  return ({ rota, macio, rolagem, altura, passou, pausado }) => {
-    const { heroi, roloFim } = rota;
-    estado ??= { entrada: DURA, fecho: 0 };
-    const antes = estado;
-    const chegou = macio >= roloFim.S1 - FOLGA_DO_FIM;
-    estado = avancar(antes, { dt: Math.min(50, passou) / 1000, rolagem, altura, chegou, pausado });
-    mostrarBaloes();
-    return {
-      forma: formaEm(estado, { rolagem, altura, heroi, roloFim }),
-      andando: !pausado && (chegou ? estado.fecho < 1 : estado.fecho > 0),
-    };
+  let estado = { entrada: DURA, fecho: 0 };
+  return {
+    alvoDaCabeca: ({ roloFim }, { rolagem, pausado }) => (pausado ? rolagem : rolagemDaCabeca(estado, { rolagem, fim: roloFim.S1 })),
+    avancar({ rota, macio, rolagem, altura, passou, pausado }) {
+      const { heroi, roloFim } = rota;
+      const antes = estado;
+      const chegou = Math.min(macio, rolagem) >= roloFim.S1 - FOLGA_DO_FIM;
+      const longe = (roloFim.S1 - rolagem) / altura;
+      estado = avancar(antes, { dt: Math.min(50, passou) / 1000, rolagem, altura, chegou, longe, pausado });
+      mostrarBaloes();
+      return {
+        forma: formaEm(estado, { rolagem, altura, heroi, roloFim }),
+        fechando: !pausado && chegou && estado.fecho < 1,
+        // Também no quadro em que acaba de reabrir: a cabeça ainda precisa sair do rolo.
+        reabrindo: !pausado && !chegou && antes.fecho > 0,
+      };
+    },
   };
 }
 
@@ -134,7 +139,7 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
   const relogio = setTimeout(() => { medir(); pedirQuadro(); }, REMEDIR_MS);
   const perseguir = criarPerseguicao(pedirQuadro);
   const mover = criarMovimento(cobra, luz.uniformes);
-  const transitar = criarTransicao();
+  const transicao = criarTransicao();
   const mostrarServicos = criarVitrine(servicos, medidas);
 
   return {
@@ -142,7 +147,7 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
     atualiza(quadro) {
       const rota = caminho.atual();
       const { rolagem, largura, altura, celular, unidade: u, pausado } = quadro;
-      const macio = perseguir(quadro);
+      const macio = perseguir(quadro, transicao.alvoDaCabeca(rota, quadro));
       const desloca = rota.desloca(rolagem);
       const claroAVista = luz.atualizar({
         rolagem, altura, celular, tw: rota.tw, lerPreso: quadro.caixaPresa,
@@ -154,9 +159,9 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
         ...cobraViva, nuca: rota.tw * CABECA * 0.72,
         desloca, tempo: quadro.tempo / 1000, pausado, largura, altura, u, celular,
       };
-      const { forma, andando } = transitar({ ...quadro, rota, macio });
+      const { forma, fechando, reabrindo } = transicao.avancar({ ...quadro, rota, macio });
       const naTela = mover({ ...rota, trilha: viva.trilha(), comprimento }, pose, forma, claroAVista);
-      if (andando && naTela) pedirQuadro();
+      if (reabrindo || (fechando && naTela)) pedirQuadro();
       const partes = [
         naTela,
         fundo.atualizar({ ...quadro, rota, desloca, macio, entrada: quadro.tempo / 1000 }),

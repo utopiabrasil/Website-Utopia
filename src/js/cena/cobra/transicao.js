@@ -7,8 +7,8 @@ import { suave } from './rolo.js';
 export const DURA = 1.9;
 export const LINGUA = 1.55;
 const FORMADA = 1.45;
-const FECHA_EM = 1.5;
-const REABRE_EM = 0.45;
+const FECHA_EM = 2.3;
+const REABRE_EM = 0.9;
 
 const passo = (v, de, dura) => suave(limita((v - de) / dura));
 
@@ -22,28 +22,34 @@ export const SO_COBRA = Object.freeze({ lugar: null, alisa: false, angulo: 0, ec
 /** Quem chega com a página já rolada não vê a entrada. */
 export const comecar = (rolagem, altura) => ({ entrada: rolagem > altura * 0.04 ? DURA : 0, fecho: 0 });
 
-/** `dt` em segundos; `chegou`: a cabeça alcançou o fim da página. */
-export function avancar({ entrada, fecho }, { dt, rolagem, altura, chegou, pausado }) {
+/** Telas acima do fim em que o logo já saiu de vista: não há o que mostrar reabrindo. */
+const FORA_DE_VISTA = 0.9;
+
+/** Até onde a cabeça vai: enquanto há logo ela espera no fim do rolo (`fim`), senão ele se desmancharia antes de reabrir. */
+export const rolagemDaCabeca = ({ fecho }, { rolagem, fim }) => (fecho > 0 ? Math.max(rolagem, fim) : rolagem);
+
+/** `dt` em segundos; `chegou`: a cabeça alcançou o fim da página; `longe`: telas entre a página e esse fim. */
+export function avancar({ entrada, fecho }, { dt, rolagem, altura, chegou, longe = 0, pausado }) {
   // Na pausa nada anda, mas quem rola até o fim acha o logo pronto, e quem sobe acha a cobra inteira.
   if (pausado) return { entrada, fecho: chegou ? fecho || 1 : 0 };
   // Quem rola no meio da entrada não espera: ela se completa bem mais depressa.
   const pressa = 1 + 6 * limita(rolagem / (altura * 0.1));
   return {
     entrada: Math.min(DURA, entrada + dt * pressa),
-    fecho: limita(fecho + (chegou ? dt / FECHA_EM : -dt / REABRE_EM)),
+    fecho: longe > FORA_DE_VISTA ? 0 : limita(fecho + (chegou ? dt / FECHA_EM : -dt / REABRE_EM)),
   };
 }
 
 export const formada = ({ entrada }, rolagem, altura) => entrada >= FORMADA || rolagem > altura * 0.01;
 
-/** A cabeça entra, os sulcos fecham dela até o rabo, e o bloco vira de lado. */
+/** Os sulcos fecham da cabeça ao rabo, ela afunda no bloco junto com o pescoço (antes, ele ficaria de ponta aberta), e o bloco vira de lado. */
 const fechando = (f, lugar) => ({
   lugar,
   alisa: false,
-  angulo: passo(f, 0.42, 0.58),
+  angulo: passo(f, 0.5, 0.5),
   eco: 0,
-  abertura: (p) => 1 - passo(f, 0.16 + 0.3 * (1 - p), 0.36),
-  pronta: 1 - passo(f, 0, 0.25),
+  abertura: (p) => 1 - passo(f, 0.06 + 0.06 * (1 - p), 0.5 + 0.08 * (1 - p)),
+  pronta: 1 - passo(f, 0.1, 0.42),
   olhar: 1 - limita(f / 0.15),
 });
 
