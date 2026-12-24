@@ -117,7 +117,7 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
       const macio = perseguir(quadro, transicao.alvoDaCabeca(rota, quadro));
       const desloca = rota.desloca(rolagem);
       const claroAVista = luz.atualizar({
-        rolagem, altura, tw: rota.tw,
+        rolagem, altura,
         densidade: renderer.getPixelRatio(), alturaDaTela: renderer.domElement.height,
       });
       const viva = caminho.viva();

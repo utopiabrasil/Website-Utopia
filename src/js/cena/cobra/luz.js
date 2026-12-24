@@ -5,7 +5,7 @@ const CLAROS = ['.quem', '.clientes', '.chamada', '.mundo.bq'];
 
 export function criarLuz() {
   const uniformes = criarUniformes();
-  const { uTela, uClaro, uTras } = uniformes;
+  const { uTela, uClaro } = uniformes;
   const claros = CLAROS.map((s) => document.querySelector(s));
   let lugares = [];
 
@@ -18,12 +18,10 @@ export function criarLuz() {
     uniformes,
     medir() { lugares = claros.map(naPagina); },
     /** Devolve se há bloco claro à vista. */
-    atualizar({ rolagem, altura, tw, densidade, alturaDaTela }) {
+    atualizar({ rolagem, altura, densidade, alturaDaTela }) {
       const aVista = (b) => b.y - rolagem < altura && b.y + b.h - rolagem > 0;
       uTela.value.set(1 / densidade, alturaDaTela);
       lugares.forEach((b, i) => uClaro.value[i].set(b.x0, b.y - rolagem, b.x1, b.y - rolagem + b.h));
-      const bq = lugares.at(-1);
-      uTras.value.set(bq.x0, bq.y - rolagem - 12, bq.x1, bq.y - rolagem + tw * 2.4);
       return lugares.some(aVista);
     },
   };

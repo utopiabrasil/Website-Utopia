@@ -1,4 +1,4 @@
-// Materiais da cobra: verniz verde no escuro e preto no claro. Some debaixo do bloco por onde mergulha.
+// Materiais da cobra: verniz verde no escuro e preto no claro.
 import { Color, MeshPhysicalMaterial, Vector2, Vector3, Vector4 } from 'three';
 import { CENTRO, CHANFRO } from './bloco.js';
 
@@ -10,7 +10,6 @@ const caixas = (n) => ({ value: Array.from({ length: n }, () => new Vector4()) }
 export const criarUniformes = () => ({
   uTela: { value: new Vector2(1, 1) },
   uClaro: caixas(MAX_CLAROS),
-  uTras: { value: new Vector4() },
   /** Escamas: quanto aparecem, o comprimento do corpo em grossuras e a grossura em unidades da cena. */
   uPele: { value: 1 },
   uCorpo: { value: 30 },
@@ -23,10 +22,10 @@ export const criarUniformes = () => ({
 });
 
 const COMUM = `
-uniform vec2 uTela; uniform vec4 uClaro[${MAX_CLAROS}]; uniform vec4 uTras;
+uniform vec2 uTela; uniform vec4 uClaro[${MAX_CLAROS}];
 uniform vec3 uChao; uniform float uPele; uniform float uCorpo; uniform float uRelevo;
 uniform vec2 uLuz;
-varying float vTras; varying float vTom; varying float vJunto; varying vec4 vPele; varying vec2 vLugar;
+varying float vTom; varying float vJunto; varying vec4 vPele; varying vec2 vLugar;
 float dentro(vec4 r, vec2 p) { vec2 a = step(r.xy, p) * step(p, r.zw); return a.x * a.y; }
 vec2 pixelDaTela() { return vec2(gl_FragCoord.x, uTela.y - gl_FragCoord.y) * uTela.x; }
 float noClaro(vec2 px) {
@@ -34,7 +33,6 @@ float noClaro(vec2 px) {
   for (int i = 0; i < ${MAX_CLAROS}; i++) claro = max(claro, dentro(uClaro[i], px));
   return claro;
 }
-bool escondida(vec2 px) { return vTras > 0.5 && dentro(uTras, px) > 0.5; }
 `;
 
 // A pele, ponto a ponto na tela, sem textura: escamas em losango, um desenho escuro nas costas e, num dos flancos,
@@ -88,7 +86,6 @@ const LUZ = `
 
 const COR = `#include <color_fragment>
   vec2 px = pixelDaTela();
-  if (escondida(px)) discard;
   float claro = noClaro(px);
   diffuseColor.rgb = mix(uEscuro, uNoClaro, claro) * vTom;
   ${ESCAMAS}`;
@@ -103,13 +100,13 @@ const BORDA = `#include <normal_fragment_maps>
 
 const SOMBRA = `#include <color_fragment>
   vec2 px = pixelDaTela();
-  if (escondida(px) || noClaro(px) < 0.5) discard;`;
+  if (noClaro(px) < 0.5) discard;`;
 
 function ajustarVertices(shader) {
-  shader.vertexShader = `attribute float aTras; attribute vec2 aFace; attribute vec4 aPele; uniform float uDesliza;
-varying float vTras; varying float vTom; varying float vJunto; varying vec4 vPele; varying vec2 vLugar;\n${
+  shader.vertexShader = `attribute vec2 aFace; attribute vec4 aPele; uniform float uDesliza;
+varying float vTom; varying float vJunto; varying vec4 vPele; varying vec2 vLugar;\n${
     shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
-vTras = aTras; vTom = aFace.x; vJunto = aFace.y; vPele = aPele; vLugar = position.xy;
+vTom = aFace.x; vJunto = aFace.y; vPele = aPele; vLugar = position.xy;
 if (aPele.x == 0.0 && aPele.y > 0.5) transformed.x += uDesliza * aPele.w;`)}`;
 }
 

@@ -59,10 +59,10 @@ function quemSomos({ na, ver, fora }, { quem, alvoQuem: a }) {
   na(ver(a.cy, 0.52), a.x + a.w * 0.86, a.cy + a.h * 0.14);
 }
 
-/** Mergulha por baixo do papel e leva o pedido de cena em cena. */
+/** Passa por cima da borda do papel e leva o pedido de cena em cena. */
 function butequim({ na, ver, W, tw }, { bq, cenas, movel }) {
   na(ver(bq.y, 0.82), W * 0.84, bq.y - tw * 3);
-  na(ver(bq.y, 0.6), W * 0.9, bq.y + tw * 3.2, { tras: 1 });
+  na(ver(bq.y, 0.6), W * 0.9, bq.y + tw * 3.2);
   cenas.forEach((c, i) => {
     const lado = c.cx > W / 2 ? 1 : -1;
     if (movel) {
