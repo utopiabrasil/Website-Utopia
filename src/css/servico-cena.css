@@ -47,6 +47,10 @@ h1 { font-size: clamp(2.25rem, 1.1rem + 5vw, 5.25rem); line-height: 1.02; letter
 .fluxo .saida { align-self: flex-end; width: 86%; background: var(--branco); color: var(--preto); border-radius: var(--raio); padding: var(--e3) var(--e4); font-size: 1.0625rem; font-weight: 800; }
 .fluxo .saida ~ .saida { align-self: flex-start; }
 .marcado { background: var(--neon); box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 var(--e2); border-radius: var(--e1); }
+/* rótulo de quem fala e a fonte da resposta */
+.fluxo small { display: block; color: var(--cinza); font-size: .875rem; font-weight: 400; }
+.fluxo .saida small { color: #4d4d4d; }
+.fonte { display: block; margin-top: var(--e3); padding-top: var(--e3); border-top: 1px solid #c9cdc9; font-size: .9375rem; font-weight: 500; }
 .elo { position: relative; height: var(--e6); margin: 0 18%; }
 .elo::before, .elo::after { content: ""; box-sizing: border-box; position: absolute; border: 0 solid var(--neon); }
 .elo::before { left: 0; top: 0; width: 50%; height: calc(50% + var(--tubo) / 2); border-left-width: var(--tubo); border-bottom-width: var(--tubo); border-bottom-left-radius: var(--e5); }
