@@ -27,15 +27,18 @@ function opcoes(a, b, d) {
   return saida;
 }
 
-const arco = ({ x, y, g }, sentido, v, raio) => {
-  const fim = g + (sentido * v) / raio;
-  return {
-    x: x + sentido * raio * (Math.sin(fim) - Math.sin(g)),
-    y: y - sentido * raio * (Math.cos(fim) - Math.cos(g)),
-    g: fim,
+// Seno e cosseno da saída são contados uma vez por trecho: a rota tem milhares de pontos e o celular sente cada conta.
+const arco = ({ x, y, g }, sentido, raio) => {
+  const [seno, cosseno, volta] = [Math.sin(g), Math.cos(g), sentido * raio];
+  return (v) => {
+    const fim = g + (sentido * v) / raio;
+    return { x: x + volta * (Math.sin(fim) - seno), y: y - volta * (Math.cos(fim) - cosseno), g: fim };
   };
 };
-const reta = ({ x, y, g }, v) => ({ x: x + Math.cos(g) * v, y: y + Math.sin(g) * v, g });
+const reta = ({ x, y, g }) => {
+  const [seno, cosseno] = [Math.sin(g), Math.cos(g)];
+  return (v) => ({ x: x + cosseno * v, y: y + seno * v, g });
+};
 
 /** Pontos de `de` até `ate`, a cada `passo` pixels mais ou menos (o passo se ajusta para a conta fechar). O primeiro não vem. */
 export function curvar(de, ate, raio, passo) {
@@ -45,12 +48,16 @@ export function curvar(de, ate, raio, passo) {
   const [s1, s2, t, p, q] = opcoes(giro(de.g - rumo), giro(ate.g - rumo), Math.hypot(dx, dy))
     .reduce((a, b) => (tamanho(b) < tamanho(a) ? b : a));
   const [um, dois, total] = [t * raio, (t + p) * raio, (t + p + q) * raio];
-  const fimDoArco = arco(de, s1, um, raio);
-  const fimDaReta = reta(fimDoArco, dois - um);
+  const primeiro = arco(de, s1, raio);
+  const fimDoArco = primeiro(um);
+  const meio = reta(fimDoArco);
+  const ultimo = arco(meio(dois - um), s2, raio);
   const n = Math.max(1, Math.round(total / passo));
-  return Array.from({ length: n }, (_, i) => {
-    const v = ((i + 1) / n) * total;
-    if (v <= um) return arco(de, s1, v, raio);
-    return v <= dois ? reta(fimDoArco, v - um) : arco(fimDaReta, s2, v - dois, raio);
-  });
+  const pontos = [];
+  for (let i = 1; i <= n; i += 1) {
+    const v = (i / n) * total;
+    if (v <= um) pontos.push(primeiro(v));
+    else pontos.push(v <= dois ? meio(v - um) : ultimo(v - dois));
+  }
+  return pontos;
 }

@@ -3,7 +3,7 @@ import {
   AmbientLight, BackSide, Color, DirectionalLight, DoubleSide, HalfFloatType, LinearSRGBColorSpace, Mesh,
   MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, WebGLRenderTarget,
 } from 'three';
-import { esperarPlaca } from '../folga.js';
+import { esperarPlaca, respirar } from '../folga.js';
 
 const LADO_DO_REFLEXO = 128;
 // largura, altura, lugar (x, y, z), cor e força
@@ -32,6 +32,7 @@ async function prepararProgramas(renderer, forno, sala) {
   ensaio.add(...materiais.map((material) => new Mesh(material.isShaderMaterial ? semNormais : folha, material)));
   const alvo = new WebGLRenderTarget(1, 1, { type: HalfFloatType, colorSpace: LinearSRGBColorSpace, depthBuffer: false });
   renderer.setRenderTarget(alvo);
+  await respirar();
   const prontos = renderer.compileAsync(ensaio, new PerspectiveCamera());
   renderer.setRenderTarget(null);
   await prontos;

@@ -39,6 +39,15 @@ function criarRota() {
   return {
     atual: () => rota,
     viva: () => viva,
+    /** A primeira medida, em partes: a página segue livre entre elas. Se ela mudar no meio, a próxima `medir` refaz. */
+    async montar() {
+      const p = lerPagina();
+      assinatura = assinaturaDaPagina();
+      await respirar();
+      rota = montarRota(p);
+      await respirar();
+      acordarCobra(p);
+    },
     medir() {
       if (assinaturaDaPagina() === assinatura) return;
       const p = lerPagina();
@@ -78,7 +87,7 @@ function percorrer(cena, fazer) {
 
 export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro }) {
   const luz = criarLuz();
-  const cobra = criarCobra(luz.uniformes, ehCelular(innerWidth));
+  const cobra = await criarCobra(luz.uniformes, ehCelular(innerWidth));
   await respirar();
   const letras = criarSombraDasLetras();
   const servicos = criarServicos();
@@ -101,7 +110,7 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
   luz.medir();
   letras.medir();
   await respirar();
-  caminho.medir();
+  await caminho.montar();
   await respirar();
   const relogio = setTimeout(() => { medir(); pedirQuadro(); }, REMEDIR_MS);
   const perseguir = criarPerseguicao(pedirQuadro);

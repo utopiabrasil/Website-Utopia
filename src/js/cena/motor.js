@@ -8,6 +8,8 @@ import { tetoDeDensidade } from './regras.js';
 
 function criarPalco({ PALCO }, tela, contexto, sinal) {
   const renderer = new WebGLRenderer({ canvas: tela, context: contexto, alpha: true, stencil: true });
+  // Pergunta à placa que o three guarda. Feita agora ela está livre; feita no meio do preparo, a página para até ela responder.
+  renderer.capabilities.getMaxAnisotropy();
   const cena = new Scene();
   const camera = new PerspectiveCamera(PALCO.fov, 1, PALCO.perto, PALCO.longe);
   camera.position.z = PALCO.distancia;

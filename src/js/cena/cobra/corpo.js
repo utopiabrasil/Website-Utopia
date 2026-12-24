@@ -3,6 +3,7 @@ import {
   BufferAttribute, BufferGeometry, DoubleSide, DynamicDrawUsage, Group, Mesh, MeshBasicMaterial, NotEqualStencilFunc,
   ReplaceStencilOp, SphereGeometry,
 } from 'three';
+import { respirar } from '../folga.js';
 import { criarCranio } from './cranio.js';
 import { criarFace, porFace } from './face.js';
 import { pecaInteira } from './peca.js';
@@ -128,13 +129,16 @@ function criarSombra(geometria, uniformes) {
   return sombra;
 }
 
-export function criarCobra(uniformes, celular) {
+/** Uma peça por vez, com a página livre entre elas: juntas elas prendem a tela de um celular. */
+export async function criarCobra(uniformes, celular) {
   const aneis = celular ? ANEIS.celular : ANEIS.computador;
   const pele = pintar(criarVerniz({ emissive: 0x00471a }), uniformes, VERDE_E_PRETO);
   const tubo = vestir(criarTubo(aneis), aneis);
   const { corpo, mostrarAvesso } = criarCorpo(tubo, pele);
   const { ecos, solto } = criarEcos(tubo, aneis);
+  await respirar();
   const peca = new Mesh(pecaInteira(), pele);
+  await respirar();
   const sombra = criarSombra(tubo, uniformes);
   const olhos = criarOlhos(uniformes);
   const lingua = criarLingua(uniformes);

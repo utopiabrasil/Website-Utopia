@@ -113,7 +113,7 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
   const objetos = await OBJETOS[document.querySelector('main').dataset.obra]();
   const { CENAS, QUANTAS } = objetos;
   const luz = criarLuz();
-  const cobra = criarCobra(luz.uniformes, ehCelular(innerWidth));
+  const cobra = await criarCobra(luz.uniformes, ehCelular(innerWidth));
   await respirar();
   const letras = criarSombraDasLetras(TEXTOS);
   const ator = criarPecas(QUANTAS);
