@@ -198,9 +198,9 @@
 .anima .chamada { position: relative; overflow-x: clip; }
 .tem3d .chamada__simbolo { opacity: 0; }
 /* o logo do fim só se mexe com o 3D: sem ele, não há o que pausar */
-.anima .chamada > .pausa--fim { display: none; position: absolute; top: auto; right: auto; bottom: var(--e6); left: 50%; translate: -50% 0; }
+.anima .chamada > .pausa--fim { display: none; position: absolute; top: auto; right: auto; bottom: var(--e6); left: 50%; translate: -50% 0; background: none; color: var(--preto); border-color: var(--preto); }
 .tem3d .chamada > .pausa--fim { display: block; }
-@media (min-width: 900px) { .anima .chamada > .pausa--fim { left: auto; right: var(--margem); translate: none; } }
+@media (min-width: 900px) { .anima .chamada > .pausa--fim { top: var(--e8); bottom: auto; left: auto; right: var(--margem); translate: none; } }
 
 /* passagem para o Colibri: a noite sobe em meia-lua sobre o papel */
 .anima .co::before {
