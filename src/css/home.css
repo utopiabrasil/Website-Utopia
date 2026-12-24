@@ -29,13 +29,13 @@ h1 { font-size: clamp(2.375rem, 11.4vw, 3.5rem); line-height: 1.02; letter-spaci
 
 .maquininha { position: relative; flex: 1; min-height: 300px; }
 .alvo--abertura { position: absolute; inset: -2% -16% 0 -6%; container-type: size; }
-/* --r é o raio da meia-lua. A foto do logo 3D e o 3D, que mede esta caixa, têm sempre o mesmo tamanho */
+/* --r é o raio do logo. A imagem parada e o 3D, que mede esta caixa, têm sempre o mesmo tamanho */
 .marca {
   --r: min(180.6px, 25.8vw, 30.76cqw, 43.4cqh);
   position: absolute; left: 50%; top: 50%; width: calc(var(--r) * 2.9592); translate: -50% -50%; aspect-ratio: 2.9592 / 2;
 }
-/* a caixa é o logo de frente; a foto, de lado e com as cópias escuras, passa dela */
-.marca img { position: absolute; left: -2.38%; top: -11%; width: 115.57%; max-width: none; height: 111%; }
+/* a imagem parada é o objeto de "negócio" (U-012) e passa 15% da caixa em cima e embaixo */
+.marca img { position: absolute; left: 0; top: -15%; width: 100%; max-width: none; height: 130%; }
 @media (max-width: 899px) and (min-height: 561px) { .marca { --r: min(180.6px, 25.8vw, 30.76cqw, 43.4cqh, max(95.6px, 15.65svh)); } }
 .balao {
   position: absolute; max-width: 62%; padding: var(--e2) var(--e4);

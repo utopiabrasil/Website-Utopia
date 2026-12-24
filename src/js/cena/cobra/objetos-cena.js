@@ -41,8 +41,9 @@ export function criarObjetosDaAbertura({ medidas, sinal, pedirQuadro }) {
       if (!grupo.visible) return false;
       const dt = Math.min(50, passou) / 1000;
       if (pedido !== para) [de, para, k] = [para, pedido, 0];
-      // Em pausa a troca termina na hora: o objeto fica igual à palavra na tela.
-      k = pausado ? 1 : limita(k + dt / TROCA_S);
+      // Em pausa, ou com o laço parado (passou = 0), a troca termina na hora: o objeto fica igual à palavra.
+      // Sem pedir quadro a cada passo: o laço já roda com a abertura à vista, a 30 por segundo no celular.
+      k = pausado || (!passou && k === 0) ? 1 : limita(k + dt / TROCA_S);
       if (!pausado) relogio += dt;
       const { x, y } = ponto(lugar.esquerda + lugar.largura / 2, lugar.topo + lugar.altura / 2);
       const giro = Math.sin(suave(k) * Math.PI) * 0.3;
@@ -50,7 +51,6 @@ export function criarObjetosDaAbertura({ medidas, sinal, pedirQuadro }) {
       grupo.rotation.set(INCLINA, DE_LADO + Math.sin(relogio * 0.55) * BALANCO + giro, 0);
       grupo.scale.setScalar((raio * u * (celular ? RAIOS_NO_CELULAR : RAIOS_DE_MEIA_ALTURA)) / MEIA_ALTURA);
       aplicar(arranjoDoObjeto(de, para, k));
-      if (k < 1) pedirQuadro();
       return true;
     },
   };

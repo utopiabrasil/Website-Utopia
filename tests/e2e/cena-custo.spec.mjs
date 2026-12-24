@@ -177,7 +177,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
     let maior = { em: Infinity };
     for (let visita = 0; visita < 3 && !(maior.em <= 2500); visita += 1) maior = await visitarEmRedeLenta(browser, baseURL, { width, height });
     process.stdout.write(`[medida] foto da abertura em rede lenta, ${width}: ${maior.em} ms, processador em uso ${carga}%\n`);
-    expect(maior.url).toContain('/logo3d');
+    expect(maior.url).toContain('/abre');
     expect(maior.em).toBeLessThanOrEqual(2500);
   });
 }
