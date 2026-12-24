@@ -15,6 +15,7 @@
 - 24/12/2026: teste que cobra a foto da abertura em até 2,5 s com rede e processador lentos, em 390 e 1440. [U-011](docs/handoffs/2026-12-24-u011-entrada-no-site.md)
 
 ### Alterado
+- 24/12/2026: página não encontrada no desenho das páginas de serviço, com a cobra em imagem parada. [U-007](docs/handoffs/2026-12-24-u007-404.md)
 - 24/12/2026: barra do topo flutuante, de vidro, em todas as páginas; quem pede menos transparência ou mais contraste vê o fundo quase sólido. [U-016](docs/handoffs/2026-12-24-u016-barra-vidro.md)
 - 24/12/2026: as seis páginas de serviço no desenho novo, com os textos aprovados, o cabeçalho e o rodapé da home e uma mensagem pronta do WhatsApp por página. [U-007](docs/handoffs/2026-12-24-u007-paginas.md)
 - 23/12/2026: WhatsApp do site passa para (27) 99263-0725 em todos os links. [U-006](docs/handoffs/2026-12-23-u006-whatsapp.md)
