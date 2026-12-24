@@ -3,6 +3,7 @@ import { Matrix4 } from 'three';
 import { criarPose } from './cabeca.js';
 import { limparFace } from './face.js';
 import { girar, poseDoLogo } from './fusao.js';
+import { criarLogoVivo } from './logo-vivo.js';
 import { moldarCorpo } from './molda.js';
 import { ehPecaInteira } from './transicao.js';
 
@@ -30,8 +31,9 @@ function criarMalha(corpo) {
   };
 }
 
-/** A peça inteira e as cópias escuras: só existem enquanto há logo. */
-function criarLogo({ peca, ecos, solto }, { uChao }) {
+/** A peça inteira e as cópias escuras: só existem enquanto há logo. A sombra é da peça quando é ela que aparece. */
+function criarLogo({ peca, ecos, solto, sombra }, { uChao }) {
+  const tubo = sombra.geometry;
   const giro = new Matrix4();
   const vetor = {};
   const porNaPose = (malha, { x, y, raio, escala, desvioX, desvioY }) => {
@@ -41,12 +43,16 @@ function criarLogo({ peca, ecos, solto }, { uChao }) {
   };
   return (pose, forma, inteiro) => {
     peca.visible = inteiro;
+    sombra.geometry = inteiro ? peca.geometry : tubo;
+    sombra.quaternion.identity();
+    sombra.scale.setScalar(1);
+    sombra.position.set(0, 0, 0);
     ecos.forEach((eco) => { eco.visible = pose !== null && forma.eco > 0.001; });
     if (!pose) return;
     const g = pose.giro;
     giro.set(g[0], g[1], g[2], 0, g[3], g[4], g[5], 0, g[6], g[7], g[8], 0, 0, 0, 0, 1);
     uChao.value.copy(girar(pose, 0, -1, 0, vetor));
-    if (inteiro) porNaPose(peca, pose);
+    if (inteiro) [peca, sombra].forEach((malha) => porNaPose(malha, pose));
     ecos.filter((eco) => eco.visible).forEach((eco, i) => {
       // A cópia segue quem está na frente: a peça inteira ou o corpo, que já vem girado e no lugar.
       eco.geometry = inteiro ? peca.geometry : solto;
@@ -64,16 +70,20 @@ function criarLogo({ peca, ecos, solto }, { uChao }) {
 const logoNaTela = ({ lugar }, { R }, { desloca, altura }) => Math.abs(lugar.cy - desloca - altura / 2) < altura / 2 + R * 1.4;
 
 /** Devolve a função do quadro, que diz se a cobra aparece na tela. */
-export function criarMovimento(cobra, uniformes) {
+export function criarMovimento(cobra, uniformes, vivo = criarLogoVivo()) {
   const { grupo, corpo, sombra, aneis, mostrarAvesso } = cobra;
   const { destino, enviar } = criarMalha(corpo);
   const mostrarLogo = criarLogo(cobra, uniformes);
   const posar = criarPose(cobra);
   return (rota, quadro, forma, claroAVista) => {
     const inteiro = ehPecaInteira(forma);
-    // Logo parado e nenhum bloco claro para receber sombra: o corpo não aparece, então não se calcula.
-    const semCorpo = inteiro && !claroAVista;
-    grupo.visible = semCorpo ? logoNaTela(forma, rota, quadro) : moldarCorpo(destino, aneis, rota, quadro, forma);
+    const balanco = vivo(forma, quadro);
+    uniformes.uDesliza.value = inteiro ? balanco.desliza : 0;
+    uniformes.uLuz.value.set(balanco.luzEm, inteiro ? balanco.luz : 0);
+    // Logo inteiro: quem aparece e faz sombra é a peça, então o corpo não se calcula.
+    const semCorpo = inteiro;
+    const comBalanco = forma.lugar ? { ...forma, balanco } : forma;
+    grupo.visible = semCorpo ? logoNaTela(forma, rota, quadro) : moldarCorpo(destino, aneis, rota, quadro, comBalanco);
     if (!grupo.visible) return false;
     if (!semCorpo) enviar(forma);
     // As escamas somem enquanto o corpo vira bloco: o logo é liso.
@@ -82,12 +92,14 @@ export function criarMovimento(cobra, uniformes) {
     uniformes.uRelevo.value = rota.tw * quadro.u;
     corpo.visible = !inteiro;
     mostrarAvesso(forma.lugar !== null);
-    mostrarLogo(forma.lugar && poseDoLogo(forma, rota, quadro), forma, inteiro);
+    mostrarLogo(forma.lugar && poseDoLogo(comBalanco, rota, quadro), forma, inteiro);
     posar(rota, quadro, forma);
     const { tw } = rota;
     sombra.visible = claroAVista;
     sombra.material.opacity = OPACIDADE_DA_SOMBRA * (1 - forma.eco);
-    sombra.position.set(tw * 0.16 * quadro.u, -tw * 0.34 * quadro.u, -tw * quadro.u);
+    sombra.position.x += tw * 0.16 * quadro.u;
+    sombra.position.y -= tw * 0.34 * quadro.u;
+    sombra.position.z -= tw * quadro.u;
     return true;
   };
 }

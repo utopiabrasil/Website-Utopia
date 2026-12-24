@@ -1,6 +1,6 @@
 // Materiais da cobra: verniz verde no escuro e preto no claro. Apaga atrás de texto e some debaixo do bloco por onde mergulha.
 import { Color, MeshPhysicalMaterial, Vector2, Vector3, Vector4 } from 'three';
-import { CHANFRO } from './bloco.js';
+import { CENTRO, CHANFRO } from './bloco.js';
 
 export const MAX_CLAROS = 4;
 export const MAX_TEXTOS = 12;
@@ -17,6 +17,9 @@ export const criarUniformes = () => ({
   uPele: { value: 1 },
   uCorpo: { value: 30 },
   uRelevo: { value: 0.1 },
+  /** O logo do fim em movimento (logo-vivo.js): quanto as meias-luas andaram e a luz da borda (ângulo, força). */
+  uDesliza: { value: 0 },
+  uLuz: { value: new Vector2() },
   /** Para onde aponta a base do logo 3D; gira com ele (movimento.js). */
   uChao: { value: new Vector3(0, -1, 0) },
 });
@@ -24,7 +27,8 @@ export const criarUniformes = () => ({
 const COMUM = `
 uniform vec2 uTela; uniform vec4 uClaro[${MAX_CLAROS}]; uniform vec4 uTexto[${MAX_TEXTOS}]; uniform vec4 uTras;
 uniform vec3 uChao; uniform float uPele; uniform float uCorpo; uniform float uRelevo;
-varying float vTras; varying float vTom; varying float vJunto; varying vec4 vPele;
+uniform vec2 uLuz;
+varying float vTras; varying float vTom; varying float vJunto; varying vec4 vPele; varying vec2 vLugar;
 float dentro(vec4 r, vec2 p) { vec2 a = step(r.xy, p) * step(p, r.zw); return a.x * a.y; }
 float perto(vec4 r, vec2 p) {
   if (r.z <= r.x) return 0.0;
@@ -81,6 +85,14 @@ const RELEVO = `
   float area = dot(passoX, r1);
   normal = normalize(abs(area) * normal - sign(area) * (dFdx(altura) * r1 + dFdy(altura) * r2));`;
 
+// A luz que corre pela borda do logo do fim: o mesmo ponto nas duas meias-luas, que são uma o avesso da outra.
+const LUZ = `
+  if (uLuz.y > 0.0 && vPele.x == 0.0 && vPele.y > 0.5) {
+    vec2 doMeio = (vLugar - vec2(-${CENTRO.toFixed(4)}, 0.5) * vPele.w) * vPele.w;
+    float longe = mod(atan(doMeio.y, doMeio.x) - uLuz.x + 3.14159, 6.28318) - 3.14159;
+    totalEmissiveRadiance += vec3(0.16, 0.85, 0.3) * exp(-longe * longe * 7.0) * vPele.z * uLuz.y;
+  }`;
+
 const COR = `#include <color_fragment>
   vec2 px = pixelDaTela();
   if (escondida(px)) discard;
@@ -104,9 +116,11 @@ const SOMBRA = `#include <color_fragment>
   if (escondida(px) || noClaro(px) < 0.5) discard;`;
 
 function ajustarVertices(shader) {
-  shader.vertexShader = `attribute float aTras; attribute vec2 aFace; attribute vec4 aPele;
-varying float vTras; varying float vTom; varying float vJunto; varying vec4 vPele;\n${
-    shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvTras = aTras; vTom = aFace.x; vJunto = aFace.y; vPele = aPele;')}`;
+  shader.vertexShader = `attribute float aTras; attribute vec2 aFace; attribute vec4 aPele; uniform float uDesliza;
+varying float vTras; varying float vTom; varying float vJunto; varying vec4 vPele; varying vec2 vLugar;\n${
+    shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+vTras = aTras; vTom = aFace.x; vJunto = aFace.y; vPele = aPele; vLugar = position.xy;
+if (aPele.x == 0.0 && aPele.y > 0.5) transformed.x += uDesliza * aPele.w;`)}`;
 }
 
 /** Dá a um material as duas cores da cobra: [no escuro, no claro]. */
@@ -121,7 +135,7 @@ export function pintar(material, uniformes, [escuro, claro]) {
 #ifdef USE_CLEARCOAT
   clearcoatNormal = normalize(mix(clearcoatNormal, normal, 0.35 * pele));
 #endif`)
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance *= (1.0 - claro) * (1.0 - texto) * mix(1.0, vTom * (1.0 - 0.55 * fenda) * (1.0 - 0.5 * mancha + 0.9 * barriga), pele);')}`;
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance *= (1.0 - claro) * (1.0 - texto) * mix(1.0, vTom * (1.0 - 0.55 * fenda) * (1.0 - 0.5 * mancha + 0.9 * barriga), pele);\n${LUZ}`)}`;
   };
   material.customProgramCacheKey = () => 'cobra';
   return material;

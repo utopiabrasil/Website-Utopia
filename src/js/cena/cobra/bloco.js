@@ -18,6 +18,21 @@ const ATRAVES = [1, 1, 1, 0.75, 0.4, 0, -0.4, -0.75, -1, -1, -1, -1, -1, -0.75, 
 const FUNDURA = [0, 0.65, 1, 1, 1, 1, 1, 1, 1, 0.65, 0, -0.65, -1, -1, -1, -1, -1, -1, -1, -0.65];
 const NA_LATERAL = ATRAVES.map((_, j) => [0, 1, 9, 10, 11, 19].includes(j));
 
+/** A face é plana, mas a luz a lê um pouco curva: o reflexo corre em faixa em vez de acender a face inteira de uma vez. */
+const ABAULADO = 0.3;
+
+/** Inclina a normal `n` pela distância (dx, dy) até o meio da meia-lua. A lateral não muda. */
+export function abaular(n, dx, dy) {
+  const peso = ABAULADO * Math.abs(n.nz);
+  const x = n.nx + dx * peso;
+  const y = n.ny + dy * peso;
+  const m = Math.hypot(x, y, n.nz) || 1;
+  n.nx = x / m;
+  n.ny = y / m;
+  n.nz /= m;
+  return n;
+}
+
 /** Clara em cima à esquerda, mais funda embaixo. */
 export const tomDaFace = (u, v) => 1 - 0.42 * limita(0.5 + u * 0.3 - v * 0.8);
 
@@ -93,5 +108,5 @@ export function noBloco(j, anel, saida) {
     saida.nz = Math.sqrt(1 - s * s) * Math.sign(fundura);
   }
   saida.tom = naLateral && d < CHANFRO ? TOM_LADO : tomDaFace(metade * x + CENTRO, metade * y - 0.5);
-  return saida;
+  return abaular(saida, x + metade * CENTRO, y - metade * 0.5);
 }

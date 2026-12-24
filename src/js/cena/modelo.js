@@ -6,6 +6,7 @@ import { criarLampadas, criarReflexo } from './cobra/estudio.js';
 import { criarFundo } from './cobra/fundo.js';
 import { criarLuz } from './cobra/luz.js';
 import { criarMovimento } from './cobra/movimento.js';
+import { criarLogoVivo } from './cobra/logo-vivo.js';
 import { assinaturaDaPagina, lerPagina } from './cobra/pagina.js';
 import { CABECA, suave } from './cobra/rolo.js';
 import { criarObjetosDaAbertura } from './cobra/objetos-cena.js';
@@ -138,7 +139,7 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
   await respirar();
   const relogio = setTimeout(() => { medir(); pedirQuadro(); }, REMEDIR_MS);
   const perseguir = criarPerseguicao(pedirQuadro);
-  const mover = criarMovimento(cobra, luz.uniformes);
+  const mover = criarMovimento(cobra, luz.uniformes, criarLogoVivo(sinal));
   const transicao = criarTransicao();
   const mostrarServicos = criarVitrine(servicos, medidas);
 

@@ -3,9 +3,10 @@ import { ANGULO, noBloco, prepararAnel } from './bloco.js';
 import { porFace } from './face.js';
 
 /** Pose do logo 3D no quadro: meio, tamanho e giro (Euler x, y). Tudo em unidades da cena. */
-export function poseDoLogo({ lugar, angulo }, { R }, { desloca, largura, altura, u, celular }) {
-  const [cx, sx] = [Math.cos(ANGULO.x * angulo), Math.sin(ANGULO.x * angulo)];
-  const [cy, sy] = [Math.cos(ANGULO.y * angulo), Math.sin(ANGULO.y * angulo)];
+export function poseDoLogo({ lugar, angulo, balanco }, { R }, { desloca, largura, altura, u, celular }) {
+  const [gx, gy] = [ANGULO.x * angulo + (balanco?.x ?? 0), ANGULO.y * angulo + (balanco?.y ?? 0)];
+  const [cx, sx] = [Math.cos(gx), Math.sin(gx)];
+  const [cy, sy] = [Math.cos(gy), Math.sin(gy)];
   return {
     x: (lugar.cx - largura / 2) * u,
     y: (altura / 2 - (lugar.cy - desloca)) * u,
