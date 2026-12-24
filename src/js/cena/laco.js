@@ -98,8 +98,9 @@ export function criarLaco({ desenho, estado, parar }) {
       parar('erro', erro);
     }
   };
+  // Aba escondida não pede quadro: ao voltar, visibilitychange acorda o laço.
   function acordar() {
-    if (!id && !encerrado) id = requestAnimationFrame(protegido);
+    if (!id && !encerrado && !document.hidden) id = requestAnimationFrame(protegido);
   }
   return {
     acordar,
