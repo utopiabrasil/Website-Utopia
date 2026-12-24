@@ -20,7 +20,7 @@ export const criarUniformes = () => ({
 const COMUM = `
 uniform vec2 uTela; uniform vec4 uClaro[${MAX_CLAROS}]; uniform vec4 uTexto[${MAX_TEXTOS}]; uniform vec4 uTras;
 uniform vec3 uChao;
-varying float vCorte; varying float vTras; varying float vTom; varying float vJunto;
+varying float vTras; varying float vTom; varying float vJunto;
 float dentro(vec4 r, vec2 p) { vec2 a = step(r.xy, p) * step(p, r.zw); return a.x * a.y; }
 float perto(vec4 r, vec2 p) {
   if (r.z <= r.x) return 0.0;
@@ -33,7 +33,7 @@ float noClaro(vec2 px) {
   for (int i = 0; i < ${MAX_CLAROS}; i++) claro = max(claro, dentro(uClaro[i], px));
   return claro;
 }
-bool escondida(vec2 px) { return vCorte < 0.0 || (vTras > 0.5 && dentro(uTras, px) > 0.5); }
+bool escondida(vec2 px) { return vTras > 0.5 && dentro(uTras, px) > 0.5; }
 `;
 
 const COR = `#include <color_fragment>
@@ -57,9 +57,9 @@ const SOMBRA = `#include <color_fragment>
   if (escondida(px) || noClaro(px) < 0.5) discard;`;
 
 function ajustarVertices(shader) {
-  shader.vertexShader = `attribute float aCorte; attribute float aTras; attribute vec2 aFace;
-varying float vCorte; varying float vTras; varying float vTom; varying float vJunto;\n${
-    shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvCorte = aCorte; vTras = aTras; vTom = aFace.x; vJunto = aFace.y;')}`;
+  shader.vertexShader = `attribute float aTras; attribute vec2 aFace;
+varying float vTras; varying float vTom; varying float vJunto;\n${
+    shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvTras = aTras; vTom = aFace.x; vJunto = aFace.y;')}`;
 }
 
 /** Dá a um material as duas cores da cobra: [no escuro, no claro]. */

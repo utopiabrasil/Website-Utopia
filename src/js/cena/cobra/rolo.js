@@ -9,6 +9,8 @@ const RETO = 5.27 / 59.84 / 2;
 export const GROSSURA = 0.315;
 /** Comprimento da cabeça, em grossuras do corpo. */
 export const CABECA = 1.62;
+/** A meia-lua de cima sobe e a de baixo desce para as curvas caberem inteiras, sem cruzar as da outra. No logo 3D elas se juntam. */
+export const SOBE = 0.33;
 const [FORA, MEIO, DENTRO] = [0, 0.333, 0.666].map((recuo) => 1 - GROSSURA / 2 - recuo);
 const JUNTOS = 0.008;
 
@@ -20,10 +22,10 @@ const arco = (r, n = 48, ate = Math.PI) => Array.from({ length: n + 1 }, (_, i) 
   const a = (i / n) * ate;
   return [-CENTRO + (a <= Math.PI / 2 ? RETO : -RETO) + r * Math.cos(a), r * Math.sin(a)];
 });
-/** Dobra na base, entre uma volta e a seguinte: passa um pouco da linha e o corte acerta. */
-const dobra = (de, para) => Array.from({ length: 13 }, (_, i) => {
-  const a = (i / 12) * Math.PI;
-  return [de + ((para - de) * (1 - Math.cos(a))) / 2, -Math.sin(a) * 0.07];
+/** Curva em U entre uma volta e a seguinte: meio círculo abaixo da base, sem corte. No logo 3D ela vira a base reta. */
+const dobra = (de, para) => Array.from({ length: 17 }, (_, i) => {
+  const a = (i / 16) * Math.PI;
+  return [de + ((para - de) * (1 - Math.cos(a))) / 2, (-Math.sin(a) * Math.abs(para - de)) / 2];
 });
 /** Curva de quatro pontos, para as passagens. */
 const curva = (q) => Array.from({ length: 33 }, (_, i) => {
@@ -34,9 +36,14 @@ const curva = (q) => Array.from({ length: 33 }, (_, i) => {
 });
 const inverte = (pontos) => [...pontos].reverse();
 const gira = (pontos) => pontos.map(([x, y]) => [-x, -y]);
+const erguer = (pontos, h) => pontos.map(([x, y]) => [x, y + h]);
 
 const nada = () => 0;
 const sempre = (v) => () => v;
+/** A passagem vai por trás das curvas. A descida começa já no fim da volta de fora, para não fazer degrau. */
+const FUNDA = 0.26;
+const DESCIDA = 0.22;
+const descida = (k) => -suave(limita(k)) * DESCIDA;
 
 // Onde cada ponto fica no logo 3D (U-011): [raio, ângulo, sentido]. Cada volta é um terço cheio da meia-lua; as dobras viram a base reta.
 const volta = (r, sentido, ate = Math.PI) => (k) => [r, sentido > 0 ? ate * k : ate * (1 - k), sentido];
@@ -56,27 +63,27 @@ function trechos() {
     [dobra(direita(DENTRO), direita(MEIO)), naBase(DENTRO, MEIO, 0, -1)],
     [arco(MEIO), volta(MEIO, 1)],
     [dobra(esquerda(MEIO), esquerda(FORA)), naBase(MEIO, FORA, Math.PI, 1)],
-    [inverte(arco(FORA)), volta(FORA, -1)],
-  ].map(([pontos, noLogo]) => ({ pontos: gira(pontos), lado: sempre(-1), noLogo }));
-  // Passa de uma meia-lua para a outra por baixo das voltas, e afina depois que a cabeça já passou.
+    [inverte(arco(FORA)), volta(FORA, -1), (t) => descida((t - 0.6) / 0.4)],
+  ].map(([pontos, noLogo, z]) => ({ pontos: erguer(gira(pontos), -SOBE), lado: sempre(-1), noLogo, z }));
+  // Passa de uma meia-lua para a outra por baixo das curvas, e afina de leve, sem degrau, depois que a cabeça já passou.
   const [a, b] = [-direita(FORA), direita(FORA)];
   const passagem = {
-    pontos: curva([[a, 0], [a, 0.24], [b, -0.24], [b, 0]]),
+    pontos: curva([[a, -SOBE], [a, 0.12], [b, -0.12], [b, SOBE]]),
     lado: (t) => (t < 0.5 ? -1 : 1),
     noLogo: (t) => [FORA, 0, t < 0.5 ? -1 : 1],
-    z: (t) => -(Math.max(0, Math.sin(t * Math.PI)) ** 0.3) * 0.26,
-    fino: (t) => limita(Math.sin(t * Math.PI) * 4),
+    z: (t) => -DESCIDA - suave(limita(Math.sin(t * Math.PI))) * (FUNDA - DESCIDA),
+    fino: (t) => suave(limita(Math.sin(t * Math.PI))) * 0.12,
   };
   const miolo = arco(DENTRO, 24, Math.PI / 2);
   const emCima = [
-    [arco(FORA), volta(FORA, 1)],
+    [arco(FORA), volta(FORA, 1), (t) => descida((0.4 - t) / 0.4)],
     [dobra(esquerda(FORA), esquerda(MEIO)), naBase(FORA, MEIO, Math.PI, 1)],
     [inverte(arco(MEIO)), volta(MEIO, -1)],
     [dobra(direita(MEIO), direita(DENTRO)), naBase(MEIO, DENTRO, 0, -1)],
     [miolo, volta(DENTRO, 1, Math.PI / 2)],
-  ].map(([pontos, noLogo]) => ({ pontos, lado: sempre(1), noLogo }));
+  ].map(([pontos, noLogo, z]) => ({ pontos: erguer(pontos, SOBE), lado: sempre(1), noLogo, z }));
   // O pescoço sobe por cima das voltas e a cabeça descansa dentro da meia-lua.
-  const subida = curva([miolo.at(-1), [-0.72, DENTRO], [-0.9, 0.2], [-0.92, 0.52]]);
+  const subida = curva(erguer([miolo.at(-1), [-0.72, DENTRO], [-0.9, 0.2], [-0.92, 0.52]], SOBE));
   const pescoco = {
     pontos: subida,
     lado: sempre(1),
@@ -86,7 +93,7 @@ function trechos() {
   return [...embaixo, passagem, ...emCima, pescoco];
 }
 
-/** Cada ponto: x, y para cima, z para quem olha, de que meia-lua é (para o corte reto da base), quanto pode afinar e o lugar no logo 3D (br, ba, bs). */
+/** Cada ponto: x, y para cima, z para quem olha, de que meia-lua é (para o logo 3D), quanto pode afinar e o lugar no logo 3D (br, ba, bs). */
 export function rolo() {
   const saida = [];
   trechos().forEach(({ pontos, lado, noLogo, z = nada, fino = nada }, camada) => {
