@@ -26,7 +26,7 @@ const todos = (aneis) => Array.from({ length: aneis }, (_, i) => i);
 function criarTubo(aneis) {
   const geometria = new BufferGeometry();
   const vertices = aneis * LADOS;
-  [['position', 3], ['normal', 3], ['aCorte', 1], ['aTras', 1]].forEach(([nome, itens]) => {
+  [['position', 3], ['normal', 3], ['aTras', 1]].forEach(([nome, itens]) => {
     geometria.setAttribute(nome, new BufferAttribute(new Float32Array(vertices * itens), itens).setUsage(DynamicDrawUsage));
   });
   geometria.setAttribute('aFace', new BufferAttribute(criarFace(vertices), 2, true).setUsage(DynamicDrawUsage));
@@ -84,10 +84,9 @@ function criarCranio() {
   return geometria;
 }
 
-/** Peça que nunca é cortada pela base do logo. */
-function semCorte(geometria) {
+/** Peça solta (cabeça, olho, língua), com os mesmos atributos do corpo: nunca passa por trás e tem cor cheia. */
+function solta(geometria) {
   const n = geometria.attributes.position.count;
-  geometria.setAttribute('aCorte', new BufferAttribute(new Float32Array(n).fill(1), 1));
   geometria.setAttribute('aTras', new BufferAttribute(new Float32Array(n), 1));
   geometria.setAttribute('aFace', new BufferAttribute(criarFace(n), 2, true));
   return geometria;
@@ -103,12 +102,12 @@ function criarLingua(uniformes) {
   const geometria = new BufferGeometry();
   geometria.setAttribute('position', new BufferAttribute(new Float32Array(LINGUA), 3));
   const material = pintar(new MeshBasicMaterial({ transparent: true, side: DoubleSide }), uniformes, [0xf5f5f5, 0x060807]);
-  return new Mesh(semCorte(geometria), material);
+  return new Mesh(solta(geometria), material);
 }
 
 function criarOlhos(uniformes) {
   const material = pintar(criarVerniz({ roughness: 0.12, clearcoatRoughness: 0.02 }), uniformes, [0x040504, 0x00ff41]);
-  const bola = semCorte(new SphereGeometry(1, 16, 12));
+  const bola = solta(new SphereGeometry(1, 16, 12));
   return [1, -1].map((lado) => {
     const olho = new Mesh(bola, material);
     olho.position.set(-0.56 * CABECA + 0.12, lado * 0.36, 0.25);
@@ -139,7 +138,7 @@ export function criarCobra(uniformes, celular) {
   const olhos = criarOlhos(uniformes);
   const lingua = criarLingua(uniformes);
   const cabeca = new Group();
-  cabeca.add(new Mesh(semCorte(criarCranio()), pele), ...olhos, lingua);
+  cabeca.add(new Mesh(solta(criarCranio()), pele), ...olhos, lingua);
   const grupo = new Group();
   grupo.add(sombra, corpo, peca, ...ecos, cabeca);
   // A forma muda a cada quadro: a caixa que o three guardaria para saber se está na tela nunca valeria.

@@ -75,7 +75,6 @@ export function pecaInteira(passos = 5) {
   const face = criarFace(pontos.length);
   pontos.forEach(({ tom }, o) => porFace(face, o, tom, 0));
   geometria.setAttribute('aFace', new BufferAttribute(face, 2, true));
-  geometria.setAttribute('aCorte', lista(pontos.map(() => 1), 1));
   geometria.setAttribute('aTras', lista(pontos.map(() => 0), 1));
   return geometria;
 }

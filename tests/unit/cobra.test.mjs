@@ -6,7 +6,7 @@ import { cabecaEm, montarCaminho, pontoEm } from '../../src/js/cena/cobra/caminh
 import { criarFace } from '../../src/js/cena/cobra/face.js';
 import { meiaLargura, moldarCorpo } from '../../src/js/cena/cobra/molda.js';
 import { arranjo, PECAS, SERVICOS } from '../../src/js/cena/cobra/pecas.js';
-import { GROSSURA, rolo, suave } from '../../src/js/cena/cobra/rolo.js';
+import { GROSSURA, SOBE, rolo, suave } from '../../src/js/cena/cobra/rolo.js';
 import { montarRota } from '../../src/js/cena/cobra/roteiro.js';
 import { LADOS, SECAO } from '../../src/js/cena/cobra/secao.js';
 
@@ -17,7 +17,7 @@ const TELAS = Object.values(PAGINAS).map(({ W, H }) => [W, H]);
 const CAMPOS_NUMERICOS = ['x', 'y', 'z', 'fino', 'lx', 'ly', 'nx', 'ny', 'nz'];
 const novoDestino = (aneis) => ({
   posicao: new Float32Array(aneis * LADOS * 3), normal: new Float32Array(aneis * LADOS * 3),
-  corte: new Float32Array(aneis * LADOS), atras: new Float32Array(aneis * LADOS), face: criarFace(aneis * LADOS),
+  atras: new Float32Array(aneis * LADOS), face: criarFace(aneis * LADOS),
 });
 const quadroDe = (rota, S, W, H, extra = {}) => ({
   cabeca: cabecaEm(rota.ritmo, S), desloca: rota.desloca(S), tempo: 1, largura: W, altura: H, u: 0.01, nuca: rota.tw * 1.17, ...extra,
@@ -29,7 +29,7 @@ test('o rolo é contínuo, cabe no logo e termina com a cabeça por cima', () =>
     const salto = Math.hypot(pontos[i].x - pontos[i - 1].x, pontos[i].y - pontos[i - 1].y);
     assert.ok(salto < 0.2, `salto de ${salto} no ponto ${i}`);
   }
-  assert.ok(pontos.every((p) => Math.abs(p.x) < 1.7 && Math.abs(p.y) < 1.05));
+  assert.ok(pontos.every((p) => Math.abs(p.x) < 1.7 && Math.abs(p.y) < 1.05 + SOBE));
   assert.equal(pontos[0].lado, -1);
   assert.equal(pontos.at(-1).lado, 1);
   assert.ok(pontos.at(-1).z > Math.max(...pontos.slice(0, -40).map((p) => p.z)));

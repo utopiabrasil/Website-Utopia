@@ -31,14 +31,12 @@ const anel = {};
 const ponto = {};
 const girado = {};
 
-function juntarNoBloco({ posicao, normal, corte, face }, o, j, m, pose, folga) {
+function juntarNoBloco({ posicao, normal, face }, o, j, m, pose) {
   const p = o * 3;
-  // O que passaria da base encosta nela: a face de baixo fica fechada vista de lado.
-  const y = corte[o] < folga ? pose.y : posicao[p + 1];
   noBloco(j, anel, ponto);
   const n = 1 - m;
   posicao[p] = (pose.x + ponto.x * pose.raio) * n + posicao[p] * m;
-  posicao[p + 1] = (pose.y + ponto.y * pose.raio) * n + y * m;
+  posicao[p + 1] = (pose.y + ponto.y * pose.raio) * n + posicao[p + 1] * m;
   posicao[p + 2] = ponto.z * pose.raio * n + posicao[p + 2] * m;
   const nx = ponto.nx * n + normal[p] * m;
   const ny = ponto.ny * n + normal[p + 1] * m;
@@ -47,7 +45,6 @@ function juntarNoBloco({ posicao, normal, corte, face }, o, j, m, pose, folga) {
   normal[p] = nx / tamanho;
   normal[p + 1] = ny / tamanho;
   normal[p + 2] = nz / tamanho;
-  corte[o] = 1;
   porFace(face, o, ponto.tom * n + m, anel.metade * (1 - Math.min(1, ponto.base)) * n);
 }
 
@@ -68,8 +65,8 @@ function anguloNoLogo(i, aneis, { ba, bs }) {
   return i >= aneis - 2 ? Math.PI : ba;
 }
 
-/** `m`: quanto o anel `i` já é cobra. `lugar` é o ponto do caminho; `folga`, a do corte reto da base. */
-export function fundirAnel(destino, i, { aneis, lados, m, lugar, pose, folga, alisa }) {
+/** `m`: quanto o anel `i` já é cobra. `lugar` é o ponto do caminho. */
+export function fundirAnel(destino, i, { aneis, lados, m, lugar, pose, alisa }) {
   if (m < 1) {
     prepararAnel(anel, {
       r: lugar.br, angulo: anguloNoLogo(i, aneis, lugar), metade: lugar.lado, sentido: lugar.bs, ponta: i === 0 || i === aneis - 1,
@@ -78,7 +75,7 @@ export function fundirAnel(destino, i, { aneis, lados, m, lugar, pose, folga, al
   }
   for (let j = 0; j < lados; j += 1) {
     const o = i * lados + j;
-    if (m < 1) juntarNoBloco(destino, o, j, m, pose, folga);
+    if (m < 1) juntarNoBloco(destino, o, j, m, pose);
     else porFace(destino.face, o, 1, 0);
     if (pose.virado) virar(destino, o * 3, pose);
   }
