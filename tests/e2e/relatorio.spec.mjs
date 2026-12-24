@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { gzipSync } from 'node:zlib';
 import { expect, test } from '@playwright/test';
-import { abrir, esperarEntrada, LARGURAS, nome, NOVAS, PAGINAS } from './comum.mjs';
+import { abrir, esperarEntrada, LARGURAS, nome, NOVAS, PAGINAS, pararTrocas } from './comum.mjs';
 
 const KB = 1024;
 const LIMITES = { document: 15, stylesheet: 15, script: 20, font: 90, image: 40 };
@@ -44,6 +44,7 @@ for (const pagina of PAGINAS) {
   for (const largura of LARGURAS) {
     test(`axe em ${nome(pagina)} a ${largura}`, async ({ page }) => {
       await abrir(page, pagina, largura);
+      await pararTrocas(page);
       await esperarEntrada(page);
       const { violations } = await new AxeBuilder({ page }).analyze();
       julgar(pagina, `axe a ${largura}`, violations.map((v) => `${v.id} (${v.nodes.length})`));
