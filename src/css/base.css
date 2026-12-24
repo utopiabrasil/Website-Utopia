@@ -24,10 +24,15 @@
   --raio: 10px;
   --curva: cubic-bezier(.2, .8, .2, 1);
   --sombra: 0 24px 60px rgb(0 0 0 / .45);
-  --topo: 64px;
+  /* barra solta: folga em cima e dos lados. --topo é tudo o que ela ocupa na tela. */
+  --folga: 8px; --barra: 56px; --topo: calc(var(--folga) + var(--barra));
+  --vidro: rgb(12 12 12 / .68);
+  --vidro-borrao: blur(14px) saturate(1.5);
+  --vidro-fio: rgb(255 255 255 / .14);
   --titulo: clamp(2rem, 1.2rem + 3.6vw, 4.75rem);
 }
 @media (min-width: 768px) { :root { --margem: var(--e6); } }
+@media (min-width: 1024px) { :root { --folga: 12px; --barra: 60px; } }
 
 @font-face { font-family: Inter; src: url("/assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
 @font-face { font-family: Sora; src: url("/assets/fonts/sora-700-latin.woff2") format("woff2"); font-weight: 700; font-display: swap; }
@@ -35,7 +40,7 @@
 @font-face { font-family: "Inter reserva"; src: local("Arial"), local("Roboto"); size-adjust: 107%; ascent-override: 90%; descent-override: 22%; line-gap-override: 0%; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-padding-top: var(--topo); -webkit-text-size-adjust: 100%; }
+html { scroll-padding-top: calc(var(--topo) + var(--e2)); -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   background: var(--preto); color: var(--branco);
@@ -67,40 +72,54 @@ p { text-wrap: pretty; }
 }
 .botao--grande { min-height: 56px; padding: 0 var(--e6); font-size: 1.0625rem; }
 
-/* ---------- topo ---------- */
+/* ---------- topo: barra flutuante de vidro (U-016) ----------
+   O vidro mora no ::before. No próprio .topo, o borrão prenderia o menu de navegador antigo dentro da barra. */
 .topo {
-  position: fixed; inset: 0 0 auto; z-index: 30; height: var(--topo);
-  display: flex; align-items: center; gap: var(--e5);
-  padding: 0 var(--margem); background: var(--preto);
+  position: fixed; z-index: 30; height: var(--barra);
+  inset: var(--folga) max(var(--folga), (100% - 1248px) / 2) auto;
+  display: flex; align-items: center; gap: var(--e3);
+  padding: 0 6px 0 var(--e4); border-radius: 999px;
 }
-.topo__logo { display: flex; align-items: center; min-height: 44px; margin-right: auto; }
-.topo__logo img { width: 128px; }
+.topo::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+}
+.topo::before, .menu:popover-open, .menu.aberto {
+  background: var(--vidro); border: 1px solid var(--vidro-fio);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 10px 30px rgb(0 0 0 / .3);
+  -webkit-backdrop-filter: var(--vidro-borrao); backdrop-filter: var(--vidro-borrao);
+}
+.topo__logo { display: flex; align-items: center; min-height: 44px; margin-right: auto; border-radius: 999px; }
+.topo__logo img { width: 116px; }
 .topo__nav { display: none; }
-.topo__nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--cinza); transition: color 160ms; }
-.topo__nav a:hover { color: var(--branco); }
+.topo__nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--e4); border-radius: 999px; text-decoration: none; color: var(--branco); transition: background-color 160ms; }
+.topo__nav a:hover { background: rgb(255 255 255 / .12); }
 .topo__cta { display: none; }
 .topo__menu {
   min-width: 64px; min-height: 44px; padding: 0 var(--e4);
-  background: none; color: var(--branco); border: 1px solid var(--controle); border-radius: 999px; font: inherit;
+  background: rgb(255 255 255 / .08); color: var(--branco); border: 1px solid rgb(255 255 255 / .34); border-radius: 999px; font: inherit;
 }
 .menu { display: none; }
 .menu:popover-open {
   display: flex; flex-direction: column; gap: var(--e1);
-  position: fixed; inset: var(--topo) var(--margem) auto auto; margin: 0;
-  width: min(320px, calc(100vw - 2 * var(--margem))); padding: var(--e4);
-  background: var(--grafite); color: var(--branco); border: 1px solid var(--linha); border-radius: var(--raio);
+  position: fixed; inset: calc(var(--topo) + var(--e2)) var(--folga) auto auto; margin: 0;
+  width: min(420px, calc(100% - 2 * var(--folga))); max-height: calc(100% - var(--topo) - var(--e4)); overflow: auto;
+  padding: var(--e3); color: var(--branco); border-radius: 24px;
 }
 /* sem Popover (Safari 16.4, Firefox 114): site.js troca por esta classe. Regra separada, o navegador antigo descarta a de cima. */
 .menu.aberto {
   display: flex; flex-direction: column; gap: var(--e1);
-  position: fixed; inset: var(--topo) var(--margem) auto auto; margin: 0;
-  width: min(320px, calc(100vw - 2 * var(--margem))); padding: var(--e4);
-  background: var(--grafite); color: var(--branco); border: 1px solid var(--linha); border-radius: var(--raio);
+  position: fixed; inset: calc(var(--topo) + var(--e2)) var(--folga) auto auto; margin: 0;
+  width: min(420px, calc(100% - 2 * var(--folga))); max-height: calc(100% - var(--topo) - var(--e4)); overflow: auto;
+  padding: var(--e3); color: var(--branco); border-radius: 24px;
 }
-.menu a:not(.botao) { display: flex; align-items: center; min-height: 48px; text-decoration: none; }
-.menu .botao { margin-top: var(--e3); }
+/* o menu cobre mais página e tem mais texto: vidro um pouco mais fechado */
+.menu:popover-open, .menu.aberto { --vidro: rgb(12 12 12 / .8); }
+.menu a:not(.botao) { display: flex; align-items: center; min-height: 48px; padding: 0 var(--e3); border-radius: 14px; text-decoration: none; }
+.menu a:not(.botao):hover { background: rgb(255 255 255 / .12); }
+.menu .botao { margin-top: var(--e2); min-height: 48px; flex: none; }
 @media (min-width: 1024px) {
-  .topo__nav { display: flex; gap: var(--e6); margin-right: auto; margin-left: var(--e6); }
+  .topo { padding-inline: var(--e5) var(--e2); }
+  .topo__nav { display: flex; gap: var(--e1); margin-right: auto; margin-left: var(--e5); }
   .topo__logo { margin-right: 0; }
   .topo__cta { display: inline-flex; margin-left: auto; }
   .topo__menu { display: none; }
@@ -112,10 +131,22 @@ p { text-wrap: pretty; }
 
 /* telas estreitas (zoom): logo, WhatsApp e Menu cabem na mesma linha */
 @media (max-width: 379px) {
-  .topo { gap: var(--e2); padding-inline: var(--e2); }
+  :root { --folga: 6px; }
+  .topo { gap: 6px; padding-left: var(--e3); }
   .topo.com-cta .topo__cta { padding: 0 var(--e3); }
   .topo.com-cta .topo__logo img { width: 64px; }
   .topo__menu { min-width: 56px; padding: 0 var(--e3); }
+}
+
+/* sem vidro: navegador sem borrão, transparência reduzida ou contraste alto pedido no aparelho */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root, .menu:popover-open, .menu.aberto { --vidro: rgb(12 12 12 / .97); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root, .menu:popover-open, .menu.aberto { --vidro: rgb(12 12 12 / .98); --vidro-borrao: none; }
+}
+@media (prefers-contrast: more) {
+  :root, .menu:popover-open, .menu.aberto { --vidro: #000; --vidro-borrao: none; --vidro-fio: var(--branco); }
 }
 
 /* ---------- rodapé ---------- */
