@@ -7,7 +7,8 @@ import { suave } from './rolo.js';
 /** A dobra mais fechada do passeio, em grossuras do corpo. */
 export const DOBRA = 2.3;
 const TENTATIVAS = 32;
-const TOPO_FIXO = 76;
+/** Onde acaba a barra do topo (--topo em base.css, até 72) e uma folga: tests/e2e/topo.spec.mjs confere. */
+export const TOPO_FIXO = 76;
 /** Um ponto a cada tantos entra na conta do caminho: a conta é só para comparar. */
 const SALTO = 6;
 /** Quanto ela olha além do fim do caminho, em grossuras: não para de cara para o texto nem para a beira. */
