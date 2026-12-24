@@ -3,6 +3,7 @@
 ## Não lançado
 
 ### Adicionado
+- 24/12/2026: página Agentes de IA no desenho novo, com cena 3D própria. [U-014](docs/handoffs/2026-12-24-u016-barra-vidro.md)
 - 24/12/2026: página não encontrada, com caminho de volta e WhatsApp. [U-007](docs/handoffs/2026-12-24-u007-paginas.md)
 - 24/12/2026: na abertura o logo 3D vira a cobra, e no fim da página ela volta a ser o logo; sem 3D, fica a foto do logo. A entrada não trava mais. [U-011](docs/handoffs/2026-12-24-u011-entrada-no-site.md)
 - 24/12/2026: a cobra em 3D percorre a home inteira, da abertura à chamada final, com textos que trocam e "Pausar animação". [U-006](docs/handoffs/2026-12-24-u006-cobra.md)
@@ -21,6 +22,7 @@
 - 23/12/2026: ícones de Missão, Visão e Valores passam de SVG (1.475 KB comprimidos) para WebP (16 KB). [U-001](docs/handoffs/2026-12-23-u001-consertos.md)
 
 ### Corrigido
+- 24/12/2026: a cobra não some mais no começo do bloco do Butequim; atravessa a borda do papel inteira. [U-016](docs/handoffs/2026-12-24-u016-barra-vidro.md)
 - 24/12/2026: a sombra atrás do texto segue as letras e só aparece onde a cobra passa; o corpo dela não escurece mais em caixa. [U-015](docs/handoffs/2026-12-24-u015-sombra-das-letras.md)
 - 24/12/2026: a cobra não some mais por rede suposta lenta, e volta depois de um aperto do computador. [U-015](docs/handoffs/2026-12-24-u015-sombra-das-letras.md)
 - 24/12/2026: a cena 3D não pede mais quadro com a aba escondida. [U-006](docs/handoffs/2026-12-24-u007-paginas.md)
