@@ -44,13 +44,13 @@ Há dois botões de pausa, `#pausa` na abertura e `#pausa-fim` na chamada final,
 
 ## Entrada
 
-`entrada.js` cuida das classes no `<html>`, nesta ordem:
+`entrada.js` cuida das classes no `<html>`:
 
 | Classe | Quando | Efeito |
 |---|---|---|
 | `tem3d` | tudo baixado, compilado e o primeiro quadro desenhado | a tela 3D aparece por cima da foto do logo |
 | `entrou` | um quadro depois | a foto sai; ninguém vê a troca, porque o quadro é igual a ela |
-| `cobra-pronta` | cobra formada, em pausa ou sem 3D | os balões aparecem |
+| `cobra-pronta` | no primeiro quadro calculado, junto de `tem3d` (a cobra já nasce formada, U-012), ou sem 3D | os balões aparecem |
 
 - O tempo e a forma da entrada e do fecho estão em `cobra/transicao.js`, em contas puras. `modelo.js` avança esse estado; `cobra/fusao.js` leva cada ponto do corpo ao bloco do logo (`cobra/bloco.js`).
 - Enquanto nenhum sulco abriu, quem aparece é a peça inteira (`cobra/peca.js`).
