@@ -1,6 +1,15 @@
 # Onde o objeto 3D se encaixa
 
-O objeto mora em `modelo.js`: é a cobra, montada com as partes de `cobra/`. Para trocar, substitua o arquivo e mantenha o que está abaixo; `cena.js`, `laco.js` e `carregar.js` não mudam.
+O motor (`motor.js`, `laco.js`, `carregar.js`) não sabe o que desenha. Cada página junta o motor a um objeto:
+
+| Página | Arquivo que a página baixa | Objeto |
+|---|---|---|
+| Home | `cena.js` | `modelo.js`: a cobra, montada com as partes de `cobra/` |
+| Serviço com cena | `servico/palco-servico.js` | `servico/modelo.js`: a mesma cobra e um objeto que muda a cada tela |
+
+A página diz qual baixar em `prepararCena(estado, { carregarCena })`. Para outro objeto, mantenha o que está abaixo.
+
+Numa página de serviço: `data-cena` marca a caixa onde o objeto fica em cada tela (a ordem é a de `servico/objetos-agentes.js`), `data-passa` marca as seções por onde a cobra passa, `.ninho` é onde ela começa enrolada e `.chamada__simbolo`, onde fecha no logo. A rolagem vira movimento em `cobra/rolagem.js`, igual nas duas.
 
 ```js
 export const PALCO = { fov, distancia, perto, longe }; // câmera
@@ -44,7 +53,7 @@ Há dois botões de pausa, `#pausa` na abertura e `#pausa-fim` na chamada final,
 | `entrou` | um quadro depois | a foto sai; ninguém vê a troca, porque o quadro é igual a ela |
 | `cobra-pronta` | cobra formada, em pausa ou sem 3D | os balões aparecem |
 
-- O tempo e a forma da entrada e do fecho estão em `cobra/transicao.js`, em contas puras. `modelo.js` avança esse estado; `cobra/fusao.js` leva cada ponto do corpo ao bloco do logo (`cobra/bloco.js`).
+- O tempo e a forma da entrada e do fecho estão em `cobra/transicao.js`, em contas puras. `cobra/rolagem.js` avança esse estado; `cobra/fusao.js` leva cada ponto do corpo ao bloco do logo (`cobra/bloco.js`).
 - Enquanto nenhum sulco abriu, quem aparece é a peça inteira (`cobra/peca.js`).
 - `.marca`, em `home.css`, é a régua: a foto e o 3D medem a mesma caixa.
 - O 3D tem um raio só, o do logo da abertura. `cobra/pagina.js` passa esse tamanho para a caixa do logo do fim em `--teto`.

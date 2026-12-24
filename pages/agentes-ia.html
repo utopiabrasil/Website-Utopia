@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="/assets/Logos/Logo_Utopia.svg" />
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/src/css/base.css" />
-  <link rel="stylesheet" href="/src/css/servicos.css" />
+  <link rel="stylesheet" href="/src/css/servico-cena.css" />
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -20,54 +20,80 @@
   <div class="abertura__texto">
     <p class="selo">Agentes de IA</p>
     <h1 id="titulo">Seu WhatsApp responde enquanto a equipe atende.</h1>
-    <p class="abertura__apoio">Um atendente automático responde o cliente, faz as primeiras perguntas e marca horário.</p>
+    <p class="abertura__apoio">Um atendente automático cuida das primeiras mensagens.</p>
     <a class="botao botao--grande" id="cta-abertura" href="@zap">Falar no WhatsApp</a>
   </div>
-  <figure class="exemplo">
-    <figcaption>Exemplo com dados inventados</figcaption>
-    <ol class="fluxo">
-      <li class="msg"><small>Cliente</small>Tem horário terça à tarde?</li>
-      <li class="msg msg--nosso"><small>Atendente</small>Tenho às 15:00. Posso marcar?</li>
-      <li class="msg"><small>Cliente</small>Pode.</li>
-      <li class="elo" aria-hidden="true"></li>
-      <li class="saida"><p class="saida__nome">Agenda de terça</p><p class="saida__forte"><span class="marcado">15:00: marcado</span></p></li>
-    </ol>
-  </figure>
+  <div class="abertura__palco">
+    <div class="palco palco--fone" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-1.07" y="-1.95" width="2.15" height="3.9" rx="0.34" fill="#6c736c"/><rect x="-0.97" y="-1.84" width="1.95" height="3.68" rx="0.26" fill="#242824"/><rect x="-0.31" y="-1.72" width="0.62" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-0.84" y="-1.5" width="0.32" height="0.32" rx="0.16" fill="#00ff41"/><rect x="-0.41" y="-1.41" width="0.72" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-1.29" y="-0.91" width="1.55" height="0.5" rx="0.2" fill="#d6dad6"/><rect x="-0.31" y="-0.23" width="1.7" height="0.5" rx="0.2" fill="#00ff41"/><rect x="-1.23" y="0.45" width="1.15" height="0.5" rx="0.2" fill="#d6dad6"/><rect x="-0.15" y="1.13" width="1.5" height="0.5" rx="0.2" fill="#00ff41"/><rect x="-1.06" y="-0.73" width="0.96" height="0.13" rx="0.07" fill="#242824"/><rect x="-0.05" y="-0.04" width="1.05" height="0.13" rx="0.07" fill="#242824"/><rect x="-1.06" y="0.64" width="0.71" height="0.13" rx="0.07" fill="#242824"/><rect x="0.08" y="1.31" width="0.93" height="0.13" rx="0.07" fill="#242824"/></svg></div>
+    <div class="ninho" aria-hidden="true"></div>
+  </div>
 </section>
 
-<section class="problema" aria-labelledby="problema-titulo">
-  <h2 id="problema-titulo">A mensagem chega e ninguém pode responder.</h2>
-  <p>A equipe está atendendo, ou já foi embora. O cliente espera. Alguns desistem e procuram outro.</p>
+<section class="passo problema" data-passa aria-labelledby="problema-titulo">
+  <div class="passo__texto">
+    <h2 id="problema-titulo">A mensagem chega e ninguém pode responder.</h2>
+    <p>Alguns clientes desistem e procuram outro.</p>
+  </div>
+  <div class="palco" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-1.63" y="1.02" width="2.15" height="0.56" rx="0.2" fill="#242824" transform="rotate(2.29 -0.55 1.3)"/><rect x="-1.42" y="0.4" width="2.15" height="0.56" rx="0.2" fill="#d6dad6" transform="rotate(-3.44 -0.35 0.68)"/><rect x="-1.35" y="1.24" width="1.3" height="0.13" rx="0.07" fill="#d6dad6" transform="rotate(2.29 -0.7 1.3)"/><rect x="-1.69" y="-0.22" width="2.15" height="0.56" rx="0.2" fill="#242824" transform="rotate(4.58 -0.62 0.06)"/><rect x="-1.15" y="0.61" width="1.3" height="0.13" rx="0.07" fill="#242824" transform="rotate(-3.44 -0.5 0.68)"/><rect x="-1.38" y="-0.84" width="2.15" height="0.56" rx="0.2" fill="#d6dad6" transform="rotate(-2.86 -0.3 -0.56)"/><rect x="-1.42" y="-0.01" width="1.3" height="0.13" rx="0.07" fill="#d6dad6" transform="rotate(4.58 -0.77 0.06)"/><rect x="-1.63" y="-1.46" width="2.15" height="0.56" rx="0.2" fill="#242824" transform="rotate(2.86 -0.55 -1.18)"/><rect x="-1.1" y="-0.63" width="1.3" height="0.13" rx="0.07" fill="#242824" transform="rotate(-2.86 -0.45 -0.56)"/><rect x="-1.35" y="-1.24" width="1.3" height="0.13" rx="0.07" fill="#d6dad6" transform="rotate(2.86 -0.7 -1.18)"/><rect x="0.6" y="-1.7" width="1.3" height="1.3" rx="0.65" fill="#d6dad6"/><rect x="1.2" y="-1.43" width="0.11" height="0.42" rx="0.06" fill="#242824" transform="rotate(360 1.25 -1.22)"/><rect x="1.2" y="-1.11" width="0.11" height="0.56" rx="0.06" fill="#242824" transform="rotate(1620 1.25 -0.83)"/><rect x="1.17" y="-1.13" width="0.16" height="0.16" rx="0.08" fill="#00ff41"/></svg></div>
 </section>
 
-<section class="fazemos" aria-labelledby="fazemos-titulo">
-  <h2 id="fazemos-titulo">O que fazemos</h2>
-  <ul>
-    <li><h3>Responde com o que você ensina.</h3><p>Serviços, horários, endereço e as perguntas que se repetem.</p></li>
-    <li><h3>Faz as primeiras perguntas.</h3><p>A sua equipe recebe a conversa já sabendo o que o cliente quer.</p></li>
-    <li><h3>Passa para uma pessoa.</h3><p>Quando o assunto pede, a conversa vai para a equipe.</p></li>
-  </ul>
+<section class="passo ensina" data-passa aria-labelledby="ensina-titulo">
+  <div class="passo__texto">
+    <h2 id="ensina-titulo">Responde o que você ensinar.</h2>
+    <p>Serviços, horários e endereço.</p>
+  </div>
+  <div class="palco" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-1.79" y="-1.58" width="1.55" height="1.85" rx="0.18" fill="#d6dad6"/><rect x="-1.52" y="-1.13" width="1" height="0.13" rx="0.07" fill="#242824"/><rect x="-1.52" y="-0.8" width="0.76" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-1.52" y="-0.49" width="0.9" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-0.61" y="-0.91" width="1.55" height="1.85" rx="0.18" fill="#d6dad6"/><rect x="-0.32" y="-0.46" width="0.96" height="0.96" rx="0.48" fill="#00ff41"/><rect x="0.11" y="-0.29" width="0.1" height="0.34" rx="0.05" fill="#242824"/><rect x="0.12" y="-0.03" width="0.34" height="0.1" rx="0.05" fill="#242824"/><rect x="0.33" y="-0.21" width="1.55" height="1.85" rx="0.18" fill="#d6dad6"/><rect x="0.68" y="1.31" width="0.85" height="0.13" rx="0.07" fill="#242824"/><rect x="0.84" y="0.51" width="0.52" height="0.52" rx="0.07" fill="#00ff41" transform="rotate(-45 1.1 0.77)"/><rect x="0.7" y="0.06" width="0.8" height="0.8" rx="0.4" fill="#00ff41"/><rect x="0.95" y="0.31" width="0.3" height="0.3" rx="0.15" fill="#d6dad6"/></svg></div>
+</section>
+
+<section class="passo pergunta" data-passa aria-labelledby="pergunta-titulo">
+  <div class="passo__texto">
+    <h2 id="pergunta-titulo">Faz as primeiras perguntas.</h2>
+    <p>A equipe recebe a conversa sabendo o que o cliente quer.</p>
+  </div>
+  <div class="palco" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-1.55" y="-1.72" width="3.1" height="3.55" rx="0.24" fill="#6c736c"/><rect x="-1.33" y="-1.53" width="2.66" height="0.34" rx="0.17" fill="#242824"/><rect x="-1.33" y="-0.95" width="2.66" height="0.66" rx="0.2" fill="#d6dad6"/><rect x="-1.33" y="-0.05" width="2.66" height="0.66" rx="0.2" fill="#d6dad6"/><rect x="-1.33" y="0.85" width="2.66" height="0.66" rx="0.2" fill="#d6dad6"/><rect x="-0.7" y="-0.69" width="1.45" height="0.13" rx="0.07" fill="#242824"/><rect x="-0.7" y="0.22" width="1.45" height="0.13" rx="0.07" fill="#242824"/><rect x="-0.7" y="1.11" width="1.45" height="0.13" rx="0.07" fill="#242824"/><rect x="-1.16" y="-0.8" width="0.36" height="0.36" rx="0.18" fill="#00ff41"/><rect x="-1.16" y="0.1" width="0.36" height="0.36" rx="0.18" fill="#00ff41"/><rect x="-1.16" y="1" width="0.36" height="0.36" rx="0.18" fill="#00ff41"/></svg></div>
+</section>
+
+<section class="passo marca-hora" data-passa aria-labelledby="marca-titulo">
+  <div class="passo__texto">
+    <h2 id="marca-titulo">Marca o horário.</h2>
+    <figure class="conversa">
+      <figcaption>Exemplo com dados inventados</figcaption>
+      <ol>
+        <li><small>Cliente</small>Tem horário terça à tarde?</li>
+        <li class="nosso"><small>Atendente</small>Tenho às 15:00. Posso marcar?</li>
+        <li><small>Cliente</small>Pode.</li>
+      </ol>
+    </figure>
+  </div>
+  <div class="palco" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-1.5" y="-1.52" width="3" height="3.15" rx="0.24" fill="#00ff41"/><rect x="-1.37" y="-1.23" width="2.74" height="2.78" rx="0.14" fill="#d6dad6"/><rect x="-1.1" y="-0.36" width="2.2" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-1.1" y="0.72" width="2.2" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-1.1" y="1.16" width="1.64" height="0.13" rx="0.07" fill="#6c736c"/><rect x="-1.37" y="-1.21" width="2.74" height="0.62" rx="0.1" fill="#242824"/><rect x="-0.92" y="-1.85" width="0.2" height="0.62" rx="0.1" fill="#6c736c"/><rect x="-0.1" y="-1.85" width="0.2" height="0.62" rx="0.1" fill="#6c736c"/><rect x="0.72" y="-1.85" width="0.2" height="0.62" rx="0.1" fill="#6c736c"/><rect x="-1.23" y="-0.06" width="2.55" height="0.58" rx="0.18" fill="#00ff41"/><rect x="-0.5" y="0.15" width="1.4" height="0.16" rx="0.08" fill="#242824"/><rect x="-1.02" y="0.09" width="0.28" height="0.28" rx="0.14" fill="#242824"/></svg></div>
+</section>
+
+<section class="passo pessoa" data-passa aria-labelledby="pessoa-titulo">
+  <div class="passo__texto">
+    <h2 id="pessoa-titulo">Chama uma pessoa quando precisa.</h2>
+    <p>O que ficar de fora vai para a equipe.</p>
+  </div>
+  <div class="palco" data-cena aria-hidden="true"><svg class="parado" viewBox="-2 -2.05 4 4.1" aria-hidden="true" focusable="false"><rect x="-0.7" y="0.53" width="2.3" height="1.5" rx="0.74" fill="#242824"/><rect x="-0.7" y="1.41" width="2.3" height="0.62" rx="0.12" fill="#242824"/><rect x="-0.27" y="-1" width="1.45" height="1.45" rx="0.72" fill="#6c736c"/><rect x="-0.17" y="-1.15" width="1.24" height="0.18" rx="0.09" fill="#242824"/><rect x="-0.21" y="-1.14" width="0.18" height="0.56" rx="0.09" fill="#242824" transform="rotate(40.11 -0.12 -0.86)"/><rect x="0.93" y="-1.14" width="0.18" height="0.56" rx="0.09" fill="#242824" transform="rotate(-40.11 1.02 -0.86)"/><rect x="-0.45" y="-0.63" width="0.36" height="0.66" rx="0.18" fill="#00ff41"/><rect x="0.99" y="-0.63" width="0.36" height="0.66" rx="0.18" fill="#00ff41"/><rect x="-0.12" y="-0.16" width="0.12" height="0.6" rx="0.06" fill="#242824" transform="rotate(-48.7 -0.06 0.14)"/><rect x="0.06" y="0.2" width="0.24" height="0.24" rx="0.12" fill="#00ff41"/><rect x="-1.68" y="-1.31" width="1.35" height="0.72" rx="0.26" fill="#00ff41"/><rect x="-1.47" y="-1.15" width="0.85" height="0.13" rx="0.07" fill="#242824"/><rect x="-1.47" y="-0.91" width="0.6" height="0.13" rx="0.07" fill="#242824"/></svg></div>
 </section>
 
 <section class="perguntas" aria-labelledby="perguntas-titulo">
-  <h2 id="perguntas-titulo">Perguntas</h2>
+  <h2 id="perguntas-titulo">Antes de começar</h2>
   <div>
-    <details><summary>Ele responde qualquer coisa?</summary><p>Não. Ele trabalha com o que você ensinar. O que ficar de fora vai para a equipe.</p></details>
-    <details><summary>Preciso trocar de número?</summary><p>Depende de como o seu WhatsApp está hoje. Conferimos isso com você antes de começar.</p></details>
-    <details><summary>Quanto custa?</summary><p>Depende do atendimento que você precisa. Conte o seu caso no WhatsApp.</p></details>
+    <details><summary>Preciso trocar de número?</summary><p>Depende de como o seu WhatsApp está hoje. Conferimos antes de começar.</p></details>
+    <details><summary>Quanto custa?</summary><p>Depende do seu atendimento. Conte o caso no WhatsApp.</p></details>
   </div>
 </section>
 
 <section class="chamada" aria-labelledby="chamada-titulo">
-  <svg class="marca" viewBox="-1.55 -1.035 3.1 2.07" aria-hidden="true" focusable="false"><path d="M-1.4796 0A1 1 0 0 1 .5204 0V.004H-1.4796Z"/><path d="M-.5204-.004H1.4796V0A1 1 0 0 1-.5204 0Z"/></svg>
+  <svg class="chamada__simbolo" viewBox="-1.55 -1.035 3.1 2.07" aria-hidden="true" focusable="false"><path d="M-1.4796 0A1 1 0 0 1 .5204 0V.004H-1.4796Z"/><path d="M-.5204-.004H1.4796V0A1 1 0 0 1-.5204 0Z"/></svg>
   <h2 id="chamada-titulo">Qual pergunta chega todo dia?</h2>
-  <p>Conte para a gente. Dizemos o que o atendente pode responder e o que fica com a sua equipe.</p>
+  <p>Conte para a gente.</p>
   <a class="botao botao--grande" href="@zap">Falar no WhatsApp</a>
 </section>
 </main>
 
 <!-- @include footer -->
 
-<script type="module" src="/src/js/site.js"></script>
+<script type="module" src="/src/js/servico.js"></script>
 </body>
 </html>

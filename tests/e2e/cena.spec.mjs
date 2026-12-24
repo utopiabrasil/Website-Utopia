@@ -295,10 +295,10 @@ test('girar o celular ajusta a tela; a barra do navegador abrindo não mexe nela
   await expect.poll(() => page.locator('#cena').evaluate((c) => Math.abs(c.width / c.height - 844 / 390) < 0.02)).toBe(true);
 });
 
-test('as páginas de serviço não pedem nada do 3D', async ({ page }) => {
+test('as páginas de serviço sem cena não pedem nada do 3D', async ({ page }) => {
   const pedidos = [];
-  page.on('request', (r) => /\/cena[^/]*\.js|\.gltf|\.glb|\.bin/.test(r.url()) && pedidos.push(r.url()));
-  for (const p of ['agentes-ia', 'automacao', 'base-conhecimento', 'integracao', 'landing-pages', 'saas']) {
+  page.on('request', (r) => /\/(cena|motor|palco)[^/]*\.js|\.gltf|\.glb|\.bin/.test(r.url()) && pedidos.push(r.url()));
+  for (const p of ['automacao', 'base-conhecimento', 'integracao', 'landing-pages', 'saas']) {
     await page.goto(`/pages/${p}.html`, { waitUntil: 'load' });
     await page.waitForTimeout(300);
   }

@@ -26,7 +26,7 @@ function criarTela() {
   return { tela, contexto };
 }
 
-async function abrir(estado, aoParar) {
+async function abrir(estado, carregarCena, aoParar) {
   const palco = criarTela();
   if (!palco) {
     estado.cena = { situacao: 'parada', motivo: 'sem-webgl2' };
@@ -65,23 +65,23 @@ async function abrir(estado, aoParar) {
   estado.cena = { situacao: 'carregando' };
   performance.mark('utopia:cena-pedida');
   try {
-    const { iniciar } = await import('./cena.js');
+    const { iniciar } = await carregarCena();
     if (!sinal.aborted) await iniciar({ tela, contexto, estado, sinal, parar, aoPrimeiroQuadro });
   } catch (erro) {
     parar('erro', erro);
   }
 }
 
-/** `estado` é o window.utopia: a página escreve, a cena lê. `montada`: a página inteira. `aoParar` avisa que o 3D não veio ou parou. */
-export function prepararCena(estado, { montada, aoParar }) {
+/** `estado` é o window.utopia: a página escreve, a cena lê. `carregarCena` baixa a cena desta página. `montada`: a página inteira. `aoParar` avisa que o 3D não veio ou parou. */
+export function prepararCena(estado, { carregarCena, montada, aoParar }) {
   const motivo = motivoParaFicarParada(lerAparelho());
   if (motivo) {
     estado.cena = { situacao: 'parada', motivo };
     return;
   }
   const quandoFolgar = () => (window.requestIdleCallback
-    ? requestIdleCallback(() => abrir(estado, aoParar), { timeout: 2000 })
-    : setTimeout(() => abrir(estado, aoParar), 200));
+    ? requestIdleCallback(() => abrir(estado, carregarCena, aoParar), { timeout: 2000 })
+    : setTimeout(() => abrir(estado, carregarCena, aoParar), 200));
   const carregada = new Promise((ok) => {
     if (document.readyState === 'complete') ok();
     else addEventListener('load', ok, { once: true });

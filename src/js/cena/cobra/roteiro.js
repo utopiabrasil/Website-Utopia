@@ -7,7 +7,7 @@ const mistura = (a, b, k) => a + (b - a) * k;
 /** Enquanto um bloco está preso na tela, o caminho também para: anda junto com a página. */
 const criarDesloca = (prisoes) => (S) => prisoes.reduce((t, [a, b]) => t - Math.min(Math.max(S - a, 0), b - a), S);
 
-function criarCaneta({ W, H, R, tw, desloca }) {
+export function criarCaneta({ W, H, R, tw, desloca }) {
   const itens = [];
   return {
     itens, W, H, R, tw, desloca, fora: 4 * tw,
@@ -104,7 +104,7 @@ function projeto({ itens, em, desloca, H, R, fora }, { obra }) {
 }
 
 /** Chamada final: fecha o símbolo antes do fim da página. */
-function chamada({ itens, na, desloca, H, R, fora }, { fecha, pagina }) {
+export function chamada({ itens, na, desloca, H, R, fora }, { fecha, pagina }) {
   const S1 = Math.min(pagina - H - 2, fecha.cy - H * 0.42);
   const S0 = Math.min(S1 - H * 0.45, fecha.cy - H * 1.15);
   na(S0 - H * 0.2, -fora, fecha.cy - R * 2.2);

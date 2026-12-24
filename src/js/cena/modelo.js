@@ -2,6 +2,8 @@
 // Contrato com o motor: ./CONTRATO.md.
 import { ehCelular, limita } from './regras.js';
 import { criarCobra } from './cobra/corpo.js';
+import { criarPerseguicao, criarTransicao } from './cobra/rolagem.js';
+import { PALCO } from './palco.js';
 import { criarLampadas, criarReflexo } from './cobra/estudio.js';
 import { criarFundo } from './cobra/fundo.js';
 import { criarLuz } from './cobra/luz.js';
@@ -12,20 +14,13 @@ import { CABECA, suave } from './cobra/rolo.js';
 import { criarObjetosDaAbertura } from './cobra/objetos-cena.js';
 import { montarRota } from './cobra/roteiro.js';
 import { criarServicos } from './cobra/servicos.js';
-import { avancar, DURA, formaEm, rolagemDaCabeca } from './cobra/transicao.js';
 import { criarViva } from './cobra/viva.js';
-import { mostrarBaloes } from './entrada.js';
 import { esperarPlaca, respirar } from './folga.js';
 
-/** Lente longa: quase sem perspectiva, o rolo fica igual ao logo em qualquer canto da tela. */
-export const PALCO = { fov: 12, distancia: 32, perto: 1, longe: 80 };
+export { PALCO };
 
-/** A cabeça persegue a rolagem com atraso curto: rolagem brusca não a faz pular. */
-const ATRASO_S = 0.14;
 /** A entrada dos textos termina depois da primeira medida. */
 const REMEDIR_MS = 1400;
-/** Pixels antes do fim do rolo em que a cobra já começa a fechar. */
-const FOLGA_DO_FIM = 6;
 
 /** O caminho atual, refeito só quando a largura ou a altura da página muda. */
 function criarRota() {
@@ -50,39 +45,6 @@ function criarRota() {
       acordarCobra(p);
       // Depois de ler: a leitura acerta a caixa do logo do fim, e isso pode mudar a altura da página.
       assinatura = assinaturaDaPagina();
-    },
-  };
-}
-
-function criarPerseguicao(pedirQuadro) {
-  let macio = null;
-  return ({ passou, pausado }, rolagem) => {
-    if (macio === null || pausado) macio = rolagem;
-    macio += (rolagem - macio) * (1 - Math.exp(-Math.min(50, passou) / 1000 / ATRASO_S));
-    if (Math.abs(rolagem - macio) > 0.5) pedirQuadro();
-    else macio = rolagem;
-    return macio;
-  };
-}
-
-/** A linha do tempo do fecho (cobra/transicao.js), ligada à rolagem. A entrada do logo saiu da abertura (U-012). */
-function criarTransicao() {
-  let estado = { entrada: DURA, fecho: 0 };
-  return {
-    alvoDaCabeca: ({ roloFim }, { rolagem, pausado }) => (pausado ? rolagem : rolagemDaCabeca(estado, { rolagem, fim: roloFim.S1 })),
-    avancar({ rota, macio, rolagem, altura, passou, pausado }) {
-      const { heroi, roloFim } = rota;
-      const antes = estado;
-      const chegou = Math.min(macio, rolagem) >= roloFim.S1 - FOLGA_DO_FIM;
-      const longe = (roloFim.S1 - rolagem) / altura;
-      estado = avancar(antes, { dt: Math.min(50, passou) / 1000, rolagem, altura, chegou, longe, pausado });
-      mostrarBaloes();
-      return {
-        forma: formaEm(estado, { rolagem, altura, heroi, roloFim }),
-        fechando: !pausado && chegou && estado.fecho < 1,
-        // Também no quadro em que acaba de reabrir: a cabeça ainda precisa sair do rolo.
-        reabrindo: !pausado && !chegou && antes.fecho > 0,
-      };
     },
   };
 }
