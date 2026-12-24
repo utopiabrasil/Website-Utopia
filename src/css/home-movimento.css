@@ -47,6 +47,11 @@
   --sombra-letra: var(--atras, var(--preto));
   filter: drop-shadow(0 0 2px var(--sombra-letra)) drop-shadow(0 0 3px var(--sombra-letra)) drop-shadow(0 0 4px var(--sombra-letra)) drop-shadow(0 0 6px var(--sombra-letra));
 }
+/* No celular a letra do Butequim é miúda: a sombra engrossa um pouco, sem crescer. Na conta a cobra passa colada no "A", e ela engrossa mais. */
+@media (max-width: 899px) {
+  .tem3d .bq .cobra-atras { filter: drop-shadow(0 0 2px var(--sombra-letra)) drop-shadow(0 0 3px var(--sombra-letra)) drop-shadow(0 0 3px var(--sombra-letra)) drop-shadow(0 0 4px var(--sombra-letra)) drop-shadow(0 0 6px var(--sombra-letra)); }
+  .tem3d .bq .cena-bq:last-child .cobra-atras { filter: drop-shadow(0 0 2px var(--sombra-letra)) drop-shadow(0 0 2px var(--sombra-letra)) drop-shadow(0 0 2px var(--sombra-letra)) drop-shadow(0 0 3px var(--sombra-letra)) drop-shadow(0 0 4px var(--sombra-letra)) drop-shadow(0 0 6px var(--sombra-letra)); }
+}
 /* texto cinza sobe um tom enquanto ela passa, para manter 4,5:1 */
 .tem3d :is(.selo, .abertura__apoio, .maquina__nota, .historia__nota, .projetos__cabeca p, .servicos__cabeca p, .lista p, .trilho p,
   .mundo__texto > p, .co__telas figcaption) { transition: filter 260ms ease-out, color 260ms ease-out; }
