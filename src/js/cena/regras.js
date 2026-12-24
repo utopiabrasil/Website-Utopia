@@ -53,11 +53,11 @@ export function criarMedidor({ limiteMs = 40, janelaMs = 2000, aquecimentoMs = 1
 /** Próximo degrau de qualidade, ou null para ficar com a imagem parada. */
 export const proximoNivel = (nivel) => (nivel < ULTIMO_NIVEL ? nivel + 1 : null);
 
-/** Quanto desenhar agora: 'todos', 'metade' (30 por segundo) ou 'nenhum' (o laço para). */
-export function ritmo({ oculta, mudou, pausado, foraDaTela, desdeRolagem, botaoAVista, celular }) {
+/** `emCena`: a abertura ou o logo do fim está na tela, com movimento próprio. Quanto desenhar agora: 'todos', 'metade' (30 por segundo) ou 'nenhum' (o laço para). */
+export function ritmo({ oculta, mudou, pausado, foraDaTela, desdeRolagem, emCena, celular }) {
   if (oculta) return 'nenhum';
   if (mudou) return 'todos';
   if (pausado || foraDaTela) return 'nenhum';
-  if (botaoAVista) return celular ? 'metade' : 'todos';
+  if (emCena) return celular ? 'metade' : 'todos';
   return desdeRolagem < RESPIRO_MS ? 'todos' : 'nenhum';
 }

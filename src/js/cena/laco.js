@@ -67,7 +67,7 @@ export function criarLaco({ desenho, estado, parar }) {
     }
     return ritmo({
       oculta: document.hidden, mudou: rolou || sujo, pausado: estado.pausado, foraDaTela: !desenho.visivel(),
-      desdeRolagem: agora - ultimaRolagem, botaoAVista: estado.aVista, celular: desenho.celular(),
+      desdeRolagem: agora - ultimaRolagem, emCena: estado.aVista || estado.fimAVista, celular: desenho.celular(),
     });
   };
   const quadro = (agora) => {

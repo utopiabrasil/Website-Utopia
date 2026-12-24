@@ -24,7 +24,8 @@ export const comecar = (rolagem, altura) => ({ entrada: rolagem > altura * 0.04 
 
 /** `dt` em segundos; `chegou`: a cabeça alcançou o fim da página. */
 export function avancar({ entrada, fecho }, { dt, rolagem, altura, chegou, pausado }) {
-  if (pausado) return { entrada, fecho };
+  // Na pausa nada anda, mas quem rola até o fim acha o logo pronto, e quem sobe acha a cobra inteira.
+  if (pausado) return { entrada, fecho: chegou ? fecho || 1 : 0 };
   // Quem rola no meio da entrada não espera: ela se completa bem mais depressa.
   const pressa = 1 + 6 * limita(rolagem / (altura * 0.1));
   return {

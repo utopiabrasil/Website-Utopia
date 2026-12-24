@@ -22,7 +22,8 @@ export function ligarMovimento(estado, { montada, vaiTentar3d }) {
   }, { signal: sinal });
   girarPalavras(estado, sinal);
   montada.then(() => { if (!sinal.aborted) ligarRolagem(estado, sinal); });
-  criarPausa(estado, document.querySelector('.maquininha'), sinal);
+  const [abertura, fim, logoDoFim] = ['.maquininha', '.chamada', '.chamada__simbolo'].map((s) => document.querySelector(s));
+  criarPausa(estado, { abertura, fim, logoDoFim }, sinal);
 }
 
 /** O 3D não veio ou parou. Quem já passou dos palcos fica com eles e a cobra enrolada: tirá-los faria a página pular. */

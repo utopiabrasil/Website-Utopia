@@ -39,7 +39,7 @@ for (const tela of TELAS) {
     expect(erros).toEqual([]);
   });
 
-  test(`no fim ela volta a ser o logo e para; subindo, vira cobra de novo, em ${tela.width}`, async ({ page }) => {
+  test(`no fim ela volta a ser o logo e se mexe até a pausa; subindo, vira cobra de novo, em ${tela.width}`, async ({ page }) => {
     const erros = ouvirErros(page);
     await prepararMedida(page);
     await page.setViewportSize(tela);
@@ -47,8 +47,13 @@ for (const tela of TELAS) {
     await esperarCena(page);
     const topo = await irAoFecho(page);
     await expect(page.locator('#pausa')).not.toBeInViewport();
-    // Fechada, nada mais se mexe: os quadros acabam.
-    await expect.poll(async () => (await contarQuadros(page, 400)).desenhados, { timeout: 12000 }).toBe(0);
+    // Fechada, a logo segue com movimento próprio enquanto está à vista (U-013): só a pausa junto dela para os quadros.
+    await page.waitForTimeout(6000);
+    expect((await contarQuadros(page, 500)).desenhados, 'a logo se mexe').toBeGreaterThan(5);
+    await expect(page.locator('#pausa-fim')).toBeVisible();
+    await page.locator('#pausa-fim').press('Enter');
+    await expect(page.locator('#pausa')).toHaveText('Continuar animação');
+    await expect.poll(async () => (await contarQuadros(page, 200)).quadros, { timeout: 3000 }).toBe(0);
     await expect(page.locator('.chamada__simbolo')).toHaveCSS('opacity', '0');
     const logo = await page.evaluate(() => window.medida3d.quadros.filter((q) => q.desenhos > 0).at(-1).triangulos);
     await rolarPara(page, topo - tela.height * 1.5);
@@ -58,12 +63,28 @@ for (const tela of TELAS) {
     expect(erros).toEqual([]);
   });
 
+  test(`pausada desde a abertura, a chamada mostra o logo pronto e parado, em ${tela.width}`, async ({ page }) => {
+    await prepararMedida(page);
+    await page.setViewportSize(tela);
+    await page.goto('/');
+    await esperarCena(page);
+    await page.locator('#pausa').press('Enter');
+    await irAoFecho(page);
+    await expect.poll(async () => (await contarQuadros(page, 200)).quadros, { timeout: 3000 }).toBe(0);
+    const ultimo = () => page.evaluate(() => window.medida3d.quadros.filter((q) => q.desenhos > 0).at(-1).triangulos);
+    const pausado = await ultimo();
+    await page.locator('#pausa-fim').press('Enter');
+    await page.waitForTimeout(4000);
+    expect(pausado, 'a mesma peça que fica depois de fechar').toBe(await ultimo());
+  });
+
   test(`movimento reduzido: fotos do logo na abertura e no fim, em ${tela.width}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize(tela);
     await page.goto('/');
     await esperarParada(page, 'movimento-reduzido');
     await expect(page.locator('canvas')).toHaveCount(0);
+    await expect(page.locator('.pausa')).toHaveCount(0);
     for (const nome of ['#alvo-abertura .marca', '.chamada__simbolo']) {
       const foto = page.locator(nome);
       await foto.scrollIntoViewIfNeeded();

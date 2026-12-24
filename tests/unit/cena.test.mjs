@@ -61,18 +61,18 @@ test('desce um degrau por vez e depois fica a imagem parada', () => {
 });
 
 test('ritmo: quando desenhar (U-009, seção 3)', () => {
-  const base = { oculta: false, pausado: false, mudou: false, foraDaTela: false, desdeRolagem: 9999, botaoAVista: false, celular: true };
+  const base = { oculta: false, pausado: false, mudou: false, foraDaTela: false, desdeRolagem: 9999, emCena: false, celular: true };
   const r = (extra) => ritmo({ ...base, ...extra });
   assert.equal(r({ mudou: true }), 'todos');
   assert.equal(r({ desdeRolagem: 3999 }), 'todos');
   assert.equal(r({ desdeRolagem: 4000 }), 'nenhum');
-  assert.equal(r({ botaoAVista: true }), 'metade');
-  assert.equal(r({ botaoAVista: true, celular: false }), 'todos');
-  assert.equal(r({ botaoAVista: true, pausado: true }), 'nenhum');
+  assert.equal(r({ emCena: true }), 'metade');
+  assert.equal(r({ emCena: true, celular: false }), 'todos');
+  assert.equal(r({ emCena: true, pausado: true }), 'nenhum');
   assert.equal(r({ desdeRolagem: 10, pausado: true }), 'nenhum');
   // Pausada, só acompanha a página quando ela se move.
   assert.equal(r({ mudou: true, pausado: true }), 'todos');
-  assert.equal(r({ botaoAVista: true, foraDaTela: true }), 'nenhum');
+  assert.equal(r({ emCena: true, foraDaTela: true }), 'nenhum');
   // Fora da tela, rolar chama a conta de novo: é assim que o objeto volta.
   assert.equal(r({ mudou: true, foraDaTela: true }), 'todos');
   assert.equal(r({ mudou: true, oculta: true }), 'nenhum');

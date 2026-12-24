@@ -82,9 +82,15 @@ test('o relógio: entra em 1,9 s, rolar apressa, pausa segura, fecha em 1,5 s e 
   };
   perto(passos({ entrada: 0, fecho: 0 }), 38, 1);
   assert.ok(passos({ entrada: 0, fecho: 0 }, { rolagem: 80 }) <= 6);
-  assert.equal(passos({ entrada: 0.5, fecho: 0.5 }, { pausado: true }), 0);
+  assert.equal(passos({ entrada: 0.5, fecho: 0.5 }, { pausado: true, chegou: true }), 0);
   perto(passos({ entrada: DURA, fecho: 0 }, { chegou: true }), 30, 1);
   perto(passos({ entrada: DURA, fecho: 1 }), 9, 1);
+});
+
+test('pausada, o fim da página já mostra o logo pronto, e subir devolve a cobra inteira', () => {
+  const pausada = { ...andar, pausado: true };
+  assert.equal(avancar({ entrada: DURA, fecho: 0 }, { ...pausada, chegou: true }).fecho, 1);
+  assert.equal(avancar({ entrada: DURA, fecho: 1 }, pausada).fecho, 0);
 });
 
 test('quem chega já rolado, ou rola logo, não espera a entrada', () => {
