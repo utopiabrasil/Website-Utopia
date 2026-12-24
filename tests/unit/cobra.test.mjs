@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { cabecaEm, montarCaminho, pontoEm } from '../../src/js/cena/cobra/caminho.js';
+import { criarFace } from '../../src/js/cena/cobra/face.js';
 import { meiaLargura, moldarCorpo } from '../../src/js/cena/cobra/molda.js';
 import { arranjo, PECAS, SERVICOS } from '../../src/js/cena/cobra/pecas.js';
 import { GROSSURA, rolo, suave } from '../../src/js/cena/cobra/rolo.js';
@@ -16,7 +17,7 @@ const TELAS = Object.values(PAGINAS).map(({ W, H }) => [W, H]);
 const CAMPOS_NUMERICOS = ['x', 'y', 'z', 'fino', 'lx', 'ly', 'nx', 'ny', 'nz'];
 const novoDestino = (aneis) => ({
   posicao: new Float32Array(aneis * LADOS * 3), normal: new Float32Array(aneis * LADOS * 3),
-  corte: new Float32Array(aneis * LADOS), atras: new Float32Array(aneis * LADOS),
+  corte: new Float32Array(aneis * LADOS), atras: new Float32Array(aneis * LADOS), face: criarFace(aneis * LADOS),
 });
 const quadroDe = (rota, S, W, H, extra = {}) => ({
   cabeca: cabecaEm(rota.ritmo, S), desloca: rota.desloca(S), tempo: 1, largura: W, altura: H, u: 0.01, nuca: rota.tw * 1.17, ...extra,

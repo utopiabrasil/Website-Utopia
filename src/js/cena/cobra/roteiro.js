@@ -21,8 +21,8 @@ function criarCaneta({ W, H, R, tw, desloca }) {
 }
 
 /** Enrolada no lugar do símbolo, e sai pela direita. */
-function abertura({ itens, na, desloca, W, H, R, tw, fora }, { abre, movel }) {
-  const y = abre.cy + (movel ? 0 : R * 0.1);
+function abertura({ itens, na, desloca, W, H, R, tw, fora }, { abre }) {
+  const y = abre.cy;
   itens.push({ rolo: true, S1: H * 0.04, cx: abre.cx, cy: desloca(0) + y });
   na(H * 0.16, abre.cx - R * 1.25, y + R * 0.75, { z: R * 0.45, onda: 0 });
   na(H * 0.32, abre.cx - R * 0.1, y + R * 1.6, { z: R * 0.2, onda: 0.4 });
@@ -109,11 +109,14 @@ function chamada({ itens, na, desloca, H, R, fora }, { fecha, pagina }) {
   const S0 = Math.min(S1 - H * 0.45, fecha.cy - H * 1.15);
   na(S0 - H * 0.2, -fora, fecha.cy - R * 2.2);
   na(S0, fecha.cx + R * 0.5, fecha.cy - R * 1.6, { z: R * 0.4, onda: 0 });
-  itens.push({ rolo: true, S0: S0 + 1, S1, cx: fecha.cx, cy: desloca(S1) + (fecha.cy - S1) });
+  const rolo = { rolo: true, S0: S0 + 1, S1, cx: fecha.cx, cy: desloca(S1) + (fecha.cy - S1) };
+  itens.push(rolo);
+  return rolo;
 }
 
+/** A cobra tem o tamanho do logo da página: `abre` é o SVG da marca, com 2,9592 raios de largura. */
 const raioDoLogo = ({ abre, fecha, obra }) => Math.min(
-  abre.w / 3.25, abre.h / 2.3, fecha.w / 3.1, ...(obra ? [obra.w / 3.3, obra.h / 2.3] : []),
+  abre.w / 2.9592, fecha.w / 3.1, ...(obra ? [obra.w / 3.3, obra.h / 2.3] : []),
 );
 
 /** `p` são as caixas lidas por pagina.js. Devolve tudo o que o quadro precisa para saber onde a cobra está. */
@@ -129,6 +132,6 @@ export function montarRota(p) {
   butequim(caneta, p);
   colibriEClientes(caneta, p);
   const roloObra = projeto(caneta, p);
-  chamada(caneta, p);
-  return { ...montarCaminho(caneta.itens, R, tw), desloca, R, tw, H: p.H, heroi: caneta.itens[0], roloObra };
+  const roloFim = chamada(caneta, p);
+  return { ...montarCaminho(caneta.itens, R, tw), desloca, R, tw, H: p.H, heroi: caneta.itens[0], roloObra, roloFim };
 }

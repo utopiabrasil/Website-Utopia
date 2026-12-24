@@ -28,7 +28,15 @@ h1 { font-size: clamp(2.375rem, 11.4vw, 3.5rem); line-height: 1.02; letter-spaci
 .abertura__texto .botao { width: 100%; max-width: 360px; }
 
 .maquininha { position: relative; flex: 1; min-height: 300px; }
-.alvo--abertura { position: absolute; inset: 0 2% 0 8%; }
+.alvo--abertura { position: absolute; inset: -2% -16% 0 -6%; container-type: size; }
+/* --r é o raio da meia-lua. A foto do logo 3D e o 3D, que mede esta caixa, têm sempre o mesmo tamanho */
+.marca {
+  --r: min(180.6px, 25.8vw, 30.76cqw, 43.4cqh);
+  position: absolute; left: 50%; top: 50%; width: calc(var(--r) * 2.9592); translate: -50% -50%; aspect-ratio: 2.9592 / 2;
+}
+/* a caixa é o logo de frente; a foto, de lado e com as cópias escuras, passa dela */
+.marca img { position: absolute; left: -2.38%; top: -11%; width: 115.57%; max-width: none; height: 111%; }
+@media (max-width: 899px) and (min-height: 561px) { .marca { --r: min(180.6px, 25.8vw, 30.76cqw, 43.4cqh, max(95.6px, 15.65svh)); } }
 .balao {
   position: absolute; max-width: 62%; padding: var(--e2) var(--e4);
   border-radius: var(--raio); font-size: .875rem; line-height: 1.35;
@@ -46,7 +54,8 @@ h1 { font-size: clamp(2.375rem, 11.4vw, 3.5rem); line-height: 1.02; letter-spaci
   .abertura__texto .botao { width: auto; }
   .abertura__apoio { font-size: 1.25rem; }
   .maquininha { align-self: stretch; }
-  .alvo--abertura { inset: 6% -2% 6% 4%; }
+  .alvo--abertura { inset: -6% -20% -4% 0; }
+  .marca { translate: -50% calc(-50% + var(--r) * .1); }
   .balao { font-size: 1rem; }
   .balao--entra { left: -4%; top: 16%; }
   .balao--sai { right: 4%; bottom: 18%; }
@@ -222,7 +231,8 @@ figcaption { font-size: .875rem; margin-top: var(--e4); }
 }
 /* ---------- chamada final: o símbolo volta e se fecha ---------- */
 .chamada { padding: var(--e8) var(--margem) var(--e9); display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--e5); background: var(--neon); color: var(--preto); }
-.chamada__simbolo { width: min(360px, 74vw); overflow: visible; fill: var(--preto); }
+.chamada__simbolo { position: relative; width: min(360px, 74vw); aspect-ratio: 3.1 / 2.07; }
+.chamada__simbolo img { position: absolute; left: 0; top: -8.94%; width: 110.32%; max-width: none; height: 107.25%; }
 .chamada .botao { background: var(--preto); color: var(--neon); }
 .chamada .botao::after { background: var(--grafite); }
 .chamada :focus-visible { outline-color: var(--preto); }

@@ -5,16 +5,23 @@ import { textoCortado, textoCortadoNaRolagem } from './texto-cortado.mjs';
 const TELAS = [[360, 640], [390, 844], [1440, 900]];
 
 for (const [width, height] of TELAS) {
-  test(`maior elemento é texto da abertura em ${width}x${height}`, async ({ page }) => {
+  // A U-008 pedia texto como maior elemento. A foto do logo 3D, aprovada na U-011 (S23), passou a ser maior: vale com pré-carga e no mesmo prazo.
+  test(`maior elemento é da abertura e aparece em até 2,5 s em ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/', { waitUntil: 'networkidle' });
-    const alvo = await page.evaluate(() => new Promise((ok) => {
+    const { alvo, em, adiantada } = await page.evaluate(() => new Promise((ok) => {
       new PerformanceObserver((lista) => {
-        const el = lista.getEntries().at(-1).element;
-        ok(el?.closest('h1') ? 'titulo' : el?.closest('.abertura__apoio') ? 'apoio' : el?.outerHTML.slice(0, 80));
+        const { element: el, startTime, url } = lista.getEntries().at(-1);
+        const nomes = { h1: 'titulo', '.abertura__apoio': 'apoio', '#alvo-abertura .marca': 'foto' };
+        const achado = Object.keys(nomes).find((seletor) => el?.closest(seletor));
+        const adiantadas = [...document.querySelectorAll('link[rel=preload][as=image]')].map((l) => l.href);
+        ok({ alvo: nomes[achado] ?? el?.outerHTML.slice(0, 80), em: startTime, adiantada: !url || adiantadas.includes(url) });
       }).observe({ type: 'largest-contentful-paint', buffered: true });
     }));
-    expect(['titulo', 'apoio']).toContain(alvo);
+    process.stdout.write(`[medida] maior elemento em ${width}x${height}: ${alvo}, ${Math.round(em)} ms\n`);
+    expect(['titulo', 'apoio', 'foto']).toContain(alvo);
+    expect(adiantada, 'imagem com pré-carga').toBe(true);
+    expect(em).toBeLessThanOrEqual(2500);
   });
 }
 

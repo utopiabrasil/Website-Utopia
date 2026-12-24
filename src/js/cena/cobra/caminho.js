@@ -39,7 +39,7 @@ function ligar(chaves, inicio) {
     for (let a = 1; a <= n; a += 1) {
       pontos.push({
         ...catmull(p0, p1, p2, p3, a / n),
-        lado: 0, cy: 0, rolo: 0, fino: 0, tras: p2.tras ?? 0, onda: mistura(p1.onda ?? 0, p2.onda ?? 0, a / n),
+        lado: 0, cy: 0, rolo: 0, fino: 0, br: 0, ba: 0, bs: 0, tras: p2.tras ?? 0, onda: mistura(p1.onda ?? 0, p2.onda ?? 0, a / n),
       });
     }
     if (p2.S !== undefined) marcas.push({ S: p2.S, i: inicio + pontos.length - 1 });
@@ -126,7 +126,8 @@ export function montarCaminho(itens, R, tw) {
   return { trilha: amostrar(pontos, s, tw), ritmo: fazerRitmo(marcas, s), comprimento: s[fimDoPrimeiro] };
 }
 
-const CAMPOS = ['x', 'y', 'z', 'fino', 'lado', 'cy', 'rolo', 'tras', 'lx', 'ly', 'nx', 'ny', 'nz'];
+const NO_LOGO = ['br', 'ba', 'bs'];
+const CAMPOS = ['x', 'y', 'z', 'fino', 'lado', 'cy', 'rolo', 'tras', ...NO_LOGO, 'lx', 'ly', 'nx', 'ny', 'nz'];
 
 /** O caminho em passos iguais: no quadro, achar um ponto é uma divisão, sem busca nem raiz quadrada. */
 function amostrar(pontos, s, tw) {
@@ -143,6 +144,9 @@ function amostrar(pontos, s, tw) {
     ['x', 'y', 'z', 'fino'].forEach((campo) => { t[campo][i] = mistura(p[campo], q[campo], k); });
     const dono = k < 0.5 ? p : q;
     ['lado', 'cy', 'rolo', 'tras'].forEach((campo) => { t[campo][i] = dono[campo]; });
+    // O lugar no logo 3D só se mistura dentro da mesma meia-lua.
+    const junto = p.rolo && q.rolo && p.lado === q.lado;
+    NO_LOGO.forEach((campo) => { t[campo][i] = junto ? mistura(p[campo], q[campo], k) : dono[campo]; });
   }
   orientar(t, Math.max(1, Math.round(Math.max(3, tw * 0.12) / t.passo)));
   return t;
@@ -181,6 +185,18 @@ export function pontoEm(t, s, saida) {
   saida.rolo = t.rolo[perto];
   saida.tras = t.tras[perto];
   saida.i = perto;
+  return saida;
+}
+
+/** Lugar do ponto no logo 3D: raio, ângulo e sentido. Complementa `pontoEm`, só na entrada e no fecho. */
+export function lugarNoLogo(t, s, saida) {
+  const v = Math.min(t.n - 1, Math.max(0, s / t.passo));
+  const a = Math.min(t.n - 2, Math.floor(v));
+  const junto = t.rolo[a] && t.rolo[a + 1] && t.lado[a] === t.lado[a + 1];
+  const k = junto ? v - a : Math.round(v - a);
+  saida.br = mistura(t.br[a], t.br[a + 1], k);
+  saida.ba = mistura(t.ba[a], t.ba[a + 1], k);
+  saida.bs = mistura(t.bs[a], t.bs[a + 1], k);
   return saida;
 }
 

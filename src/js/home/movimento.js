@@ -6,8 +6,11 @@ import { ligarRolagem } from './rolagem.js';
 const raiz = document.documentElement;
 const menosMovimento = matchMedia('(prefers-reduced-motion: reduce)');
 
-/** `vaiTentar3d`: reserva desde já o lugar dos palcos presos, para a página não pular quando o 3D entrar. */
-export function ligarMovimento(estado, vaiTentar3d) {
+/**
+ * `vaiTentar3d`: reserva desde já o lugar dos palcos presos, para a página não pular quando o 3D entrar.
+ * `montada`: promessa da página inteira; a rolagem mede todas as seções, então espera por ela.
+ */
+export function ligarMovimento(estado, { montada, vaiTentar3d }) {
   if (menosMovimento.matches) return;
   const controle = new AbortController();
   const { signal: sinal } = controle;
@@ -18,7 +21,7 @@ export function ligarMovimento(estado, vaiTentar3d) {
     raiz.classList.remove('anima', 'com-obra');
   }, { signal: sinal });
   girarPalavras(estado, sinal);
-  ligarRolagem(estado, sinal);
+  montada.then(() => { if (!sinal.aborted) ligarRolagem(estado, sinal); });
   criarPausa(estado, document.querySelector('.maquininha'), sinal);
 }
 

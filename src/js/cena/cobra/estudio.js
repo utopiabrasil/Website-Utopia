@@ -3,6 +3,7 @@ import {
   AmbientLight, BackSide, Color, DirectionalLight, DoubleSide, HalfFloatType, LinearSRGBColorSpace, Mesh,
   MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, WebGLRenderTarget,
 } from 'three';
+import { esperarPlaca } from '../folga.js';
 
 const LADO_DO_REFLEXO = 128;
 // largura, altura, lugar (x, y, z), cor e força
@@ -52,6 +53,7 @@ export async function criarReflexo(renderer) {
   }));
   const forno = new PMREMGenerator(renderer);
   const soltarEnsaio = await prepararProgramas(renderer, forno, sala);
+  await esperarPlaca(renderer.getContext());
   const reflexo = forno.fromScene(sala, 0.015, 0.1, 100, { size: LADO_DO_REFLEXO });
   soltarEnsaio();
   forno.dispose();

@@ -1,0 +1,102 @@
+// A entrada e o fecho (U-011): a foto do logo 3D, o logo que vira cobra e a cobra que volta a ser o logo.
+import { expect, test } from '@playwright/test';
+import { contarQuadros, esperarCena, esperarParada, ouvirErros, prepararMedida, rolarPara } from './cena.mjs';
+
+const TELAS = [{ width: 390, height: 844 }, { width: 1440, height: 900 }];
+
+const fotoCarregada = (foto) => foto.locator('img').evaluate((img) => img.complete && img.naturalWidth > 0);
+
+/** Leva o logo da chamada ao meio da tela e devolve a rolagem. */
+const irAoFecho = async (page) => {
+  const topo = await page.locator('.chamada__simbolo').evaluate((el) => {
+    const { top, height } = el.getBoundingClientRect();
+    return Math.round(scrollY + top + height / 2 - innerHeight * 0.4);
+  });
+  await rolarPara(page, topo);
+  return topo;
+};
+
+for (const tela of TELAS) {
+  test(`a foto do logo só sai com o 3D já na tela, e os balões vêm depois da cobra, em ${tela.width}`, async ({ page }) => {
+    const erros = ouvirErros(page);
+    await page.addInitScript(() => {
+      window.ordem = [];
+      const anotar = () => ['tem3d', 'entrou', 'cobra-pronta']
+        .filter((c) => document.documentElement?.classList.contains(c) && !window.ordem.some((o) => o.nome === c))
+        .forEach((nome) => window.ordem.push({ nome, em: performance.now() }));
+      new MutationObserver(anotar).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    });
+    await page.setViewportSize(tela);
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const foto = page.locator('#alvo-abertura .marca');
+    await expect.poll(() => fotoCarregada(foto)).toBe(true);
+    await esperarCena(page);
+    await expect(page.locator('.balao--entra')).toHaveCSS('opacity', '1', { timeout: 10000 });
+    await expect(foto).toHaveCSS('opacity', '0');
+    const ordem = await page.evaluate(() => window.ordem);
+    expect(ordem.map((o) => o.nome)).toEqual(['tem3d', 'entrou', 'cobra-pronta']);
+    expect(ordem[2].em - ordem[0].em, 'os balões esperam a cobra se formar').toBeGreaterThan(1000);
+    expect(erros).toEqual([]);
+  });
+
+  test(`no fim ela volta a ser o logo e para; subindo, vira cobra de novo, em ${tela.width}`, async ({ page }) => {
+    const erros = ouvirErros(page);
+    await prepararMedida(page);
+    await page.setViewportSize(tela);
+    await page.goto('/');
+    await esperarCena(page);
+    const topo = await irAoFecho(page);
+    await expect(page.locator('#pausa')).not.toBeInViewport();
+    // Fechada, nada mais se mexe: os quadros acabam.
+    await expect.poll(async () => (await contarQuadros(page, 400)).desenhados, { timeout: 12000 }).toBe(0);
+    await expect(page.locator('.chamada__simbolo')).toHaveCSS('opacity', '0');
+    const logo = await page.evaluate(() => window.medida3d.quadros.filter((q) => q.desenhos > 0).at(-1).triangulos);
+    await rolarPara(page, topo - tela.height * 1.5);
+    await page.waitForTimeout(1500);
+    const solta = await page.evaluate(() => window.medida3d.quadros.filter((q) => q.desenhos > 0).at(-1).triangulos);
+    expect(logo, 'no fim quem aparece é a peça inteira').not.toBe(solta);
+    expect(erros).toEqual([]);
+  });
+
+  test(`movimento reduzido: fotos do logo na abertura e no fim, em ${tela.width}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize(tela);
+    await page.goto('/');
+    await esperarParada(page, 'movimento-reduzido');
+    await expect(page.locator('canvas')).toHaveCount(0);
+    for (const nome of ['#alvo-abertura .marca', '.chamada__simbolo']) {
+      const foto = page.locator(nome);
+      await foto.scrollIntoViewIfNeeded();
+      await expect(foto).toHaveCSS('opacity', '1');
+      await expect.poll(() => fotoCarregada(foto)).toBe(true);
+    }
+    await expect(page.locator('.balao--entra')).toHaveCSS('opacity', '1');
+  });
+}
+
+test('pausar no meio da entrada mostra os balões e para de desenhar', async ({ page }) => {
+  await prepararMedida(page);
+  await page.goto('/');
+  await esperarCena(page);
+  await page.locator('#pausa').press('Enter');
+  await expect(page.locator('#pausa')).toHaveText('Continuar animação');
+  await expect(page.locator('html')).toHaveClass(/cobra-pronta/);
+  await expect.poll(async () => (await contarQuadros(page, 200)).quadros, { timeout: 3000 }).toBe(0);
+});
+
+test('quem rola no meio da entrada não espera: ela já é cobra', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => document.documentElement.classList.contains('tem3d'));
+  await rolarPara(page, 400);
+  await expect(page.locator('html')).toHaveClass(/cobra-pronta/, { timeout: 900 });
+});
+
+test('quem chega por uma âncora cai no lugar certo e não vê a entrada', async ({ page }) => {
+  const erros = ouvirErros(page);
+  const ancora = '#clientes';
+  await page.goto(`/${ancora}`);
+  await esperarCena(page);
+  await expect.poll(() => page.locator(ancora).evaluate((el) => Math.abs(el.getBoundingClientRect().top) < 140)).toBe(true);
+  await expect(page.locator('html')).toHaveClass(/cobra-pronta/, { timeout: 900 });
+  expect(erros).toEqual([]);
+});

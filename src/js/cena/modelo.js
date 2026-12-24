@@ -2,16 +2,18 @@
 // Contrato com o motor: ./CONTRATO.md.
 import { ehCelular, limita } from './regras.js';
 import { cabecaEm } from './cobra/caminho.js';
-import { criarPose } from './cobra/cabeca.js';
-import { CABECA, criarCobra } from './cobra/corpo.js';
+import { criarCobra } from './cobra/corpo.js';
 import { criarLampadas, criarReflexo } from './cobra/estudio.js';
 import { criarFundo } from './cobra/fundo.js';
 import { criarLuz } from './cobra/luz.js';
-import { moldarCorpo } from './cobra/molda.js';
+import { criarMovimento } from './cobra/movimento.js';
 import { assinaturaDaPagina, lerPagina } from './cobra/pagina.js';
-import { suave } from './cobra/rolo.js';
+import { CABECA, suave } from './cobra/rolo.js';
 import { montarRota } from './cobra/roteiro.js';
 import { criarServicos } from './cobra/servicos.js';
+import { avancar, comecar, DURA, formada, formaEm } from './cobra/transicao.js';
+import { mostrarBaloes } from './entrada.js';
+import { esperarPlaca, respirar } from './folga.js';
 
 /** Lente longa: quase sem perspectiva, o rolo fica igual ao logo em qualquer canto da tela. */
 export const PALCO = { fov: 12, distancia: 32, perto: 1, longe: 80 };
@@ -20,8 +22,8 @@ export const PALCO = { fov: 12, distancia: 32, perto: 1, longe: 80 };
 const ATRASO_S = 0.14;
 /** A entrada dos textos termina depois da primeira medida. */
 const REMEDIR_MS = 1400;
-
-const respirar = () => new Promise((ok) => { setTimeout(ok); });
+/** Pixels antes do fim do rolo em que a cobra já começa a fechar. */
+const FOLGA_DO_FIM = 6;
 
 /** O caminho atual, refeito só quando a largura ou a altura da página muda. */
 function criarRota() {
@@ -49,22 +51,22 @@ function criarPerseguicao(pedirQuadro) {
   };
 }
 
-/** Corpo, cabeça e sombra no lugar certo. Devolve se a cobra aparece na tela. */
-function criarMovimento(cobra) {
-  const { attributes } = cobra.corpo.geometry;
-  const { position, normal, aCorte, aTras } = attributes;
-  const destino = { posicao: position.array, normal: normal.array, corte: aCorte.array, atras: aTras.array };
-  const posar = criarPose(cobra);
-  return (rota, quadro, claroAVista) => {
-    const aparece = moldarCorpo(destino, cobra.aneis, rota, quadro);
-    cobra.grupo.visible = aparece;
-    if (!aparece) return false;
-    Object.values(attributes).forEach((a) => { a.needsUpdate = true; });
-    posar(rota, quadro);
-    const { tw } = rota;
-    cobra.sombra.visible = claroAVista;
-    cobra.sombra.position.set(tw * 0.16 * quadro.u, -tw * 0.34 * quadro.u, -tw * quadro.u);
-    return true;
+/** A linha do tempo da entrada e do fecho (cobra/transicao.js), ligada à rolagem. */
+function criarTransicao() {
+  let estado = null;
+  return ({ rota, macio, rolagem, altura, passou, pausado }) => {
+    const { heroi, roloFim } = rota;
+    estado ??= comecar(rolagem, altura);
+    const antes = estado;
+    const chegou = macio >= roloFim.S1 - FOLGA_DO_FIM;
+    estado = avancar(antes, { dt: Math.min(50, passou) / 1000, rolagem, altura, chegou, pausado });
+    // Em pausa a página fica como na imagem parada: com os balões.
+    if (pausado || formada(estado, rolagem, altura)) mostrarBaloes();
+    return {
+      entrada: estado.entrada,
+      forma: formaEm(estado, { rolagem, altura, heroi, roloFim }),
+      andando: !pausado && (estado.entrada < DURA || (chegou ? estado.fecho < 1 : estado.fecho > 0)),
+    };
   };
 }
 
@@ -97,12 +99,13 @@ function percorrer(cena, fazer) {
 export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro }) {
   const luz = criarLuz();
   const cobra = criarCobra(luz.uniformes, ehCelular(innerWidth));
+  await respirar();
   const servicos = criarServicos();
   const fundo = criarFundo();
   // Os programas da placa são preparados com todas as peças já com forma.
   servicos.arrumar(1);
   cena.add(...criarLampadas(), ...fundo.objetos, cobra.grupo, servicos.grupo);
-  await respirar();
+  await esperarPlaca(renderer.getContext());
   const reflexo = await criarReflexo(renderer);
   cena.environment = reflexo.texture;
   await respirar();
@@ -112,11 +115,14 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
     caminho.medir();
     luz.medir();
   };
-  medir();
+  luz.medir();
+  await respirar();
+  caminho.medir();
   await respirar();
   const relogio = setTimeout(() => { medir(); pedirQuadro(); }, REMEDIR_MS);
   const perseguir = criarPerseguicao(pedirQuadro);
-  const mover = criarMovimento(cobra);
+  const mover = criarMovimento(cobra, luz.uniformes);
+  const transitar = criarTransicao();
   const mostrarServicos = criarVitrine(servicos, medidas);
 
   return {
@@ -132,11 +138,14 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
       });
       const pose = {
         cabeca: cabecaEm(rota.ritmo, macio), nuca: rota.tw * CABECA * 0.72,
-        desloca, tempo: quadro.tempo / 1000, pausado, largura, altura, u,
+        desloca, tempo: quadro.tempo / 1000, pausado, largura, altura, u, celular,
       };
+      const { forma, entrada, andando } = transitar({ ...quadro, rota, macio });
+      const naTela = mover(rota, pose, forma, claroAVista);
+      if (andando && naTela) pedirQuadro();
       const partes = [
-        mover(rota, pose, claroAVista),
-        fundo.atualizar({ ...quadro, rota, desloca, macio }),
+        naTela,
+        fundo.atualizar({ ...quadro, rota, desloca, macio, entrada }),
         mostrarServicos(quadro),
       ];
       return partes.includes(true);

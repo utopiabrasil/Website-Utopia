@@ -1,12 +1,13 @@
 // Lugar e direção da cabeça, balanço de leve quando enrolada e a língua.
 import { Matrix4, Vector3 } from 'three';
 import { pontoEm } from './caminho.js';
-import { CABECA } from './corpo.js';
+import { CABECA } from './rolo.js';
+import { LINGUA } from './transicao.js';
 
 const LINGUA_A_CADA_S = 3.4;
 const LINGUA_DURA_S = 0.55;
 
-export function criarPose({ cabeca, lingua }) {
+export function criarPose({ cabeca, lingua, olhos }) {
   const [frente, fora, lado, eixoZ] = [new Vector3(), new Vector3(), new Vector3(), new Vector3(0, 0, 1)];
   const base = new Matrix4();
   const [ponta, nuca] = [{}, {}];
@@ -19,12 +20,20 @@ export function criarPose({ cabeca, lingua }) {
       geometry.attributes.aTras.needsUpdate = true;
     });
   };
-  const mostrarLingua = (tempo, pausado) => {
-    const k = (tempo % LINGUA_A_CADA_S) / LINGUA_DURA_S;
-    lingua.visible = !pausado && k < 1;
+  // A primeira língua é a da entrada; depois, uma a cada tanto.
+  const mostrarLingua = (tempo, pausado, olhar) => {
+    const k = ((tempo - LINGUA + LINGUA_A_CADA_S) % LINGUA_A_CADA_S) / LINGUA_DURA_S;
+    lingua.visible = !pausado && olhar === 1 && k < 1;
     if (lingua.visible) lingua.scale.set(Math.max(0.001, Math.sin(k * Math.PI)), 1 + Math.sin(k * 25) * 0.25, 1);
   };
-  return function posar({ trilha, tw }, { cabeca: s, desloca, tempo, pausado, largura, altura, u }) {
+  const abrirOlhos = (olhar) => {
+    const aberto = Math.max(0.02, olhar);
+    olhos.forEach((olho) => olho.scale.set(0.17, 0.1 * aberto, 0.11 * aberto));
+  };
+  /** `pronta`: 0 é guardada dentro do logo, 1 é a cabeça inteira. `olhar`: quanto os olhos estão abertos. */
+  return function posar({ trilha, tw }, { cabeca: s, desloca, tempo, pausado, largura, altura, u }, { pronta, olhar }) {
+    cabeca.visible = pronta > 0.02;
+    if (!cabeca.visible) return;
     pontoEm(trilha, s, ponta);
     pontoEm(trilha, s - tw * CABECA, nuca);
     frente.set(ponta.x - nuca.x, nuca.y - ponta.y, ponta.z - nuca.z).normalize();
@@ -36,10 +45,11 @@ export function criarPose({ cabeca, lingua }) {
     cabeca.position.set(
       (nuca.x + frente.x * alcance - largura / 2) * u,
       (altura / 2 - (nuca.y - desloca) + frente.y * alcance) * u,
-      (ponta.z + tw * 0.2) * u,
+      (ponta.z + tw * 0.2) * pronta * u,
     );
-    cabeca.scale.setScalar(tw * u);
-    mostrarLingua(tempo, pausado);
+    cabeca.scale.setScalar(tw * u * (0.72 + 0.28 * pronta));
+    abrirOlhos(olhar);
+    mostrarLingua(tempo, pausado, olhar);
     marcarTras(ponta.tras);
   };
 }

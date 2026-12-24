@@ -1,6 +1,7 @@
 // Monta a cena: tela, câmera, objeto, laço e ouvintes. Não sabe que objeto está desenhando.
 // O objeto vem de ./modelo.js; o contrato está em ./CONTRATO.md.
 import { PerspectiveCamera, Scene, WebGLRenderer } from 'three';
+import { esperarPlaca, respirar } from './folga.js';
 import { criarModelo, PALCO } from './modelo.js';
 import { criarMedidas } from './medidas.js';
 import { criarDesenho, criarLaco } from './laco.js';
@@ -28,6 +29,21 @@ function criarPalco(tela, contexto, sinal) {
   return { renderer, cena, camera, tamanho, ajustar };
 }
 
+/**
+ * Desenha tudo uma vez, num ponto só da tela ainda escondida: cada forma vai para a placa agora.
+ * Sem isto, a peça que aparece no meio da animação chega inteira num quadro só e estoura o limite de dados dele.
+ */
+function enviarFormas({ renderer, cena, camera }) {
+  const escondidos = [];
+  cena.traverse((o) => { if (!o.visible) escondidos.push(o); });
+  escondidos.forEach((o) => { o.visible = true; });
+  renderer.setScissor(0, 0, 1, 1);
+  renderer.setScissorTest(true);
+  renderer.render(cena, camera);
+  renderer.setScissorTest(false);
+  escondidos.forEach((o) => { o.visible = false; });
+}
+
 function ligarOuvintes({ laco, modelo, medidas, tela, sinal, parar }) {
   const opcoes = { signal: sinal, passive: true };
   const remedir = () => {
@@ -45,12 +61,9 @@ function ligarOuvintes({ laco, modelo, medidas, tela, sinal, parar }) {
   // Fonte que chega, imagem que carrega, texto que muda: tudo o que empurra a página passa por aqui.
   const olho = new ResizeObserver(remedir);
   olho.observe(document.body);
-  document.fonts.ready.then(remedir);
+  if (document.fonts.status !== 'loaded') document.fonts.ready.then(remedir);
   sinal.addEventListener('abort', () => olho.disconnect(), { once: true });
 }
-
-/** Devolve a vez ao navegador entre as partes da montagem: toque e rolagem não esperam tudo de uma vez. */
-const respirar = () => new Promise((ok) => { setTimeout(ok); });
 
 export async function iniciar({ tela, contexto, estado, sinal, parar, aoPrimeiroQuadro }) {
   await respirar();
@@ -71,7 +84,10 @@ export async function iniciar({ tela, contexto, estado, sinal, parar, aoPrimeiro
   sinal.addEventListener('abort', modelo.soltar, { once: true });
   // Compila antes de aparecer: o primeiro quadro não trava a rolagem.
   await palco.renderer.compileAsync(palco.cena, palco.camera);
-  await respirar();
+  await esperarPlaca(contexto);
+  if (sinal.aborted) return;
+  enviarFormas(palco);
+  await esperarPlaca(contexto);
   if (sinal.aborted) return;
   laco = criarLaco({ desenho: criarDesenho({ palco, modelo, medidas, estado }), estado, parar });
   sinal.addEventListener('abort', laco.encerrar, { once: true });

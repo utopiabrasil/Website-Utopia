@@ -1,8 +1,10 @@
 // Põe os anéis do corpo no caminho, quadro a quadro. Sem criar objeto e sem raiz quadrada: é a conta mais cara da cena.
 import { limita } from '../regras.js';
-import { pontoEm } from './caminho.js';
+import { lugarNoLogo, pontoEm } from './caminho.js';
+import { fundirAnel, poseDoLogo } from './fusao.js';
 import { suave } from './rolo.js';
 import { ACHATA, LADOS, SECAO } from './secao.js';
+import { SO_COBRA } from './transicao.js';
 
 const SX = Float32Array.from(SECAO, (s) => s.x);
 const SY = Float32Array.from(SECAO, (s) => s.y);
@@ -39,20 +41,24 @@ function escreverAnel(destino, i, { x, y, z, meia, lado, base, R, u, tras }, tri
     normal[p + 1] = ly * CX[j] + ny * CY[j];
     normal[p + 2] = nz * CY[j];
     corte[o] = lado ? (lado * (y + sobe - base)) / R + FOLGA_DO_CORTE : 1;
-    atras[o] = tras;
+    if (atras[o] !== tras) {
+      atras[o] = tras;
+      destino.trasMudou = true;
+    }
   }
 }
 
 /**
  * `destino` são os vetores da malha; o anel 0 é o rabo e o último fica dentro da cabeça.
  * `quadro`: cabeca (distância no caminho), desloca, tempo em segundos, largura, altura, u (unidade por pixel), nuca.
- * Devolve se algum anel está na tela.
+ * `forma` (transicao.js) diz quanto dela é o logo 3D. Devolve se algum anel está na tela.
  */
-export function moldarCorpo(destino, aneis, rota, quadro) {
+export function moldarCorpo(destino, aneis, rota, quadro, forma = SO_COBRA) {
   const { trilha, comprimento, tw, R } = rota;
   const { cabeca, desloca, tempo, largura, altura, u, nuca } = quadro;
   const anel = { R, u };
   const ponto = {};
+  const pose = forma.lugar && poseDoLogo(forma, rota, quadro);
   let aparece = false;
   for (let i = 0; i < aneis; i += 1) {
     const d = nuca + (1 - i / (aneis - 1)) * (comprimento - nuca);
@@ -71,6 +77,10 @@ export function moldarCorpo(destino, aneis, rota, quadro) {
     anel.base = altura / 2 - (ponto.cy - desloca);
     anel.tras = ponto.tras;
     escreverAnel(destino, i, anel, trilha, t);
+    if (pose) {
+      const m = ponto.lado ? forma.abertura(i / (aneis - 1)) : 1;
+      fundirAnel(destino, i, { aneis, lados: LADOS, m, lugar: lugarNoLogo(trilha, s, ponto), pose, folga: FOLGA_DO_CORTE, alisa: forma.alisa });
+    }
     if (!aparece) aparece = anel.meia > 0 && px > -tw && px < largura + tw && py > -tw && py < altura + tw;
   }
   return aparece;

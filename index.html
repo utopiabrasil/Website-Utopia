@@ -7,6 +7,8 @@
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/svg+xml" href="/assets/Logos/Logo_Utopia.svg" />
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/home/logo3d.webp" as="image" type="image/webp" media="(min-width: 900px)" />
+  <link rel="preload" href="/assets/home/logo3d-c.webp" as="image" type="image/webp" media="(max-width: 899px)" />
   <link rel="stylesheet" href="/src/css/base.css" />
   <link rel="stylesheet" href="/src/css/home.css" />
   <link rel="stylesheet" href="/src/css/home-movimento.css" />
@@ -59,7 +61,7 @@
 
     <div class="maquininha">
       <div class="alvo alvo--abertura" id="alvo-abertura">
-        <svg class="simbolo" aria-hidden="true" focusable="false"><use href="#cobra"/></svg>
+        <picture class="marca" aria-hidden="true"><source media="(max-width: 899px)" srcset="/assets/home/logo3d-c.webp" width="688" height="447"><img src="/assets/home/logo3d.webp" width="1235" height="802" alt=""></picture>
       </div>
       <p class="balao balao--entra" aria-hidden="true"><span id="entra">Quanto custa?</span></p>
       <p class="balao balao--sai" aria-hidden="true"><small>Exemplo</small><span id="sai">Respondido e anotado</span></p>
@@ -226,7 +228,7 @@
 </section>
 
 <section class="chamada" aria-labelledby="chamada-titulo">
-  <svg class="chamada__simbolo simbolo--preto" viewBox="-3 -3 188.3 125.7" aria-hidden="true" focusable="false"><use href="#cobra"/></svg>
+  <picture class="chamada__simbolo" aria-hidden="true"><source media="(max-width: 899px)" srcset="/assets/home/logo3d-preto-c.webp" width="688" height="447"><img src="/assets/home/logo3d-preto.webp" width="1235" height="802" loading="lazy" alt=""></picture>
   <h2 id="chamada-titulo">Qual tarefa trava o seu dia?</h2>
   <p>Conte para a gente. Dizemos se dá para resolver com sistema e por onde começar.</p>
   <a class="botao botao--grande" href="https://wa.me/5527992630725?text=Ol%C3%A1!%20Quero%20falar%20sobre%20um%20projeto%20para%20o%20meu%20neg%C3%B3cio.">Falar no WhatsApp</a>

@@ -4,6 +4,7 @@ import {
   SRGBColorSpace,
 } from 'three';
 import { limita } from '../regras.js';
+import { suave } from './rolo.js';
 
 const LADO = 128;
 const CENTRO = 57.4 / 119.68;
@@ -43,16 +44,16 @@ export function criarFundo() {
   const contorno = criarContorno();
   return {
     objetos: [brilho, contorno],
-    /** `ponto(x, y)` leva pixels da tela para a cena. Devolve se algum dos dois aparece. */
-    atualizar({ rota, rolagem, desloca, macio, altura, unidade: u, ponto }) {
+    /** `entrada`: segundos desde o começo da entrada; o brilho acende com ela. `ponto(x, y)` leva pixels da tela para a cena. Devolve se algum dos dois aparece. */
+    atualizar({ rota, rolagem, desloca, macio, entrada, altura, unidade: u, ponto }) {
       const { R, tw, heroi, roloObra, H } = rota;
       const forca = 1 - limita(rolagem / (H * 0.5));
       brilho.visible = forca > 0.01;
       if (brilho.visible) {
         const { x, y } = ponto(heroi.cx, heroi.cy - desloca);
-        brilho.position.set(x, y, -R * u);
+        brilho.position.set(x, y, -R * 1.6 * u);
         brilho.scale.set(R * 5.4 * u, R * 4.2 * u, 1);
-        brilho.material.opacity = 0.2 * forca;
+        brilho.material.opacity = 0.2 * forca * suave(limita((entrada - 0.3) / 1.1));
       }
       const yObra = roloObra ? roloObra.cy - desloca : Infinity;
       const pronto = roloObra ? limita((macio - roloObra.S0) / (roloObra.S1 - roloObra.S0)) : 1;

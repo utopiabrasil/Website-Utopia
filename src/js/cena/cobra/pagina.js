@@ -34,7 +34,7 @@ export function lerPagina() {
     W, H: window.innerHeight, movel: W < 900, pagina: document.documentElement.scrollHeight,
     maquina: caixa(um('.maquina')), presoAlto: preso.offsetHeight, obra: lerObra(),
     msg: noPreso(exemplo.querySelector('.msg')), saida: noPreso(exemplo.querySelector('.saida')), alvo: noPreso(um('#alvo-maquina')),
-    abre: caixa(um('#alvo-abertura')), fecha: caixa(um('.chamada__simbolo')),
+    abre: caixa(um('.marca')), fecha: caixa(um('.chamada__simbolo')),
     quem: caixa(um('.quem')), alvoQuem: caixa(um('#alvo-quem')),
     bq: caixa(um('.mundo.bq')), cenas: [...document.querySelectorAll('.cena-bq__tela')].map((el) => caixa(el)),
     conversa: caixa(um('.co__conversa')), clientes: caixa(um('.clientes')),

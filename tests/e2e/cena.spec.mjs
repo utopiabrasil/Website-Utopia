@@ -244,7 +244,9 @@ test('no celular, respirando, desenha até 30 vezes por segundo', async ({ page 
   await page.setViewportSize(CELULAR);
   await page.goto('/');
   await esperarCena(page);
-  await page.waitForTimeout(600);
+  // A entrada anda na velocidade da tela; a respiração começa depois dela.
+  await expect(page.locator('html')).toHaveClass(/cobra-pronta/, { timeout: 10000 });
+  await page.waitForTimeout(1200);
   // Conta pelo relógio dos quadros: com o computador ocupado, a espera de 2 s passa de 2 s.
   const porSegundo = await page.evaluate(async () => {
     const inicio = window.medida3d.quadros.length;

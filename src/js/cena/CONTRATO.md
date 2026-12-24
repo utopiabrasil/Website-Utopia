@@ -30,7 +30,22 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
 
 ## Entrada
 
-`entrada.js` diz como o 3D aparece (`entrar`) e some (`sair`). `entrar` só é chamada com tudo baixado, compilado e o primeiro quadro desenhado. A transição do logo para a cobra (U-011) troca esse arquivo.
+`entrada.js` cuida das classes no `<html>`, nesta ordem:
+
+| Classe | Quando | Efeito |
+|---|---|---|
+| `tem3d` | tudo baixado, compilado e o primeiro quadro desenhado | a tela 3D aparece por cima da foto do logo |
+| `entrou` | um quadro depois | a foto sai; ninguém vê a troca, porque o quadro é igual a ela |
+| `cobra-pronta` | cobra formada, em pausa ou sem 3D | os balões aparecem |
+
+- O tempo e a forma da entrada e do fecho estão em `cobra/transicao.js`, em contas puras. `modelo.js` avança esse estado; `cobra/fusao.js` leva cada ponto do corpo ao bloco do logo (`cobra/bloco.js`).
+- Enquanto nenhum sulco abriu, quem aparece é a peça inteira (`cobra/peca.js`).
+- `.marca`, em `home.css`, é a régua: a foto e o 3D medem a mesma caixa.
+- As quatro fotos `assets/home/logo3d*.webp` são deste material, luz e ângulo. Mudou algum deles, peça fotos novas ao Designer.
+
+## Preparar sem travar
+
+`carregar.js` só pede a cena com a página carregada e montada (`home/montagem.js` solta uma seção por quadro). Na cena, `folga.js` divide o preparo: `respirar()` entre uma parte e outra, `esperarPlaca()` antes de usar o que a placa ainda compila. Trabalho novo e demorado no preparo segue o mesmo caminho.
 
 A luz da cobra (`cobra/estudio.js`) prepara os programas da placa antes de usar, com partes internas do three 0.184.0. Ao trocar a versão, rode `cena-custo.spec.mjs` de novo.
 

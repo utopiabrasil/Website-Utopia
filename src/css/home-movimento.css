@@ -1,30 +1,33 @@
 /* Movimento da home. Regra: o estado parado, em home.css, é o visual inteiro. Cada efeito sai dele e volta para ele.
    .anima: movimento ligado. .com-obra: o aparelho vai tentar o 3D. .tem3d: o 3D está desenhando. Tudo vem do home.js. */
 
+/* ---------- montagem em partes ---------- */
+/* home/montagem.js solta uma seção por quadro, antes de o 3D começar */
+.espera { content-visibility: auto; contain-intrinsic-size: auto 100vh; }
+
 /* ---------- a tela 3D ---------- */
 /* cena 3D: uma tela fixa para a página toda, criada por cena/carregar.js. Acima dos fundos de seção, abaixo dos textos.
    .tem3d entra no primeiro quadro desenhado e sai se a cena parar. Seção não pode ganhar camada própria
    (transform, opacity, filter, isolation, will-change, z-index), senão o objeto some atrás dela. */
-#cena { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 500ms var(--curva); }
+#cena { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 1; pointer-events: none; opacity: 0; }
 .tem3d #cena { opacity: 1; }
 .tem3d .simbolo { opacity: 0; }
+/* a foto do logo sai só depois de o 3D já ter desenhado o mesmo logo por cima */
+.tem3d.entrou .marca { opacity: 0; }
+/* os balões entram quando o logo já virou cobra; se o 3D não vier, cena/entrada.js marca do mesmo jeito */
+.com-obra:not(.cobra-pronta) .balao { opacity: 0; }
 .tem3d .palco { isolation: auto; }
 .tem3d :is(.abertura__texto, .maquininha, .maquina__titulo, .exemplos, .maquina__nota, .quem__frase, .quem__texto,
   .projetos__cabeca, .mundo__texto, .servicos__cabeca, .lista, .clientes > *, .trilho, .como__cabeca,
-  .chamada > :not(svg), .rodape > *) { position: relative; z-index: 2; }
+  .chamada > :not(.chamada__simbolo), .rodape > *) { position: relative; z-index: 2; }
 .tem3d .maquina__preso { z-index: 2; }
 /* celular: os passos passam por baixo do palco da obra, não por cima do símbolo */
 @media (max-width: 899px) { .tem3d.com-obra :is(.trilho, .lista) { z-index: auto; } }
 
-/* abertura: o símbolo é grande e passa na frente da palavra gigante. O tamanho vale desde o começo:
-   mudar na entrada do 3D conta como pulo da página. */
+/* abertura: o símbolo passa na frente da palavra gigante. O tamanho vale desde o começo: mudar na entrada do 3D conta como pulo. */
 .tem3d .eco { fill: #181818; }
-.com-obra .alvo--abertura { inset: -2% -16% 0 -6%; }
-/* o 3D guarda uma folga em volta: assim a imagem parada espera no mesmo lugar e quase do mesmo tamanho */
-.com-obra .alvo--abertura .simbolo { scale: .75; }
 @media (min-width: 900px) {
   .com-obra .eco { max-height: 58vh; }
-  .com-obra .alvo--abertura { inset: -6% -20% -4% 0; }
 }
 
 /* produtos: as telas ficam na frente da cobra, ela passa por trás delas */
@@ -191,7 +194,7 @@
 .anima .trilho h3 { opacity: .5; transform: translateX(var(--e4)); transition: opacity 400ms var(--curva), transform 500ms cubic-bezier(.16, 1, .3, 1); }
 .anima .trilho li.chegou h3 { opacity: 1; transform: none; }
 
-/* 8. chamada final: o símbolo volta. Sem 3D, fica a cobra enrolada em SVG. */
+/* 8. chamada final: o símbolo volta. Sem 3D, fica a foto do logo. */
 .anima .chamada { position: relative; overflow-x: clip; }
 .tem3d .chamada__simbolo { opacity: 0; }
 
@@ -202,5 +205,5 @@
   transform-origin: bottom; transform: scaleY(calc(1 - var(--p, 1)));
 }
 
-/* a cobra enrolada na chamada precisa do mesmo tamanho da abertura */
-.tem3d .chamada__simbolo { width: min(560px, 80vw); }
+/* o logo da chamada precisa do mesmo tamanho da abertura */
+.com-obra .chamada__simbolo { width: min(560px, 80vw); }

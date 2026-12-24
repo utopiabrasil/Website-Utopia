@@ -25,7 +25,8 @@ async function esperarFolga() {
   return carga;
 }
 
-test.describe.configure({ timeout: 120000 });
+// Até cinco visitas, cada uma num navegador novo: com o computador ocupado elas não cabem em dois minutos.
+test.describe.configure({ timeout: 300000 });
 
 async function deixarLento(page) {
   const cdp = await page.context().newCDPSession(page);
@@ -48,6 +49,31 @@ const rolarMedindo = (page) => page.evaluate(async () => {
     texturasMB: window.medida3d.texturasMB,
   };
 });
+
+/** Quadros da entrada (o primeiro prepara a placa e conta no teste de travada) e do fecho, com a página parada em cada um. */
+async function medirTransicoes(page) {
+  const desenhados = (inicio) => page.evaluate((i) => window.medida3d.quadros.slice(i).filter((q) => q.desenhos > 0), inicio);
+  await expect(page.locator('html')).toHaveClass(/cobra-pronta/, { timeout: 15000 });
+  const entrada = (await desenhados(0)).slice(1);
+  const inicio = await page.evaluate(() => {
+    const { top, height } = document.querySelector('.chamada__simbolo').getBoundingClientRect();
+    scrollTo({ top: scrollY + top + height / 2 - innerHeight * 0.4, behavior: 'instant' });
+    return window.medida3d.quadros.length;
+  });
+  await page.waitForTimeout(4000);
+  return { entrada, fecho: await desenhados(inicio) };
+}
+
+const casas = (n) => Math.round(n * 100) / 100;
+/** Pior quadro em peso e contagem; média em tempo. */
+function resumir(quadros) {
+  const media = (campo) => casas(quadros.reduce((s, q) => s + q[campo], 0) / quadros.length);
+  const pior = (campo) => casas(Math.max(...quadros.map((q) => q[campo])));
+  return {
+    triangulos: pior('triangulos'), desenhos: pior('desenhos'), dadosKB: pior('dadosKB'),
+    leituras: pior('leituras'), leiturasMs: media('leiturasMs'), cpuMs: media('cpuMs'),
+  };
+}
 
 const somarBloqueio = (tarefas) => Math.round(tarefas.reduce((s, t) => s + Math.max(0, t.ms - 50), 0));
 
@@ -87,18 +113,27 @@ for (const [aparelho, tela] of Object.entries(TELAS)) {
     const { quadros, pixels, texturasMB } = await rolarMedindo(page);
     expect(quadros.length, 'quadros desenhados na rolagem').toBeGreaterThan(40);
 
-    const media = (campo) => quadros.reduce((s, q) => s + q[campo], 0) / quadros.length;
-    const pior = (campo) => Math.max(...quadros.map((q) => q[campo]));
-    const casas = (n) => Math.round(n * 100) / 100;
-    const medida = {
-      triangulos: pior('triangulos'), desenhos: pior('desenhos'), dadosKB: casas(pior('dadosKB')),
-      leituras: pior('leituras'), leiturasMs: casas(media('leiturasMs')), cpuMs: casas(media('cpuMs')),
-    };
+    const medida = resumir(quadros);
     const { quadro, ...resto } = LIMITES_3D[aparelho];
     const tamanhos = { texturasMB: casas(texturasMB), pixels };
     process.stdout.write(`[medida] quadro no ${aparelho}: ${JSON.stringify({ ...medida, ...tamanhos, quadros: quadros.length })}\n`);
     expect(excessosDoQuadro(medida, quadro)).toEqual([]);
     expect(excessosDoQuadro(tamanhos, { texturasMB: resto.texturasMB, pixels: resto.pixels })).toEqual([]);
+  });
+
+  test(`custo por quadro da entrada e do fecho, processador 4x mais lento, no ${aparelho}`, async ({ page }) => {
+    await esperarFolga();
+    await prepararMedida(page);
+    await page.setViewportSize(tela);
+    await deixarLento(page);
+    await page.goto('/');
+    await esperarCena(page);
+    for (const [nome, quadros] of Object.entries(await medirTransicoes(page))) {
+      expect(quadros.length, `quadros desenhados: ${nome}`).toBeGreaterThan(10);
+      const medida = resumir(quadros);
+      process.stdout.write(`[medida] ${nome} no ${aparelho}: ${JSON.stringify({ ...medida, quadros: quadros.length })}\n`);
+      expect(excessosDoQuadro(medida, LIMITES_3D[aparelho].quadro), nome).toEqual([]);
+    }
   });
 
   // Outro programa no computador só soma tempo, nunca tira: uma visita dentro do limite prova que o código cabe nele.

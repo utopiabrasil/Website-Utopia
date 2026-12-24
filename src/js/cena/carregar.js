@@ -30,6 +30,7 @@ async function abrir(estado, aoParar) {
   const palco = criarTela();
   if (!palco) {
     estado.cena = { situacao: 'parada', motivo: 'sem-webgl2' };
+    sair();
     aoParar();
     return;
   }
@@ -71,8 +72,8 @@ async function abrir(estado, aoParar) {
   }
 }
 
-/** `estado` é o window.utopia: a página escreve, a cena lê. `aoParar` avisa que o 3D não veio ou parou. */
-export function prepararCena(estado, { aoParar }) {
+/** `estado` é o window.utopia: a página escreve, a cena lê. `montada`: a página inteira. `aoParar` avisa que o 3D não veio ou parou. */
+export function prepararCena(estado, { montada, aoParar }) {
   const motivo = motivoParaFicarParada(lerAparelho());
   if (motivo) {
     estado.cena = { situacao: 'parada', motivo };
@@ -81,6 +82,9 @@ export function prepararCena(estado, { aoParar }) {
   const quandoFolgar = () => (window.requestIdleCallback
     ? requestIdleCallback(() => abrir(estado, aoParar), { timeout: 2000 })
     : setTimeout(() => abrir(estado, aoParar), 200));
-  if (document.readyState === 'complete') quandoFolgar();
-  else addEventListener('load', quandoFolgar, { once: true });
+  const carregada = new Promise((ok) => {
+    if (document.readyState === 'complete') ok();
+    else addEventListener('load', ok, { once: true });
+  });
+  Promise.all([carregada, montada]).then(quandoFolgar);
 }
