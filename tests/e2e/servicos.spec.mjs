@@ -80,6 +80,8 @@ test('modelo com movimento reduzido: desenhos parados, sem 3D e sem botão de pa
 test('página não encontrada leva ao início', async ({ page }) => {
   await page.goto('/404.html');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Esta página não existe.');
+  // a cobra parada tem de chegar: a imagem é o único desenho da tela
+  await expect.poll(() => page.locator('.perdida__cena').evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
   await page.getByRole('link', { name: 'Ir para o início' }).click();
   await expect(page).toHaveURL(/\/$/);
 });
