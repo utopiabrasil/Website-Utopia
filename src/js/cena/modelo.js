@@ -8,6 +8,7 @@ import { criarLuz } from './cobra/luz.js';
 import { criarMovimento } from './cobra/movimento.js';
 import { assinaturaDaPagina, lerPagina } from './cobra/pagina.js';
 import { CABECA, suave } from './cobra/rolo.js';
+import { criarObjetosDaAbertura } from './cobra/objetos-cena.js';
 import { montarRota } from './cobra/roteiro.js';
 import { criarServicos } from './cobra/servicos.js';
 import { avancar, DURA, formaEm } from './cobra/transicao.js';
@@ -112,9 +113,10 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
   await respirar();
   const servicos = criarServicos();
   const fundo = criarFundo();
+  const objetos = criarObjetosDaAbertura({ medidas, sinal, pedirQuadro });
   // Os programas da placa são preparados com todas as peças já com forma.
   servicos.arrumar(1);
-  cena.add(...criarLampadas(), ...fundo.objetos, cobra.grupo, servicos.grupo);
+  cena.add(...criarLampadas(), ...fundo.objetos, cobra.grupo, servicos.grupo, objetos.grupo);
   await esperarPlaca(renderer.getContext());
   const reflexo = await criarReflexo(renderer);
   cena.environment = reflexo.texture;
@@ -159,6 +161,7 @@ export async function criarModelo({ cena, renderer, medidas, sinal, pedirQuadro 
         naTela,
         fundo.atualizar({ ...quadro, rota, desloca, macio, entrada: quadro.tempo / 1000 }),
         mostrarServicos(quadro),
+        objetos.mostrar(quadro),
       ];
       return partes.includes(true);
     },

@@ -6,8 +6,8 @@ export const PECAS = 12;
 const mistura = (a, b, k) => a + (b - a) * k;
 
 /** Peça: lugar (x, y, z), largura, altura, raio do canto, cor (0 a 3) e espessura. */
-const peca = (x, y, z, l, a, r, cor, d = 0.14) => ({ x, y, z, l, a, r, cor, d });
-const linha = (x, y, z, l, cor = 3) => peca(x, y, z, l, 0.13, 0.065, cor, 0.06);
+export const peca = (x, y, z, l, a, r, cor, d = 0.14) => ({ x, y, z, l, a, r, cor, d });
+export const linha = (x, y, z, l, cor = 3) => peca(x, y, z, l, 0.13, 0.065, cor, 0.06);
 /** A peça nasce crescendo do próprio centro. */
 const cresce = (p, k) => ({ ...p, l: p.l * k, a: p.a * k, r: p.r * k, d: p.d * k });
 
@@ -98,14 +98,19 @@ export function arranjo(t) {
   const f = limita(t - i);
   const de = i ? CENAS[i - 1](1) : [];
   const para = CENAS[i](limita((f - 0.1) / 0.8));
-  const troca = limita(f / 0.34);
-  return Array.from({ length: PECAS }, (_, n) => {
+  return trocar(de, para, limita(f / 0.34));
+}
+
+/** De um arranjo ao outro, `troca` de 0 a 1. `rx` e `rz` (giro da peça) são opcionais. */
+export function trocar(de, para, troca, quantas = PECAS) {
+  return Array.from({ length: quantas }, (_, n) => {
     const [a, b] = [de[n] ?? VAZIA, para[n] ?? VAZIA];
     // Cada peça sai um pouco depois da anterior: o rearranjo se lê.
-    const k = suave(limita(troca * 1.45 - (n / PECAS) * 0.45));
+    const k = suave(limita(troca * 1.45 - (n / quantas) * 0.45));
     const salto = Math.sin(k * Math.PI);
     return {
       x: mistura(a.x, b.x, k), y: mistura(a.y, b.y, k), z: mistura(a.z, b.z, k) + salto * 0.7, giro: salto * 0.9,
+      rx: mistura(a.rx ?? 0, b.rx ?? 0, k), rz: mistura(a.rz ?? 0, b.rz ?? 0, k),
       l: mistura(a.l, b.l, k), a: mistura(a.a, b.a, k), r: mistura(a.r, b.r, k), d: mistura(a.d, b.d, k),
       // Peça que ainda não existia já nasce na cor nova; a que sobra some na cor antiga.
       corDe: a.l ? a.cor : b.cor, corPara: b.l ? b.cor : a.cor, k,
