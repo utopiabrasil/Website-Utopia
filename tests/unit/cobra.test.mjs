@@ -77,6 +77,20 @@ test('a cabeça anda aos poucos: 1 px de rolagem anda no máximo 12 px', () => {
   }
 });
 
+test('o corpo nunca dobra sobre si: nenhuma curva à vista é mais fechada que 0,45 grossura', () => {
+  for (const [W, H] of TELAS) {
+    const { trilha: t, tw } = montarRota(pagina(W, H));
+    const v = Math.max(1, Math.round((tw * 0.25) / t.passo));
+    const rumo = (a, b) => Math.atan2(t.y[b] - t.y[a], t.x[b] - t.x[a]);
+    for (let i = v; i < t.n - v; i += 1) {
+      if (t.x[i] < -tw || t.x[i] > W + tw) continue;
+      const vira = rumo(i, i + v) - rumo(i - v, i);
+      const raio = (v * t.passo) / Math.max(1e-6, Math.abs(Math.atan2(Math.sin(vira), Math.cos(vira))));
+      assert.ok(raio > tw * 0.45, `${W}x${H}: raio de ${(raio / tw).toFixed(2)} grossura na amostra ${i} de ${t.n}`);
+    }
+  }
+});
+
 test('ir ao fim e voltar dá a mesma pose: a posição só depende da rolagem', () => {
   const rota = montarRota(pagina(390, 844));
   const [ida, volta] = [novoDestino(40), novoDestino(40)];

@@ -1,6 +1,7 @@
 // O caminho da cobra: um só, da abertura à chamada final. Contas puras, em pixels da página, com y para baixo.
 // A cabeça avança por ele e o corpo passa exatamente por onde ela passou.
 import { limita } from '../regras.js';
+import { curvar } from './curva.js';
 import { rolo } from './rolo.js';
 
 const mistura = (a, b, k) => a + (b - a) * k;
@@ -27,8 +28,21 @@ function catmull(p0, p1, p2, p3, t) {
 
 const espelho = (a, b) => ({ x: 2 * a.x - b.x, y: 2 * a.y - b.y });
 
-/** Liga as chaves por curvas. Devolve os pontos novos (sem repetir o primeiro) e a marca de rolagem de cada chave. */
-function ligar(chaves, inicio) {
+/** Menor curva para sair do rolo ou entrar nele, em grossuras: abaixo disso o corpo dobra sobre si e a ponta parece cortada. */
+const CURVA_DO_ROLO = 1.4;
+const rumo = (a, b) => Math.atan2(b.y - a.y, b.x - a.x);
+
+/** De `a` até `b`, cada um com a sua direção `g`, na forma dos pontos da Catmull-Rom. */
+function contornar(a, b, raio) {
+  const pontos = curvar(a, b, raio, 6);
+  return pontos.map(({ x, y }, i) => ({ x, y, z: mistura(a.z, b.z, (i + 1) / pontos.length) }));
+}
+
+/**
+ * Liga as chaves por curvas. Devolve os pontos novos (sem repetir o primeiro) e a marca de rolagem de cada chave.
+ * `sai` e `entra`: a direção do rolo em cada ponta, quando há rolo ali; `raio` é a menor curva nesses dois lugares.
+ */
+function ligar(chaves, inicio, { sai, entra, raio }) {
   const pontos = [];
   const marcas = [];
   for (let k = 0; k < chaves.length - 1; k += 1) {
@@ -36,12 +50,17 @@ function ligar(chaves, inicio) {
     const p0 = chaves[k - 1] ?? espelho(p1, p2);
     const p3 = chaves[k + 2] ?? espelho(p2, p1);
     const n = Math.max(2, Math.ceil(distancia(p1, p2) / 6));
-    for (let a = 1; a <= n; a += 1) {
+    const noRolo = [k === 0 ? sai : null, k === chaves.length - 2 ? entra : null];
+    const g = (t) => rumo(catmull(p0, p1, p2, p3, t), catmull(p0, p1, p2, p3, t + 0.01));
+    const linha = noRolo.some((v) => v !== null)
+      ? contornar({ ...p1, g: noRolo[0] ?? g(0) }, { ...p2, g: noRolo[1] ?? g(0.99) }, raio)
+      : Array.from({ length: n }, (_, a) => catmull(p0, p1, p2, p3, (a + 1) / n));
+    linha.forEach((ponto, a) => {
       pontos.push({
-        ...catmull(p0, p1, p2, p3, a / n),
-        lado: 0, cy: 0, rolo: 0, fino: 0, br: 0, ba: 0, bs: 0, tras: p2.tras ?? 0, onda: mistura(p1.onda ?? 0, p2.onda ?? 0, a / n),
+        ...ponto,
+        lado: 0, cy: 0, rolo: 0, fino: 0, br: 0, ba: 0, bs: 0, tras: p2.tras ?? 0, onda: mistura(p1.onda ?? 0, p2.onda ?? 0, (a + 1) / linha.length),
       });
-    }
+    });
     if (p2.S !== undefined) marcas.push({ S: p2.S, i: inicio + pontos.length - 1 });
   }
   return { pontos, marcas };
@@ -63,6 +82,22 @@ function serpentear(pontos, tw, { temAntes, temDepois }) {
     const d = Math.sin((s / (tw * 8)) * Math.PI * 2) * tw * 0.6 * p.onda * perto;
     return { ...p, x: p.x - ((b.y - a.y) / m) * d, y: p.y + ((b.x - a.x) / m) * d };
   });
+}
+
+/** Tira os bicos que a serpentina deixa nas curvas fechadas: média com os vizinhos. As pontas, que tocam o rolo, não saem do lugar. */
+function abrandar(pontos, janela, vezes = 6) {
+  if (vezes === 0) return pontos;
+  const media = pontos.map((p, i) => {
+    const alcance = Math.min(janela, Math.floor(i / 3), Math.floor((pontos.length - 1 - i) / 3));
+    let [x, y] = [0, 0];
+    for (let k = i - alcance; k <= i + alcance; k += 1) {
+      x += pontos[k].x;
+      y += pontos[k].y;
+    }
+    const n = 2 * alcance + 1;
+    return { ...p, x: x / n, y: y / n };
+  });
+  return abrandar(media, janela, vezes - 1);
 }
 
 /** Quantos pixels a cabeça pode andar por pixel de rolagem. */
@@ -115,9 +150,13 @@ export function montarCaminho(itens, R, tw) {
     } else {
       const achado = itens.findIndex((it, n) => n > i && it.rolo);
       const j = achado < 0 ? itens.length : achado;
-      const depois = itens[j] ? [emPixel(itens[j])[0]] : [];
-      const trecho = ligar([pontos.at(-1), ...itens.slice(i, j), ...depois], pontos.length);
-      pontos.push(...serpentear(trecho.pontos, tw, { temAntes: true, temDepois: depois.length > 0 }));
+      const proximo = itens[j] ? emPixel(itens[j]) : null;
+      const depois = proximo ? [proximo[0]] : [];
+      const trecho = ligar([pontos.at(-1), ...itens.slice(i, j), ...depois], pontos.length, {
+        sai: rumo(pontos.at(-2), pontos.at(-1)), entra: proximo && rumo(proximo[0], proximo[1]), raio: tw * CURVA_DO_ROLO,
+      });
+      const onda = serpentear(trecho.pontos, tw, { temAntes: true, temDepois: depois.length > 0 });
+      pontos.push(...abrandar(onda, Math.max(1, Math.round(tw / 6))));
       marcas.push(...trecho.marcas);
       i = j;
     }
