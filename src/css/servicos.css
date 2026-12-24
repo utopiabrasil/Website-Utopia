@@ -1,10 +1,25 @@
-/* Página não encontrada (U-007). Botão, topo, rodapé e cores vêm de base.css; as páginas de serviço usam servico-cena.css. */
-h1 { font-size: clamp(2.375rem, 1.1rem + 5.4vw, 5rem); line-height: 1.02; letter-spacing: -.045em; }
+/* Página não encontrada (U-007), no desenho da abertura das páginas de serviço. Botão, topo, rodapé e cores vêm de base.css.
+   O 3D é uma imagem parada, gerada da cena do site (docs/design/u007-404/): a página não baixa a cena. */
+h1 { font-size: clamp(2.25rem, 1.1rem + 5vw, 5.25rem); line-height: 1.02; letter-spacing: -.045em; }
 
-/* ---------- página não encontrada ---------- */
-.perdida { min-height: 100svh; padding: calc(var(--topo) + var(--e7)) var(--margem) var(--e9); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--e5); }
-.perdida .marca { width: min(300px, 62vw); fill: var(--neon); }
-.perdida p { color: var(--cinza); font-size: 1.125rem; }
-.perdida__acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e3); }
+.perdida { min-height: 100svh; max-width: 1440px; margin: 0 auto; padding: calc(var(--topo) + var(--e7)) var(--margem) var(--e7); display: grid; align-content: center; gap: var(--e6); }
+.perdida p { max-width: 34ch; margin: var(--e3) 0 var(--e5); color: var(--cinza); font-weight: 300; font-size: 1.0625rem; }
+.perdida__acoes { display: flex; flex-direction: column; gap: var(--e3); max-width: 360px; }
+.perdida__cena { justify-self: center; width: auto; height: auto; max-width: min(100%, 420px); max-height: 52svh; object-fit: contain; }
 .botao--linha { background: none; color: var(--branco); border: 1px solid var(--controle); }
 .botao--linha::after { background: var(--grafite); }
+
+@media (min-width: 900px) {
+  .perdida { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: var(--e7); padding-block: var(--topo) var(--e5); }
+  .perdida p { font-size: 1.375rem; margin-top: var(--e5); }
+  .perdida__acoes { flex-direction: row; flex-wrap: wrap; max-width: none; }
+  .perdida__cena { max-width: 100%; max-height: calc(100svh - var(--topo) - var(--e8)); }
+}
+
+/* entra uma vez só, em menos de 1,2 s: nada fica se mexendo */
+@media (prefers-reduced-motion: no-preference) {
+  .perdida__texto > * { animation: sobe 700ms cubic-bezier(.16, 1, .3, 1) backwards; }
+  .perdida__texto > :nth-child(2) { animation-delay: 80ms; }
+  .perdida__texto > :nth-child(3) { animation-delay: 160ms; }
+  .perdida__cena { animation: sobe 900ms cubic-bezier(.16, 1, .3, 1) 200ms backwards; }
+}
