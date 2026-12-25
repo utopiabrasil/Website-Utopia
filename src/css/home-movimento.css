@@ -42,7 +42,7 @@
 .co { --atras: var(--co-fundo); }
 .tem3d :is(.selo, h1, .abertura__apoio, .maquina__titulo, .maquina__nota, .quem__frase, .quem__texto, .projetos__cabeca > *,
   .mundo__texto, .cena-bq__texto, .historia__nota, .co__nota, .co__telas figcaption, .servicos__cabeca, .lista a,
-  .clientes h2, .logos__nome, .como__cabeca, .trilho li, .chamada > :is(h2, p)) { transition: filter 260ms ease-out; }
+  .clientes h2, .como__cabeca, .trilho li, .chamada > :is(h2, p)) { transition: filter 260ms ease-out; }
 .tem3d .cobra-atras {
   --sombra-letra: var(--atras, var(--preto));
   filter: drop-shadow(0 0 2px var(--sombra-letra)) drop-shadow(0 0 3px var(--sombra-letra)) drop-shadow(0 0 4px var(--sombra-letra)) drop-shadow(0 0 6px var(--sombra-letra));

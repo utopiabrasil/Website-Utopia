@@ -6,7 +6,7 @@ import { LADOS } from './secao.js';
 const TEXTOS = [
   '.selo', '.abertura__texto h1', '.abertura__apoio', '.maquina__titulo', '.maquina__nota', '.quem__frase', '.quem__texto',
   '.projetos__cabeca > *', '.mundo__texto', '.cena-bq__texto', '.historia__nota', '.co__nota', '.co__telas figcaption',
-  '.servicos__cabeca', '.lista a', '.clientes h2', '.logos__nome', '.como__cabeca', '.trilho li', '.chamada > h2', '.chamada > p',
+  '.servicos__cabeca', '.lista a', '.clientes h2', '.como__cabeca', '.trilho li', '.chamada > h2', '.chamada > p',
 ].join(', ');
 const CLASSE = 'cobra-atras';
 // Em tela estreita estas listas rolam por baixo do palco, onde a cobra fica: ela não passa atrás delas.

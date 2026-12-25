@@ -203,9 +203,9 @@ figcaption { font-size: .875rem; margin-top: var(--e4); }
 .logo--tannk { width: 148px; }
 .logo--jui { width: 120px; }
 .logo--instituto { width: 156px; }
+.logo--cida { width: 168px; }
 /* só sobra um sozinho quando a conta é ímpar */
 .logos li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.logos__nome { font-weight: 800; letter-spacing: -.03em; font-size: 1.5rem; line-height: 1.1; text-align: center; text-wrap: balance; }
 @media (min-width: 900px) {
   .logos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   .logos li:last-child:nth-child(odd) { grid-column: auto; }
@@ -213,7 +213,7 @@ figcaption { font-size: .875rem; margin-top: var(--e4); }
   .logo--tannk { width: 175px; }
   .logo--jui { width: 150px; }
   .logo--instituto { width: 200px; }
-  .logos__nome { font-size: 1.75rem; }
+  .logo--cida { width: 190px; }
 }
 .clientes :focus-visible { outline-color: var(--preto); }
 
