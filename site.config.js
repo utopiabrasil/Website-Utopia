@@ -1,5 +1,6 @@
 // Endereço, título e descrição de cada página. O build, o sitemap e o @head saem daqui.
 // `mensagem` é o texto que já vai escrito no WhatsApp (href="@zap" no HTML).
+// `mensagens` são as de um link só: href="@zap:heyveia" usa `mensagens.heyveia`.
 // Opcionais: ogTitle e ogDescription (texto só da prévia do link); foraDaBusca (noindex, sem canonical nem sitemap);
 // scriptAntesDePintar (o script muda a altura da página: a primeira pintura espera por ele).
 export const site = {
@@ -18,6 +19,7 @@ export const pages = {
     ogTitle: 'Utopia: criamos soluções para o seu negócio',
     ogDescription: 'Uma software house com produtos próprios, Butequim, Colibri e HeyVeia, e soluções sob medida para a sua empresa.',
     mensagem: 'Olá! Quero falar sobre um projeto para o meu negócio.',
+    mensagens: { heyveia: 'Olá! Vi a HeyVeia no site da Utopia e quero saber mais.' },
   },
   '/pages/agentes-ia.html': {
     path: '/pages/agentes-ia.html',

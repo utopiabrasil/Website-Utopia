@@ -5,10 +5,16 @@ const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const escapar = (texto) => String(texto).replace(/[&<>"]/g, (c) => ESCAPES[c]);
 const meta = (tipo, chave, valor) => `<meta ${tipo}="${chave}" content="${escapar(valor)}" />`;
 
-/** Conversa do WhatsApp com a mensagem da página já escrita. Nas páginas e nos parciais: href="@zap". */
-function conversa(site, pagina, caminho) {
-  if (!pagina.mensagem) throw new Error(`utopia-html: falta "mensagem" de ${caminho} (site.config.js)`);
-  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(pagina.mensagem)}`;
+/**
+ * Conversa do WhatsApp com a mensagem já escrita. Nas páginas e nos parciais: href="@zap" leva a `mensagem` da página;
+ * href="@zap:nome" leva a de `mensagens.nome`.
+ */
+function conversa(site, pagina, caminho, nome) {
+  const proprias = new Map(Object.entries(pagina.mensagens ?? {}));
+  const mensagem = nome === undefined ? pagina.mensagem : proprias.get(nome);
+  const link = nome === undefined ? '@zap' : `@zap:${nome}`;
+  if (!mensagem) throw new Error(`utopia-html: falta a mensagem de ${link} em ${caminho} (site.config.js)`);
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(mensagem)}`;
 }
 
 function cabeca(site, pagina) {
@@ -55,7 +61,7 @@ function montar({ site, pages, root }, html, caminho) {
   const pronto = html
     .replace('<!-- @head -->', () => cabeca(site, pagina))
     .replace(/<!-- @include (header|footer) -->/g, (_, nome) => incluir(root, nome))
-    .replaceAll('href="@zap"', () => `href="${escapar(conversa(site, pagina, caminho))}"`);
+    .replace(/href="@zap(?::([^"]*))?"/g, (_, nome) => `href="${escapar(conversa(site, pagina, caminho, nome))}"`);
   if (pronto.includes('<!-- @')) throw new Error(`utopia-html: marcador não resolvido em ${caminho}`);
   // Comentário é recado para quem edita: não vai para quem visita.
   // Fim de linha único: o peso publicado não depende de como o git baixou os arquivos.

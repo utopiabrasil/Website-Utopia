@@ -10,10 +10,11 @@ const dist = new URL('../../dist/', import.meta.url);
 const home = readFileSync(new URL('index.html', dist), 'utf8');
 const corpo = textoDoCorpo(home).replace(/\s+/g, ' ');
 const ZAP = `https://wa.me/5527992630725?text=${encodeURIComponent('Olá! Quero falar sobre um projeto para o meu negócio.')}`;
+const ZAP_HEYVEIA = `https://wa.me/5527992630725?text=${encodeURIComponent('Olá! Vi a HeyVeia no site da Utopia e quero saber mais.')}`;
 
 test('título, descrição e prévia são os quatro textos do Copy', () => {
   assert.equal(site.name, 'Utopia');
-  const { scriptAntesDePintar, mensagem, ...textos } = pages['/index.html'];
+  const { scriptAntesDePintar, mensagem, mensagens, ...textos } = pages['/index.html'];
   assert.equal(scriptAntesDePintar, true);
   assert.deepEqual(textos, {
     path: '/',
@@ -30,7 +31,9 @@ test('um h1, um main e todo link de WhatsApp já vem pronto no HTML', () => {
   assert.equal(home.match(/<main[\s>]/g)?.length, 1);
   const zaps = [...home.matchAll(/href="(https:\/\/wa\.me\/[^"]*)"/g)].map((m) => m[1]);
   assert.ok(zaps.length >= 4);
-  assert.deepEqual([...new Set(zaps)], [ZAP]);
+  assert.deepEqual(zaps.filter((zap) => zap !== ZAP), [ZAP_HEYVEIA]);
+  const [heyveia] = home.match(/<article class="mundo hv[\s\S]*?<\/article>/) ?? [];
+  assert.ok(heyveia?.includes(`class="hv__botao" href="${ZAP_HEYVEIA}"`));
 });
 
 test('seções, âncoras antigas e nenhum id repetido', () => {

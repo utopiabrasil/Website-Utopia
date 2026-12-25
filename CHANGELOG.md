@@ -3,6 +3,7 @@
 ## Não lançado
 
 ### Adicionado
+- 24/12/2026: HeyVeia entra na home como terceiro produto, com mensagem própria no botão do WhatsApp. [U-019](docs/handoffs/2026-12-24-u019-heyveia-mensagem.md)
 - 24/12/2026: Automação, Base de conhecimento, Integração, Landing pages e SaaS e BI no desenho novo, cada uma com cena 3D própria. [U-017](docs/handoffs/2026-12-24-u017-servicos.md)
 - 24/12/2026: página Agentes de IA no desenho novo, com cena 3D própria. [U-014](docs/handoffs/2026-12-24-u016-barra-vidro.md)
 - 24/12/2026: página não encontrada, com caminho de volta e WhatsApp. [U-007](docs/handoffs/2026-12-24-u007-paginas.md)

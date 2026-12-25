@@ -8,7 +8,7 @@ import { pages as paginasDoSite, site as siteReal } from '../../site.config.js';
 
 const site = { url: 'https://exemplo.test', name: 'Marca', ogImage: '/og.png', whatsapp: '5500000000000' };
 const pages = {
-  '/index.html': { path: '/', title: 'Início', description: 'Descrição', mensagem: 'Olá! Tudo & bem?' },
+  '/index.html': { path: '/', title: 'Início', description: 'Descrição', mensagem: 'Olá! Tudo & bem?', mensagens: { produto: 'Vi o "A&B" & quero.' } },
   '/p.html': { path: '/p.html', title: 'A & <B>', description: 'Diz "oi"', ogTitle: 'Prévia', ogDescription: 'Outra' },
   '/404.html': { path: '/404.html', title: 'Não existe', description: 'Volte', mensagem: 'Oi', foraDaBusca: true },
 };
@@ -60,6 +60,18 @@ test('@zap vira a conversa com a mensagem da página, também dentro do parcial'
   const link = 'href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Tudo%20%26%20bem%3F"';
   assert.equal(transformar('<!-- @include header --><a href="@zap">Falar</a>'), `<a ${link}>Menu</a><a ${link}>Falar</a>`);
   assert.throws(() => transformar('<a href="@zap">Falar</a>', '/p.html'), /mensagem.*p\.html/);
+});
+
+test('@zap:nome usa a mensagem do link e não mexe nos outros', (t) => {
+  const { transformar } = montar(t);
+  const conversa = (texto) => `href="https://wa.me/5500000000000?text=${texto}"`;
+  assert.equal(
+    transformar('<a href="@zap">Falar</a><a href="@zap:produto">Produto</a>'),
+    `<a ${conversa('Ol%C3%A1!%20Tudo%20%26%20bem%3F')}>Falar</a><a ${conversa('Vi%20o%20%22A%26B%22%20%26%20quero.')}>Produto</a>`,
+  );
+  for (const [nome, pagina] of [['outro', '/index.html'], ['', '/index.html'], ['toString', '/index.html'], ['produto', '/404.html']]) {
+    assert.throws(() => transformar(`<a href="@zap:${nome}">Falar</a>`, pagina), new RegExp(`mensagem.*@zap:${nome}.*${pagina}`));
+  }
 });
 
 test('página fora da busca: noindex, sem canonical, sem prévia e fora do sitemap', (t) => {
