@@ -6,14 +6,19 @@ import { criarMedidas } from './medidas.js';
 import { criarDesenho, criarLaco } from './laco.js';
 import { tetoDeDensidade } from './regras.js';
 
-function criarPalco({ PALCO }, tela, contexto, sinal) {
+/** Solta quando o 3D parar. Se ele já parou, solta agora. */
+function soltarAoParar(sinal, soltar) {
+  if (sinal.aborted) soltar();
+  else sinal.addEventListener('abort', soltar, { once: true });
+}
+
+function criarPalco({ PALCO }, tela, contexto) {
   const renderer = new WebGLRenderer({ canvas: tela, context: contexto, alpha: true, stencil: true });
   // Pergunta à placa que o three guarda. Feita agora ela está livre; feita no meio do preparo, a página para até ela responder.
   renderer.capabilities.getMaxAnisotropy();
   const cena = new Scene();
   const camera = new PerspectiveCamera(PALCO.fov, 1, PALCO.perto, PALCO.longe);
   camera.position.z = PALCO.distancia;
-  sinal.addEventListener('abort', () => renderer.dispose(), { once: true });
   const tamanho = { largura: 0, altura: 0, nivel: 0, unidade: 1 };
   /** Só mexe na tela se o tamanho dela mudou: a barra do celular abrindo não redimensiona nada. */
   const ajustar = (nivel) => {
@@ -45,7 +50,7 @@ function enviarFormas({ renderer, cena, camera }) {
   escondidos.forEach((o) => { o.visible = false; });
 }
 
-function ligarOuvintes({ laco, modelo, medidas, tela, sinal, parar }) {
+function ligarOuvintes({ laco, modelo, medidas, sinal }) {
   const opcoes = { signal: sinal, passive: true };
   const remedir = () => {
     if (sinal.aborted) return;
@@ -58,7 +63,6 @@ function ligarOuvintes({ laco, modelo, medidas, tela, sinal, parar }) {
   addEventListener('resize', remedir, opcoes);
   addEventListener('utopia:pausa', laco.acordar, opcoes);
   document.addEventListener('visibilitychange', laco.acordar, opcoes);
-  tela.addEventListener('webglcontextlost', () => parar('contexto-perdido'), opcoes);
   // Fonte que chega, imagem que carrega, texto que muda: tudo o que empurra a página passa por aqui.
   const olho = new ResizeObserver(remedir);
   olho.observe(document.body);
@@ -66,10 +70,7 @@ function ligarOuvintes({ laco, modelo, medidas, tela, sinal, parar }) {
   sinal.addEventListener('abort', () => olho.disconnect(), { once: true });
 }
 
-export async function ligarCena(objeto, { tela, contexto, estado, sinal, parar, aoPrimeiroQuadro, aoDescansar, aoVoltar }) {
-  await respirar();
-  if (sinal.aborted) return;
-  const palco = criarPalco(objeto, tela, contexto, sinal);
+async function montar(objeto, palco, { contexto, estado, sinal, parar, aoPrimeiroQuadro, aoDescansar, aoVoltar }) {
   palco.ajustar(0);
   await respirar();
   if (sinal.aborted) return;
@@ -82,9 +83,13 @@ export async function ligarCena(objeto, { tela, contexto, estado, sinal, parar, 
     modelo.soltar();
     return;
   }
-  sinal.addEventListener('abort', modelo.soltar, { once: true });
-  // Compila antes de aparecer: o primeiro quadro não trava a rolagem.
-  await palco.renderer.compileAsync(palco.cena, palco.camera);
+  try {
+    // Compila antes de aparecer: o primeiro quadro não trava a rolagem.
+    await palco.renderer.compileAsync(palco.cena, palco.camera);
+  } finally {
+    // Só agora: o three pergunta por cada material até o último compilar, e material solto no meio vira erro na página.
+    soltarAoParar(sinal, modelo.soltar);
+  }
   await esperarPlaca(contexto);
   if (sinal.aborted) return;
   enviarFormas(palco);
@@ -92,7 +97,20 @@ export async function ligarCena(objeto, { tela, contexto, estado, sinal, parar, 
   if (sinal.aborted) return;
   laco = criarLaco({ desenho: criarDesenho({ palco, modelo, medidas, estado }), estado, parar, aoDescansar, aoVoltar });
   sinal.addEventListener('abort', laco.encerrar, { once: true });
-  ligarOuvintes({ laco, modelo, medidas, tela, sinal, parar });
+  ligarOuvintes({ laco, modelo, medidas, sinal });
   laco.redesenhar();
   requestAnimationFrame(() => { if (!sinal.aborted) aoPrimeiroQuadro(); });
+}
+
+export async function ligarCena(objeto, opcoes) {
+  const { tela, contexto, sinal } = opcoes;
+  await respirar();
+  if (sinal.aborted) return;
+  const palco = criarPalco(objeto, tela, contexto);
+  try {
+    await montar(objeto, palco, opcoes);
+  } finally {
+    // Parar no meio da montagem espera a compilação acabar: antes disso o three ainda usa o que seria solto.
+    soltarAoParar(sinal, () => palco.renderer.dispose());
+  }
 }

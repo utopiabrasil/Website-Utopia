@@ -52,6 +52,10 @@
   .tem3d .bq .cobra-atras { filter: drop-shadow(0 0 2px var(--sombra-letra)) drop-shadow(0 0 3px var(--sombra-letra)) drop-shadow(0 0 3px var(--sombra-letra)) drop-shadow(0 0 4px var(--sombra-letra)) drop-shadow(0 0 6px var(--sombra-letra)); }
   .tem3d .bq .cena-bq:last-child .cobra-atras { filter: drop-shadow(0 0 2px var(--sombra-letra)) drop-shadow(0 0 2px var(--sombra-letra)) drop-shadow(0 0 2px var(--sombra-letra)) drop-shadow(0 0 3px var(--sombra-letra)) drop-shadow(0 0 4px var(--sombra-letra)) drop-shadow(0 0 6px var(--sombra-letra)); }
 }
+/* No tablet ela cruza por trás da frase do cardápio: a mesma sombra mais grossa da conta. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .tem3d .bq .cena-bq:first-child .cobra-atras { filter: drop-shadow(0 0 2px var(--sombra-letra)) drop-shadow(0 0 2px var(--sombra-letra)) drop-shadow(0 0 2px var(--sombra-letra)) drop-shadow(0 0 3px var(--sombra-letra)) drop-shadow(0 0 4px var(--sombra-letra)) drop-shadow(0 0 6px var(--sombra-letra)); }
+}
 /* texto cinza sobe um tom enquanto ela passa, para manter 4,5:1 */
 .tem3d :is(.selo, .abertura__apoio, .maquina__nota, .historia__nota, .projetos__cabeca p, .servicos__cabeca p, .lista p, .trilho p,
   .mundo__texto > p, .co__telas figcaption) { transition: filter 260ms ease-out, color 260ms ease-out; }

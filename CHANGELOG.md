@@ -26,6 +26,8 @@
 - 23/12/2026: ícones de Missão, Visão e Valores passam de SVG (1.475 KB comprimidos) para WebP (16 KB). [U-001](docs/handoffs/2026-12-23-u001-consertos.md)
 
 ### Corrigido
+- 24/12/2026: em tablet, a frase do cardápio do Butequim se lê também com a cobra atrás. [U-020](docs/handoffs/2026-12-24-u020-baixas.md)
+- 24/12/2026: parar o 3D durante a montagem não deixa erro, e a imagem parada fica se a placa de vídeo cair. [U-020](docs/handoffs/2026-12-24-u020-baixas.md)
 - 24/12/2026: no celular, o texto do Butequim se lê também com a cobra encostada nele. [U-017](docs/handoffs/2026-12-24-u017-baixas.md)
 - 24/12/2026: a entrada do 3D prende menos a tela do celular. [U-017](docs/handoffs/2026-12-24-u017-baixas.md)
 - 24/12/2026: o teste de contraste da home para a troca de textos antes de ler, e não falha mais por acaso. [U-017](docs/handoffs/2026-12-24-u017-teste-axe.md)

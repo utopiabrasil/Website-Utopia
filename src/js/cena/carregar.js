@@ -55,6 +55,8 @@ async function abrir(estado, carregarCena, aoParar) {
   };
   vigiar();
   sinal.addEventListener('abort', () => clearTimeout(relogio), { once: true });
+  // Desde já, não só com a cena pronta: a placa pode cair no meio da montagem.
+  tela.addEventListener('webglcontextlost', () => parar('contexto-perdido'), { signal: sinal });
   menosMovimento.addEventListener('change', (e) => e.matches && parar('movimento-reduzido'), { signal: sinal });
   const mostrar = () => {
     entrar();
