@@ -135,7 +135,7 @@ figcaption { font-size: .875rem; margin-top: var(--e4); }
 .co { background: var(--co-fundo); color: var(--co-texto); }
 .co h3 .clinica { font-style: normal; color: var(--co-teal); }
 /* "clínica." em curvas (Caveat 700): sem terceiro arquivo de fonte */
-.clinica svg { display: inline-block; width: 2.918em; height: 1.281em; vertical-align: -.366em; fill: currentColor; }
+.clinica img { display: inline-block; width: 2.918em; height: 1.281em; vertical-align: -.366em; }
 .co .mundo__marca span { display: block; font-size: .875rem; font-weight: 500; color: var(--co-teal); }
 .co .mundo__texto > p:last-child, .co figcaption { color: var(--co-cinza); }
 .co__telas img { border-radius: var(--raio); border: 1px solid var(--co-linha); }

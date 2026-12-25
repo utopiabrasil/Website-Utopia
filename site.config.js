@@ -16,7 +16,7 @@ export const pages = {
     title: 'Utopia Solutions | Criamos soluções para o seu negócio',
     description: 'Software house com produtos próprios e soluções sob medida: agentes de IA, automação, integração, landing pages, base de conhecimento, SaaS e BI.',
     ogTitle: 'Utopia: criamos soluções para o seu negócio',
-    ogDescription: 'Uma software house com produtos próprios, Butequim e Colibri, e soluções sob medida para a sua empresa.',
+    ogDescription: 'Uma software house com produtos próprios, Butequim, Colibri e HeyVeia, e soluções sob medida para a sua empresa.',
     mensagem: 'Olá! Quero falar sobre um projeto para o meu negócio.',
   },
   '/pages/agentes-ia.html': {
